@@ -15,7 +15,7 @@
 This set of directions assumes you have a FASTA file for the whole genome (unannotated) available. There is also a stand-alone version of KBase that can be used to run the IRIS commands, but the current release is very heavy-weight.
 
 1. Obtain a Globus Online account so you can access the IRIS system through the KBase. Use one of these two links to sign up for an account (it does not matter which): https://gologin.kbase.us/SignUp or https://www.globusonline.org/ 
-1. Navigate to http://prototypesite.net/iris/ 
+1. Navigate to http://www.kbase.us/services/docs/invocation/iris 
 1. Log in with your Globus Online username and password.
 1. Find an up-arrow button within the "file browser" box on the left side of the screen. Click on it and select your FASTA file to upload it to IRIS.
 1. Run the following command in IRIS: fasta_to_genome [scientific_name] [domain] [genetic_code] < FASTA_FILE_NAME > GENOME_OBJECT_NAME
