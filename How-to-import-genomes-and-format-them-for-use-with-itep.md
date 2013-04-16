@@ -22,8 +22,8 @@ This set of directions assumes you have a FASTA file for the whole genome (unann
 1. Run the following command in IRIS (it takes a couple minutes): annotate_genome < GENOME_OBJECT_NAME > ANNOTATED_GENOME_OBJECT_NAME
 1. Find the newly-created genome object from IRIS in the file browser and click on it, then click the magnifying glass in the file browser to open it up in your web browser
 1. Use your browser to save the JSON file to anywhere EXCEPT the $ROOT/genome directory (or the $ROOT/raw directory).
-1. Run the following command (in ITEP) to convert it to a Genbank file.
-$ kbaseGenomeToGenbank.py -t [taxid] Methanosarcina_acetivorans_annotated.genome > Methanosarcina_acetivorans.gbk
+1. Run the following command (in ITEP) to convert it to a Genbank file. Save the genbank file anywhere EXCEPT $ROOT/genbank
+$ kbaseGenomeToGenbank.py -t [taxid] ANNOTATED_GENOME_OBJECT_NAME > GENBANK_FILE_NAME.gbk
 
 ## How to format a genbank file for use with ITEP
 
