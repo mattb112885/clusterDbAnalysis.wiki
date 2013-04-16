@@ -35,3 +35,39 @@ $ convertGenbank2table.py -g [genbank_file] -v [versionnum]
 This command will automatically copy your genbank file to $ROOT/genbank/[taxid].[versionnum].gbk, create a tab-delimited file with ITEP's required format in $ROOT/genbank/[taxid].[versionnum].txt, and add protein IDs, gene names, and locus tags from the Genbank file to an aliases file which is located in $ROOT/aliases/aliases . If you have aliases to add later that aren’t in the Genbank file you can add them manually to that file.
 
 Run this command for each of your genbank files. If it complains about duplicated IDs and you really do have multiple genomes, run it with a different value for -v (the purpose of this is to distinguish between different organisms that are assigned the same TaxID, since NCBI no longer assigns unique TaxIDs to every organism).
+
+## Example - two Clostridia strains from Genbank
+
+For the sake of illustration, we will build a database containing two Clostridia species - Clostridium beijerinckii NCIMB 8052 and Clostridium novyi NT, and the outgroup Acetobacterium woodii DSM 1030. The analysis can, of course, be done with more organisms, but with only three building the ITEP database takes a very short time (the time goes as roughly O(n^2) where n is the number of genomes, because it requires running BLAST with each pair of genes).
+
+Navigate to ftp://ftp.ncbi.nih.gov/genomes/Bacteria/ (all of these are complete genomes) and for each of the organisms do the following:
+
+1. Go into the folder for that organism
+1. Download all .gbk files for the organism into a scratch folder somewhere (Beware though: sometimes NCBI puts virus genomes, which have different taxIDs, in the same folder as the actual genome and plasmids which have the taxID you want. Make sure that all the TaxIDs are consistent between the Genbank files you download for the same organism).
+1. Concatinate the Genbank files for that organism (all three of our organisms have only one Genbank file so this is not necessary in this case) using the "cat" command.
+
+Place the concatinated Genbank files somewhere OTHER THAN $root/genbank (where $root is root directory of the repository, containing e.g. main.sh). For each of the concatinated Genbank files run the following:
+
+$ convertGenbank2table.py -g [genbank_file] -v 1
+
+If done correctly for each of the Genbank files, the following files will be created:
+
+$root/genbank/290402.1.gbk [Clostridium beijerinckii]
+
+$root/genbank/386415.1.gbk [Clostridium novii]
+
+$root/genbank/931626.1.gbk [Acetobacterium woodii]
+
+In addition, tab-delimited files in the format required by ITEP are created in the following directories:
+
+$root/raw/290402.1.txt
+
+$root/raw/386415.1.txt
+
+$root/raw/931626.1.txt
+
+If this worked, congratulations! You can now run the database-building commands and everything should work (if it doesn't work please file a bug and let me know what organisms you were using if possible). You can check that the formatting is as ITEP expects by running
+
+./checkInputFormat.sh 
+
+(it will complain about a couple of missing files that are created as part of the database-building scripts - you can ignore these errors for now).
