@@ -10,7 +10,7 @@ Of course once you have separately analyzed them you can also combine them into 
 
 ## The "all" cluster group
 
-The database-building scripts automatically build a "groups" file in $root that contains all of the organisms you have downloaded and formatted for input into the database. 
+The database-building scripts automatically build a "groups" file in $root that includes a group "all" which consists of all of the organisms you have downloaded and formatted for input into the database. Therefore, if all you want to do is get the results for everything you have downloaded you don't need to do anything further.
 
 ## How to get a list of organism names
 
