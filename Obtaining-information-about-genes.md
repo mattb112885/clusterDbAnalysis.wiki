@@ -1,6 +1,6 @@
 ## Getting gene info from a list of gene IDs
 
-Information about genes can be obtained in tab-delimited format ("geneinfo" tables) using the command db_getGeneInformation. It is a pipe command that takes gene IDs as inputs. As an example here is how to get the geneinfo for the gene with locus tag "Cbei_1843"
+Information about genes can be obtained in tab-delimited format ("geneinfo" tables) using the command db_getGeneInformation.py. It is a pipe command that takes gene IDs as inputs. As an example here is how to get the geneinfo for the gene with locus tag "Cbei_1843"
 
 $ db_getGenesWithAnnotation.py "Cbei_1843" | db_getGeneInformation.py -g 1
 
@@ -16,6 +16,6 @@ Strand is either + or -, and strandnum is the sign of the strand (1 for + strand
 
 If you have a cluster ID (and corresponding run ID) that you know is interesting (such as one that contains a specific gene of interest), you can get the geneinfo for all genes in that cluster using the db_getClusterGeneInformation.py function. For example, this set of commands gets all of the cluster\runID pairs containing the gene with locus tag "Cbei_1843", extracts the one for run ID "all_I_2.0_m_maxbit_c_0.4" and then gets the geneinfo for all genes in that cluster.
 
-$ db_getGenesWithAnnotation.py "Cbei_1843" | db_getClustersContainingGenes.py -c 1 | db_getClusterGeneInformation.py
+$ db_getGenesWithAnnotation.py "Cbei_1843" | db_getClustersContainingGenes.py -g 1 | grep "all_I_2.0_c_0.4_m_maxbit" | db_getClusterGeneInformation.py
 
 The format of the output table is identical to that for db_getGeneInformation except the cluster\runID pair is outputted in the final two columns of the table (so that you can differentiate the results if you pipe in multiple sets).
