@@ -20,6 +20,6 @@ The script will do the following, in order:
 
 Note: One reason that the FASTA files are kept separate rather than concatinating them before building the BLAST database is that it allows us to add new organisms to the ITEP database and not have to re-run BLAST all vs. all against all of the organisms that had already been run.
 
-With only three genomes (as in this tutorial) and 9 cores (only 9 BLASTs need to be run) this step takes less than 5 minutes. The time goes up as N^2 where N is the number of organisms, so we recommend running it in a UNIX screen when you are analyzing many genomes.
+With only three genomes (as in this tutorial) and 9 cores (only 9 BLASTs need to be run) this step takes less than 10 minutes. The time goes up as N^2 where N is the number of organisms, so we recommend running it in a UNIX screen when you are analyzing many genomes.
 
 Any of the analysis scripts that do not depend on genome sequences, RPSBlast or clustering results can be run after completing this step.
