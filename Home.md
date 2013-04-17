@@ -24,7 +24,7 @@ This wiki is intended to show how to perform some useful comparative analyses us
 1. [[Obtaining a list of bidirectional-best BLAST hits]]
 1. [[Obtaining information about genes in a cluster]]
 1. [[Presence and absence analysis for gene families]]
-1. [[Extracting and visualizing homology evidence for a cluster]]
+1. [[Visualizing homology patterns]]
 1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
 1. [[Building alignments and trees]]
 1. [[Extracting DNA and amino acid sequences from a region of a genome, gene or protein]]
