@@ -1,1 +1,0 @@
-The purpose of this page is to define terms used within the code and standards for data formats used in ITEP.
