@@ -23,7 +23,7 @@ This wiki is intended to show how to perform some useful comparative analyses us
 1. [[Searching for genes by homology with other genes]]
 1. [[Obtaining a list of bidirectional-best BLAST hits]]
 1. [[Obtaining information about genes]]
-1. [[Presence and absence analysis for gene families]]
+1. [[Searching for gene families by presence and absence patterns]]
 1. [[Visualizing homology patterns]]
 1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
 1. [[Building alignments and trees]]
