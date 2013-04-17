@@ -50,7 +50,7 @@ Suggesting that the two copies fig|290402.1.peg.581 and fig|290402.1.peg.4768 ar
 
 ## Building a homologous set from a seed protein
 
-We can combine the two analyses above to first obtain a list of homologous proteins to a given protein, and then find all of the homologies between them to make a cohesive set. Visualizing this data (see "Visualizing homology evidence") with specific homology scoring metrics is a useful way to see how the proteins are likely to cluster without actually performing the clustering.
+We can combine the two analyses above to first obtain a list of homologous proteins to a given protein, and then find all of the homologies between them to make a cohesive set. Visualizing this data (see "Visualizing homology patterns") with specific homology scoring metrics is a useful way to see how the proteins are likely to cluster without actually performing the clustering.
 
 To make a cohesive set of BLASTP results between all proteins that are similar to Cbei_1843 within an E-value of 1E-20, the following commands are sufficient:
 
