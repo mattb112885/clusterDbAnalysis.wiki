@@ -68,7 +68,17 @@ MAFFT: Download from http://mafft.cbrc.jp/alignment/software/source.html and fol
 
 MyRast: Download from http://blog.theseed.org/servers/installation/distribution-of-the-seed-server-packages.html and follow directions to compile.
 
+OrthoMCL: Download it from http://orthomcl.org/common/downloads/software/ (we support v2.0). However see notes below.
+
 RAxML: Clone it from Github at https://github.com/stamatak/standard-RAxML and follow the directions to compile it.
+
+NOTE: If you want to run OrthoMCL you need to install it and its dependencies, which include MySQL, Perl 5, and the DBI and DBD::mysql packages, both of which can be installed (as root) by using CPAN if you don't have them:
+
+$ sudo cpan DBI
+
+$ sudo cpan DBD::mysql
+
+OrthoMCL support is still somewhat beta.
 
 ### Other useful Python packages: 
 
