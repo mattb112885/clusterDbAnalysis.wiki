@@ -3,6 +3,7 @@ Welcome to the clusterDbAnalysis (ITEP) wiki!
 This wiki is intended to show how to perform some useful comparative analyses using the ITEP tools. For detailed documentation for each Python script, please type [nameofscript] -h or refer to the docs/ folder of ITEP.
 
 1. [[Introduction to ITEP]]
+1. [[ITEP architecture]]
 
 ## Data setup and integration
 
