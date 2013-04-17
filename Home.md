@@ -30,5 +30,5 @@ This wiki is intended to show how to perform some useful comparative analyses us
 1. [[Extracting DNA and amino acid sequences from a region of a genome, gene or protein]]
 1. [[Building a concatinated gene tree]]
 1. [[Analyzing gene neighborhoods]]
-1. [[Searching for functions using conserved domains (PFAM, COG, cd...)]]
+1. [[Searching for functions using conserved domains]]
 1. [[Generating draft metabolic reconstructions from a reference]]
