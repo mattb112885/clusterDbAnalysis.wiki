@@ -3,6 +3,9 @@ Welcome to the clusterDbAnalysis (ITEP) wiki!
 This wiki is intended to show how to perform some useful comparative analyses using the ITEP tools. For detailed documentation for each Python script, please type [nameofscript] -h or refer to the docs/ folder of ITEP.
 
 1. [[Introduction to ITEP]]
+
+## Data setup and integration
+
 1. [[Installing ITEP on your machine]]
 1. [[Managing multiple ITEP instances on a machine]]
 1. [[How to import genomes and format them for use with ITEP]]
@@ -13,6 +16,9 @@ This wiki is intended to show how to perform some useful comparative analyses us
 1. [[Building your database 3 - Contig import]]
 1. [[Building your database 4 - RPSBLAST]]
 1. [[Running and troubleshooting OrthoMCL]]
+
+## Comparative genomics with ITEP
+
 1. [[Searching for genes by gene properties]]
 1. [[Searching for genes by homology with other genes]]
 1. [[Obtaining a list of bidirectional-best BLAST hits]]
