@@ -4,6 +4,7 @@ This wiki is intended to show how to perform some useful comparative analyses us
 
 1. [[Introduction to ITEP]]
 1. [[ITEP architecture]]
+1. [[ITEP data limitations]]
 
 ## Data setup and integration
 
