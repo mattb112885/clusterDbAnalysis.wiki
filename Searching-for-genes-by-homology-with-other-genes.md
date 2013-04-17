@@ -22,4 +22,6 @@ $ db_getGenesWithAnnotation.py "Cbei_1843" | db_getBlastResultsContainingGenes.p
 
 fig|290402.1.peg.1824   fig|290402.1.peg.1824   100.0   903     0       0       1       903     1       903     0.0     1629.0  1629.0  1629.0
 
+You can specify an E-value cutoff for results to display with the -c flag.
+
 Finally, if the input file has the gene IDs you want to query against in a different column, change the value of -g to reflect that. The -g argument is optional if the gene ID is in the first column as described in the help text (Use the -h flag with any python script to get help text).
