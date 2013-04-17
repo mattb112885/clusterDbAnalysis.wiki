@@ -40,7 +40,7 @@ You can tell whether these genes are actually homologous (and how strongly so th
 
 $ db_getGenesWithAnnotation.py "6-phosphofructokinase" | grep "Cbei" | db_getBlastResultsBetweenSpecificGenes.py
 
-One line in the output is
+Two lines in the output are
 
 fig|290402.1.peg.581    fig|290402.1.peg.4768   27.55   294     167     12      1       279     1       263     9e-13   68.6    833.0   637.0
 
