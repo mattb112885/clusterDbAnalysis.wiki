@@ -1,0 +1,32 @@
+## Performing a cluster run
+
+Before running MCL clustering make sure you have set up any groups of organisms that you want to cluster (see "Specifying lists of organisms to cluster"). By default clustering is run on all organisms you have downloaded and imported into ITEP. You also have to have already run main.sh (see "Building your database 1") to get the BLASTP results for all vs. all.
+
+To run MCL clustering run the following command FROM $root (it will NOT work if you run it from another directory):
+
+./main2.sh [inflation_value] [scoring_criteria] [score_cutoff]
+
+Inflation value is a value larger than 1 (default in MCL is 2.0 so you can specify that if you don't want to mess with it) that controls the granularity of clusters. Scoring criteria are based on the BLAST hits (obtained from main.sh) and can be "minbit" or "maxbit" - minbit is the bit score divided by the minimum of self-bit scores for query and target genes, while "maxbit" is the bits core divided by the maximum of the self-bit scores. The "minbit" criteria emphasizes strong hits over the entirety of the smaller protein (so it can pick up pseudogenes but is less sensitive to events such as gene fusions); the "maxbit" criteria emphasizes strong hits over the entire query and target proteins. A typical value for the cutoff for a single genus is 0.4 but you should play with it and look at the score distributions to see what is appropriate for the protein families you are interested in studying.
+
+The same parameters are used to run MCL with every group in the groups file if there is more than one group present there.
+
+The main2.sh script performs these tasks:
+
+1. Running MCL clustering on each cluster group (group of organisms) with the specified parameters
+1. Reformatting the clustering output files to assign each cluster to its run ID and a numeric cluster ID
+1. Building a presence-absence table for all organisms in the cluster group based on the clustering results.
+1. Importing the calculation results into the ITEP sqlite database.
+
+## Differentiating multiple cluster runs
+
+One nice thing about ITEP is that you can run main2.sh with multiple combinations of inflation values, scoring criteria and cutoffs, and it will store all of them under separate "run IDs" so you can compare them. The run ID is given the following form (this is just an example):
+
+groupID_I_inflationval_m_method_c_cutoff
+
+groupID is the ID from the group file, I is the inflation parameter, m is the method and c is the cutoff.
+
+If a particular cluster run already exists when main2.sh is called, it is skipped and the method moves on to the next group.
+
+## Run IDs and cluster IDs
+
+Many of the ITEP scripts require as input a (runID, clusterID) pair (as two columns in an input file). The run ID is described above; a cluster ID is an integer assigned to each cluster in the order they are outputted by MCL (the largest cluster has ID 1). Any time a script returns cluster IDs, it provides the corresponding run IDs as well. Using these two values you can use the scripts to get all of the genes, representative annotations, etc. for a particular cluster of interest as described in other tutorials.
