@@ -4,25 +4,18 @@ This tutorial assumes that you have already run main.sh and main2.sh with the de
 
 Lets start with our 6-phosphofructokinase again and see if we build a cluster, what the evidence looks like. You can search for what other genes fall into clusters with the 6-phosphofructokinase(s) in C. beijerinckii by running
 
-$ db_getGenesWithAnnotation.py "6-phosphofructokinase" | grep "Cbei" | db_getClustersContainingGenes.py
-
-all_I_2.0_c_0.4_m_maxbit        647     fig|290402.1.peg.4768
-
-all_I_2.0_c_0.4_m_maxbit        6095    fig|290402.1.peg.581
-
-all_I_2.0_c_0.4_m_maxbit        6096    fig|290402.1.peg.992
+    $ db_getGenesWithAnnotation.py "6-phosphofructokinase" | grep "Cbei" | db_getClustersContainingGenes.py
+    all_I_2.0_c_0.4_m_maxbit        647     fig|290402.1.peg.4768
+    all_I_2.0_c_0.4_m_maxbit        6095    fig|290402.1.peg.581
+    all_I_2.0_c_0.4_m_maxbit        6096    fig|290402.1.peg.992
 
 As you can see the three C. beijerinckii genes all fall into different clusters with these cluster settings. If you remember that the lower cluster IDs correspond to larger clusters, it is likely that the fig|290402.1.peg.4768 copy is the most strongly conserved. Indeed, if we look at the contents of these clusters it indicates that the other two are predicted to be singletons in C. beijerinckii at this level of homology:
 
-$ db_getPresenceAbsenceTable.py -r "all_I_2.0_c_0.4_m_maxbit" | grep -w -P "(647|6095|6096)"
-
-runid   clusterid       annote  Clostridium_beijerinckii_NCIMB_8052     Clostridium_novyi_NT    Acetobacterium_woodii_DSM_1030
-
-all_I_2.0_c_0.4_m_maxbit        647     6-phosphofructokinase_YP_877380.1_NT01CX_1297   fig|290402.1.peg.4768   fig|386415.1.peg.406    fig|931626.1.peg.1249
-
-all_I_2.0_c_0.4_m_maxbit        6096    6-phosphofructokinase_YP_001308138.1_Cbei_0998  fig|290402.1.peg.992    NONE    NONE
-
-all_I_2.0_c_0.4_m_maxbit        6095    6-phosphofructokinase_YP_001307727.1_Cbei_0584  fig|290402.1.peg.581    NONE    NONE
+    $ db_getPresenceAbsenceTable.py -r "all_I_2.0_c_0.4_m_maxbit" | grep -w -P "(647|6095|6096)"
+    runid   clusterid       annote  Clostridium_beijerinckii_NCIMB_8052     Clostridium_novyi_NT    Acetobacterium_woodii_DSM_1030
+    all_I_2.0_c_0.4_m_maxbit        647     6-phosphofructokinase_YP_877380.1_NT01CX_1297   fig|290402.1.peg.4768   fig|386415.1.peg.406    fig|931626.1.peg.1249
+    all_I_2.0_c_0.4_m_maxbit        6096    6-phosphofructokinase_YP_001308138.1_Cbei_0998  fig|290402.1.peg.992    NONE    NONE
+    all_I_2.0_c_0.4_m_maxbit        6095    6-phosphofructokinase_YP_001307727.1_Cbei_0584  fig|290402.1.peg.581    NONE    NONE
 
 ## Producing a GML file for a cluster
 
@@ -32,7 +25,7 @@ We provide a function db_makeClusterGraph.py that takes one or more cluster\runI
 
 For example to make a GML file with maxbit edge weights for the cluster of interest above (with a cutoff of 0.4), we would type:
 
-$ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_makeClusterGraph.py -m maxbit -u 0.4
+    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_makeClusterGraph.py -m maxbit -u 0.4
 
 The function creates a GML file "all_I_2.0_c_0.4_m_maxbit_647_maxbit_0.40_blastp.gml" which can be read in graph viewers.
 
