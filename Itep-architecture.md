@@ -6,25 +6,30 @@ ITEP includes many command line scripts in the src/ directory. Most of these scr
 
 If you have a file with data you wish to input to one of these functions, you can do so either using the cat command:
 
-$ cat [infile] | [command]
+    $ cat [infile] | [command]
 
 or by using the "<" operator
 
-$ [command] < [infile]
+    $ [command] < [infile]
 
 The output to any command that normally prints results to the screen can be printed to a file instead using the ">" operator (or ">>" to append to an existing file)
 
-$ [command] > [outfile]
+    $ [command] > [outfile]
 
 The input to one command can be outputted to another using pipes (as shown in the "cat" above). In general this is done by using commands like this:
 
-$ [command1] | [command2] > [results_file]
+    $ [command1] | [command2] > [results_file]
 
-An arbitrary number of commands can be linked in this manner (up to UNIX string length limits). 
+This is THE SAME as doing the following (which you might want to do in some cases, for example to prevent pipelines from getting too long or to check for issues):
+
+    $ [command1] > [intermediate_file]
+    $ cat [intermediate_file] | [command2] > [results_file]
+
+An arbitrary number of commands can be linked in either of these manner (up to UNIX string length limits).
 
 If you just have one item (e.g. a single gene ID) you can pipe it into a command using "echo":
 
-$ echo "[geneid]" | [command]
+    $ echo "[geneid]" | [command]
 
 Make sure you enclose any IDs provided as direct input arguments (e.g. to echo) in quotes - if they contain pipes, for example, then the pipe will be interpreted by the shell as separating two non-existent commands and you will get an error. You don't need to put quotes around them if they are in a file.
 
@@ -38,5 +43,5 @@ It is straightforward to make a "bash script" that captures all of the command-l
 
 ITEP contains several Python libraries that can be used for programmatic access to the data in the SQLite database. The PYTHONPATH variable is automatically appended appropriately when you source the SourceMe.sh file in the root of the repository so all you have to do is use this to get access to all the functions in a particular library.
 
->>> from [packagename] import *
+    >>> from [packagename] import *
 
