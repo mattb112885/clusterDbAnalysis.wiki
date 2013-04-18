@@ -45,7 +45,7 @@ The "steps" here refer to the four steps in Building your Database covered in ab
 
 1. [[Extracting DNA and amino acid sequences from a region of a genome, gene or protein]]
 1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
-1. [[Identifying the upstream regions of homologous proteins]]
+1. [[Identifying the upstream regions of homologous proteins]] (also requires step 2)
 
 ### Analyses that require steps 1 and 4 above.
 1. [[Searching for functions using conserved domains]]
