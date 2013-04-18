@@ -21,16 +21,32 @@ This wiki is intended to show how to perform some useful comparative analyses us
 
 ## Comparative genomics with ITEP
 
+Note that some sub-sections of the below tutorials might require other steps - we recommend just running all of them before doing anything (particularly anything that refers to a cluster requires you to have run main2.sh). Step 1 in building the database is always required no matter what analyses are performed.
+
+### Analyses that require step 1 above
+
 1. [[Searching for genes by gene properties]]
 1. [[Searching for genes by homology with other genes]]
 1. [[Obtaining a list of bidirectional-best BLAST hits]]
 1. [[Obtaining information about genes]]
+1. [[Building alignments and trees]]
+1. [[Analyzing gene neighborhoods]]
+1. [[Visualizing gene neighborhoods on a tree]]
+1. [[Turning ITEP IDs into human-readable formats]]
+
+### Analyses that require steps 1 and 2 above
+
 1. [[Searching for gene families by presence and absence patterns]]
 1. [[Visualizing homology patterns]]
-1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
-1. [[Building alignments and trees]]
-1. [[Extracting DNA and amino acid sequences from a region of a genome, gene or protein]]
 1. [[Building a concatinated gene tree]]
-1. [[Analyzing gene neighborhoods]]
-1. [[Searching for functions using conserved domains]]
 1. [[Generating draft metabolic reconstructions from a reference]]
+
+### Analyses that require steps 1 and 3 above
+
+1. [[Extracting DNA and amino acid sequences from a region of a genome, gene or protein]]
+1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
+1. [[Identifying the upstream regions of homologous proteins]]
+
+### Analyses that require steps 1 and 4 above.
+1. [[Searching for functions using conserved domains]]
+1. [[Visualizing hits to conserved domains]]
