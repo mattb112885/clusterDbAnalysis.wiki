@@ -22,6 +22,8 @@ fig|290402.1.peg.1555   359     386415.1.NC_008593.1    Clostridium novyi NT    
 
 It is important to check four values here to ensure robustness of the interaction between the called gene and the tBLASTn hit: the overlap percentage between the hit and the called gene (99.16%), the length of the called gene (359), the length of the tBLASTn hit (359) and the length of the query gene (359). If the latter three are all close in magnitude and the overlap is high, it is almost certainly a correct call. However, often the overlap percentage will be low due to mistaken start site calls in the annotation or other errors, in which case the gene association cannot be trusted.
 
+If more than one overlapping gene is found for a single tBLASTn hit, one row is created for each overlapping gene.
+
 ## Getting the amino acid sequence for a tBLASTn hit
 
 We can get the amino acid sequence for the uncalled region using the file we created for tBLASTn results against Acetobacterium woodii above:
