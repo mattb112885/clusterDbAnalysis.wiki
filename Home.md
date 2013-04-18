@@ -21,7 +21,7 @@ This wiki is intended to show how to perform some useful comparative analyses us
 
 ## Comparative genomics with ITEP
 
-Note that some sub-sections of the below tutorials might require other steps - we recommend just running all of them before doing anything (particularly anything that refers to a cluster requires you to have run main2.sh). Step 1 in building the database is always required no matter what analyses are performed.
+The "steps" here refer to the four steps in Building your Database covered in above tutorials. Note that some sub-sections of the below tutorials might require other steps - we recommend just running all of them before doing anything (particularly anything that refers to a cluster requires you to have run main2.sh). Step 1 in building the database is always required no matter what analyses are performed.
 
 ### Analyses that require step 1 above
 
