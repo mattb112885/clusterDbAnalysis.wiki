@@ -30,4 +30,10 @@ Note: This section requires you to install networkx, a python package for import
 
 We provide a function db_makeClusterGraph.py that takes one or more cluster\runID pairs from standard input and outputs GML files. GML is a standard Graph format that is widely supported in graph viewers such as Cytoscape (see https://en.wikipedia.org/wiki/Graph_Modelling_Language for some details). Our implementation creates a graph with the genes in a cluster as nodes, significant BLAST hits as edges, the BLAST scores (with a variety of supported metrics including minbit, maxbit, and log E-value) as edge weights, and annotation and other gene information as attributes for the nodes. In addition, the edges will be colored according to their weight automatically. This allows ready identification of issues such as fusion genes bringing two clusters together, or clusters breaking into pieces with one specific cutoff.
 
+For example to make a GML file with maxbit edge weights for the cluster of interest above (with a cutoff of 0.4), we would type:
+
+$ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_makeClusterGraph.py -m maxbit -u 0.4
+
+The function can also optionally use BLASTN as the scoring basis between the genes in a cluster.
+
 A vizmapper is provided (in lib/ITEP_vizmapper.props) that can be loaded into Cytoscape to make the visualization prettier. At the moment it only works in Cytoscape 2.8 (not in the latest 3.0) due to a bug in 3.0 that makes this version incorrectly read attributes from GML files (the bug has been fixed and will be released in the next version of the 3.0 series). Note however that 2.8 does not correctly color edges based on the BLAST weights, something we're looking for a way to fix.
