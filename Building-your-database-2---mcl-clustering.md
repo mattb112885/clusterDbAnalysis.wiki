@@ -4,7 +4,11 @@ Before running MCL clustering make sure you have set up any groups of organisms 
 
 To run MCL clustering run the following command FROM $root (it will NOT work if you run it from another directory):
 
-./main2.sh [inflation_value] [scoring_criteria] [score_cutoff]
+    ./main2.sh [inflation_value] [scoring_criteria] [score_cutoff]
+
+In this tutorial we will do a lot with the following settings for the sake of illustration:
+
+    ./main2.sh 2.0 maxbit 0.4
 
 Inflation value is a value larger than 1 (default in MCL is 2.0 so you can specify that if you don't want to mess with it) that controls the granularity of clusters. Scoring criteria are based on the BLAST hits (obtained from main.sh) and can be "minbit" or "maxbit" - minbit is the bit score divided by the minimum of self-bit scores for query and target genes, while "maxbit" is the bits core divided by the maximum of the self-bit scores. The "minbit" criteria emphasizes strong hits over the entirety of the smaller protein (so it can pick up pseudogenes but is less sensitive to events such as gene fusions); the "maxbit" criteria emphasizes strong hits over the entire query and target proteins. A typical value for the cutoff for a single genus is 0.4 but you should play with it and look at the score distributions to see what is appropriate for the protein families you are interested in studying.
 
@@ -21,7 +25,7 @@ The main2.sh script performs these tasks:
 
 One nice thing about ITEP is that you can run main2.sh with multiple combinations of inflation values, scoring criteria and cutoffs, and it will store all of them under separate "run IDs" so you can compare them. The run ID is given the following form (this is just an example):
 
-groupID_I_inflationval_m_method_c_cutoff
+    groupID_I_inflationval_m_method_c_cutoff
 
 groupID is the ID from the group file, I is the inflation parameter, m is the method and c is the cutoff.
 
