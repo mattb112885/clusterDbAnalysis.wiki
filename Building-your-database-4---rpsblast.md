@@ -4,7 +4,7 @@ The main4.sh script runs RPSBLAST for all of your input genomes against every co
 
 Run main4.sh as follows (it must be run from $root like all the other main scripts):
 
-$ ./main4.sh [NCORES]
+    $ ./main4.sh [NCORES]
 
 e.g. ./main4.sh 16 if you have 16 cores.
 
