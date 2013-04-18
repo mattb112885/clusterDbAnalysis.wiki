@@ -48,26 +48,22 @@ Navigate to ftp://ftp.ncbi.nih.gov/genomes/Bacteria/ (all of these are complete 
 
 Place the concatinated Genbank files somewhere OTHER THAN $root/genbank (where $root is root directory of the repository, containing e.g. main.sh). For each of the concatinated Genbank files run the following:
 
-$ convertGenbank2table.py -g [genbank_file] -v 1
+    $ convertGenbank2table.py -g [genbank_file] -v 1
 
 If done correctly for each of the Genbank files, the following files will be created:
 
-$root/genbank/290402.1.gbk [Clostridium beijerinckii]
-
-$root/genbank/386415.1.gbk [Clostridium novii]
-
-$root/genbank/931626.1.gbk [Acetobacterium woodii]
+    $root/genbank/290402.1.gbk [Clostridium beijerinckii]
+    $root/genbank/386415.1.gbk [Clostridium novii]
+    $root/genbank/931626.1.gbk [Acetobacterium woodii]
 
 In addition, tab-delimited files in the format required by ITEP are created in the following directories:
 
-$root/raw/290402.1.txt
-
-$root/raw/386415.1.txt
-
-$root/raw/931626.1.txt
+    $root/raw/290402.1.txt
+    $root/raw/386415.1.txt
+    $root/raw/931626.1.txt
 
 If this worked, congratulations! You can now run the database-building commands and everything should work (if it doesn't work please file a bug and let me know what organisms you were using if possible). You can check that the formatting is as ITEP expects by running
 
-./checkInputFormat.sh 
+    ./checkInputFormat.sh 
 
-(it will complain about a couple of missing files that are created as part of the database-building scripts - you can ignore these errors for now).
+It will complain about a couple of missing files that are created as part of the database-building scripts - you can ignore these errors for now since you haven't tried to build the database yet.
