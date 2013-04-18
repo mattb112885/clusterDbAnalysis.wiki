@@ -34,6 +34,8 @@ For example to make a GML file with maxbit edge weights for the cluster of inter
 
 $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_makeClusterGraph.py -m maxbit -u 0.4
 
+The function creates a GML file "all_I_2.0_c_0.4_m_maxbit_647_maxbit_0.40_blastp.gml" which can be read in graph viewers.
+
 The function can also optionally use BLASTN as the scoring basis between the genes in a cluster.
 
 A vizmapper is provided (in lib/ITEP_vizmapper.props) that can be loaded into Cytoscape to make the visualization prettier. At the moment it only works in Cytoscape 2.8 (not in the latest 3.0) due to a bug in 3.0 that makes this version incorrectly read attributes from GML files (the bug has been fixed and will be released in the next version of the 3.0 series). Note however that 2.8 does not correctly color edges based on the BLAST weights, something we're looking for a way to fix.
