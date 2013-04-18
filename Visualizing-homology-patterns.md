@@ -1,0 +1,33 @@
+This tutorial assumes that you have already run main.sh and main2.sh with the default ("all") cluster group for C. beijerinckii, C. novii and A. woodii.
+
+## Some cluster exploration
+
+Lets start with our 6-phosphofructokinase again and see if we build a cluster, what the evidence looks like. You can search for what other genes fall into clusters with the 6-phosphofructokinase(s) in C. beijerinckii by running
+
+$ db_getGenesWithAnnotation.py "6-phosphofructokinase" | grep "Cbei" | db_getClustersContainingGenes.py
+
+all_I_2.0_c_0.4_m_maxbit        647     fig|290402.1.peg.4768
+
+all_I_2.0_c_0.4_m_maxbit        6095    fig|290402.1.peg.581
+
+all_I_2.0_c_0.4_m_maxbit        6096    fig|290402.1.peg.992
+
+As you can see the three C. beijerinckii genes all fall into different clusters with these cluster settings. If you remember that the lower cluster IDs correspond to larger clusters, it is likely that the fig|290402.1.peg.4768 copy is the most strongly conserved. Indeed, if we look at the contents of these clusters it indicates that the other two are predicted to be singletons in C. beijerinckii at this level of homology:
+
+$ db_getPresenceAbsenceTable.py -r "all_I_2.0_c_0.4_m_maxbit" | grep -w -P "(647|6095|6096)"
+
+runid   clusterid       annote  Clostridium_beijerinckii_NCIMB_8052     Clostridium_novyi_NT    Acetobacterium_woodii_DSM_1030
+
+all_I_2.0_c_0.4_m_maxbit        647     6-phosphofructokinase_YP_877380.1_NT01CX_1297   fig|290402.1.peg.4768   fig|386415.1.peg.406    fig|931626.1.peg.1249
+
+all_I_2.0_c_0.4_m_maxbit        6096    6-phosphofructokinase_YP_001308138.1_Cbei_0998  fig|290402.1.peg.992    NONE    NONE
+
+all_I_2.0_c_0.4_m_maxbit        6095    6-phosphofructokinase_YP_001307727.1_Cbei_0584  fig|290402.1.peg.581    NONE    NONE
+
+## Producing a GML file for a cluster
+
+Note: This section requires you to install networkx, a python package for importing and exporting standard Graph formats, among other things.
+
+We provide a function db_makeClusterGraph.py that takes one or more cluster\runID pairs from standard input and outputs GML files. GML is a standard Graph format that is widely supported in graph viewers such as Cytoscape (see https://en.wikipedia.org/wiki/Graph_Modelling_Language for some details). Our implementation creates a graph with the genes in a cluster as nodes, significant BLAST hits as edges, the BLAST scores (with a variety of supported metrics including minbit, maxbit, and log E-value) as edge weights, and annotation and other gene information as attributes for the nodes. In addition, the edges will be colored according to their weight automatically. This allows ready identification of issues such as fusion genes bringing two clusters together, or clusters breaking into pieces with one specific cutoff.
+
+A vizmapper is provided (in lib/ITEP_vizmapper.props) that can be loaded into Cytoscape to make the visualization prettier. At the moment it only works in Cytoscape 2.8 (not in the latest 3.0) due to a bug in 3.0 that makes this version incorrectly read attributes from GML files (the bug has been fixed and will be released in the next version of the 3.0 series). Note however that 2.8 does not correctly color edges based on the BLAST weights, something we're looking for a way to fix.
