@@ -2,13 +2,13 @@
 
 The script that automatically runs BLASTP and BLASTN all vs. all for your organisms is main.sh. It is run as
 
-$ ./main.sh [NCORES]
+    $ ./main.sh [NCORES]
 
 Note that this and the other "main" scripts MUST be run while you are currently in $root or they will not work. This requirement might be fixed in a later version.
 
 For example if you have 16 cores, run
 
-$ ./main.sh 16
+    $ ./main.sh 16
 
 The script will do the following, in order:
 
