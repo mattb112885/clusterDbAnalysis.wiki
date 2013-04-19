@@ -12,7 +12,7 @@ This wiki is intended to show how to perform some useful comparative analyses us
 1. [[Managing multiple ITEP instances on a machine]]
 1. [[Adding and removing genomes from existing ITEP databases]]
 
-## 
+## Building an ITEP database (with examples)
 
 Please follow all of these directions to successfully build a complete ITEP database that will be used in the remainder of the tutorials (note - not all of the tutorials require all of the steps to be completed but for the sake of simplicity we recommend just running all of them)
 
