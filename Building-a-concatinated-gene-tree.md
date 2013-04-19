@@ -1,3 +1,7 @@
+## Why make a concatenated gene tree?
+
+Concatenated gene trees (such as those for ribosomal proteins) are often used to improve the resolution of organism phylogenies - with the caveat that if alignments for genes with different patterns of horizontal gene transfer are concatenated it could lead to a false or muddled signal. Note that the results of doing this analysis is a phylogeny of the **organisms**, which represents some sort of consensus on the phylogeny of the chosen conserved genes within them.
+
 ## Requirements for making a concatenated gene tree
 
 ITEP contains scripts to help you make a concatenated gene tree (from which you can get an organism phylogeny or an overall phylogeny for a specific operon, etc.). However, in order to make such a tree, it is required that all of the alignments that you wish to concatinate:
@@ -36,3 +40,19 @@ Once you have a directory containing ONLY the alignments you want to concatenate
     $ catAlignments.py [alignment_directory] > [concatinated_alignment]
 
 The script will automatically identify which proteins are in the same organisms (they must have ITEP IDs, which they will if you make the FASTA files with ITEP tools) and sequentially add them to the alignment so that the same protein is in the same position for each organism.
+
+## Making the tree
+
+The tree can be made using the wrapper scripts described in "Building alignments and trees" or with your favorite treeing program. The ITEP tools support the Newick format so please ask the tool to output in that format.
+
+The resulting tree will have ITEP organism IDs on the leaves. However, many of the ITEP scripts that use trees require them to have sanitized organism names on the leaves instead (such trees are also much easier to interpret if put into programs such as FigTree for manipulation and analysis). Such a tree can be generated using the replaceOrgWithAbbrev.py function :
+
+    $ cat [newick_file] | replaceOrgWithAbbrev.py > [new_newick_file]
+
+If your **organism IDs** in the input file are sanitized (e.g. fig_\d+_\d+ instead of fig|\d+.\d+), as happens when using the FastTree wrapper, specify the -s flag so that the function will correctly recognize them as organism IDs.
+
+Note - this function can also be used with any other file containing organism IDs or gene IDs (not just a Newick file) to get a quick view of what organisms they represent. However, the results cannot be used by any ITEP scripts that rely on having the original ids. A better function for that purpose is db_addOrganismNameToTable.py which preserves existing table structures and simply adds organism names (and optionally annotations).
+
+Note 2 - The name of both replaceOrgWithAbbrev.py and db_addOrganismNameToTable.py will likely be changed in the near future to more accurately reflect the capabilities \ uses of these two functions.
+
+## 
