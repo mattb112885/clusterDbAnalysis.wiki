@@ -27,7 +27,7 @@ For example, lets make an alignment for our 6-phosphofructokinase cluster runid 
 
 Getting the genes from this cluster and then making an alignment can be done as follows:
 
-    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_getGenesInClusters.py | db_getAlignmentBetweenGenes.py -g 3
+    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_getGenesInClusters.py | db_getAlignmentBetweenGenes.py -g 3 > 647_protein_alignment
 
 The -g 3 is necessary because the gene ID is in the third column. Doing this produces a FASTA file that looks like this (amino acid sequences have been truncated):
 
@@ -42,13 +42,23 @@ You can also align nucleotide sequences for genes directly using the -n flag to 
 
 If you have installed the PAL2NAL program (http://www.bork.embl.de/pal2nal/) you can use it to create a nucleotide alignment by converting an amino acid alignment. This is done automatically by using the -l flag. This capability is useful for producing input for programs that compute selection pressures (e.g. DN\DS ratios) for example, and arguably gives more accurate nucleotide alignments than aligning the nucleotides themselves since amino acids are statistically easier to align than nucleotides.
 
-    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_getGenesInClusters.py | db_getAlignmentBetweenGenes.py -g 3 -l
+    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_getGenesInClusters.py | db_getAlignmentBetweenGenes.py -g 3 -l > 647_nt_alignment_pal2nal
     >fig|290402.1.peg.4768
     ATGAAAAA...
     >fig|931626.1.peg.1249
     ATG---CG...
     >fig|386415.1.peg.406
     ATGAAAAC...
+
+## Automated alignment curation using GBlocks
+
+We have implemented a wrapper script that makes it easier to run the GBlocks program for automated alignment curation. GBlocks removes parts of alignments that are poorly conserved (too many gaps, too diverged of sequences, etc.) - see http://molevol.cmima.csic.es/castresana/Gblocks/Gblocks_documentation.html for details.
+
+Our wrapper script, Gblocks_wrapper.py, has two convenient flags (-s for strict and -r for relaxed) that implement the two sets of recommended settings from the paper describing the software. The user also has fine control over each of the curation parameters accepted by Gblocks (number of gaps allowed at a position, maximum number of contiguous non-conserved positions, etc.). See the help text for details on these.
+
+For example we can use GBlocks to remove poorly conserved regions from the alignment above by running:
+
+    $ cat 647_protein_alignment | Gblocks_wrapper.py -p Gblocks -s > 647_curated_alignment
 
 ## Making trees from alignments
 
