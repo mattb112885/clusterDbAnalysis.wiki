@@ -37,7 +37,7 @@ Lets use the results of this cluster run to evaluate whether reaction PFK is pre
 
 ## Ands and Ors
 
-A Boolean rule can have either an AND or an OR; connecting two genes with an AND implies that both of these genes must be present for a function to occur (note though - it is possible to get more complicated combinations, such as (A AND B) or C which means that C is sufficient to perform a function, but if it is not present both A and B must be present to do it).
+A Boolean rule can have either an AND or an OR; connecting two genes with an AND implies that both of these genes must be present for a function to occur (note though - it is possible to get more complicated combinations, such as ( (A AND B) or C ), which means that C is sufficient to perform a function, but if it is not present both A and B must be present to do it).
 
 Now, lets see what happens if you use "and" instead of "or" in the Boolean rule. Create a new file with the following GPR in it:
 
