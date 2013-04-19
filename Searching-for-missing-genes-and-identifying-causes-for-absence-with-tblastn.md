@@ -32,6 +32,43 @@ We will describe the db_getSequencesFromBlastResults.py function more in the tut
 
 This command appends the following sequence to the tBLASTn results table:
 
-    IMRIKKGVNAKKKHKKVLKLAKGFYGAKSKLYRSANEAVMRAQRSSYVGRKEKKRNFRRLWITRINAGARMYDLSYSKFMFGLKQAGVEIDRKILADLAMNDINAFKDLVEVSKKNLN
+       IMRIKKGVNAKKKHKKVLKLAKGFYGAKSKLYRSANEAVMRAQRSSYVGRKEKKRNFRRLWITRINAGARMYDLSYSKFMFGLKQAGVEIDRKILADLAMNDINAFKDLVEVSKKNLN
 
 The sequence can easily be added to an alignment of L20 proteins to confirm that it is very similar along the entire length.
+
+## Identifying frameshifts, insertions, inversions and nonsense mutations with tBLASTn
+
+NOTE - This function is still somewhat of a work in progress, it gives way more false positives than we would expect due to some design issues that I need to address.
+
+ITEP script db_findBadMutationsFromTblastn.py include crude ways to identify putative frameshift mutations, insertions and inversions with tBLASTn by identifying multiple tBLASTn hits with the same query gene but hits to different locations on the genome that are close to each other. Note that this definition can also lead to false positives if for example a gene is duplicated and the second copy is very close to the first, or multiple distantly related proteins (but still closely enough to show up in a tBLASTn search) are found in close proximity. The definitions are defined in the help text and repeated here (the user can specify the required distances)
+
+If two hits are found within INTERVAL base pairs of each other (where INTERVAL is set by the user)
+* Frameshift: The two hits are on the same strand on different frames
+* Insertion: The two hits are on the same strand on the same frame
+* Inversion: The two hits are on different strands
+
+The script also identifies putative nonsense mutations if a single hit has a stop codon within a user-defined percentage of the total length of the hit.
+
+As an example, when we ran tBLASTn with the 30S ribosomal protein S2 from Acetobacterium woodii as the query, we found that the homologous protein in C. novii is slightly shorter and that the hit goes about 10 amino acids past the stop codon, indicating a possible (small) gene truncation event or a sequencing error at that position.
+
+    $ "echo "fig|931626.1.peg.1904" | db_TBlastN_wrapper.py -f ../organisms > ribosomal_tblastn
+    fig|931626.1.peg.1904   779     931626.1.NC_016894.1    Acetobacterium woodii DSM 1030  2300191 2300967 776     99.61   2e-149   523    1       SAMESTRAND      fig|931626.1.peg.1904   30S ribosomal protein S2_YP_005269607.1_Awo_c19390_rpsB 779     99.61   TBLASTN_CONTIG_931626.1.NC_016894.1_START_2300191_STOP_2300967
+    fig|931626.1.peg.1904   779     386415.1.NC_008593.1    Clostridium novyi NT    1356578 1355847 731     93.84   2e-97    350    -2      SAMESTRAND      fig|386415.1.peg.1248   30S ribosomal protein S2_YP_878222.1_NT01CX_2149_rpsB   701     100.00  TBLASTN_CONTIG_386415.1.NC_008593.1_START_1356578_STOP_1355847
+    fig|931626.1.peg.1904   779     290402.1.NC_009617.1    Clostridium beijerinckii NCIMB 8052     1409826 1410524 698     89.60   9e-94    338    3       SAMESTRAND      fig|290402.1.peg.1180   30S ribosomal protein S2_YP_001308326.1_Cbei_1188_rpsB  701     99.57   TBLASTN_CONTIG_290402.1.NC_009617.1_START_1409826_STOP_1410524
+    queryid, querylen, subcontig, organism, tblaststart, tblastend, tblastlen, queryoverlappct, evalue, bitscore, hitframe, strandedString, targetgeneid, targetannotation, targetgenelen, targetoverlappct, TBLASTN_hitID
+
+Note that the C. novyi gene is only 701 base pairs but the tBLASTn hit was 731 bases. Searching for issues with the db_findBadMutationsFromTblastn.py reveals that there is a potential nonsense mutation here:
+
+    $ cat ribosomal_tblastn | db_findBadMutationsFromTblastn.py
+    386415.1.NC_008593.1    fig|931626.1.peg.1904   1356578 1355847 1356578 1355847 NONSENSE
+
+We can get the sequence from this (since it has a contig ID, start and stop location) using db_getSequencesFromBlastResults. We use -t to turn the DNA sequence into an amino acid sequence.
+
+    $ cat ribosomal_tblastn | db_findBadMutationsFromTblastn.py | db_getSequencesFromBlastResults.py -c -i 1 -s 3 -e 4 -t
+    386415.1.NC_008593.1    fig|931626.1.peg.1904   1356578 1355847 1356578 1355847 NONSENSE        MSIISMKQLLEAGVHFGHQTRRWNPKMAPYIFTERNGIYIIDLQKTVKKVEEAYEFVKSVVADGKEVLFVGTKKQAQEAIEEESLRSGMHFVNNRWLGGMLTNFKTIKTRINKLEQLEKMEEDGTFEVLPKKEVIKLRNEKEKLEKNLGGIKNLDASNLGAIFIVDPRKEKNAIDEAKNLGIPVVAIVDTNCDPDEIDYVIPGNDDAIRAVRLITSKIADAIIEGNQGEQLAE*FKINLLGVCD
+
+Note the "*" 11 amino acids prior to the end of the tBLASTn hit indicating a stop codon, which is less than 10% of the protein. We can tell db_findBadMutationsFromTblastn.py to ignore stop codons that are too close to the end of the protein using the -n flag. E.g. if we don't care about the stop codon if it is less than 5% of way into the protein we use:
+
+    $ cat ribosomal_tblastn | db_findBadMutationsFromTblastn.py -n 5
+
+This returns nothing because the stop codon is less than 5% of the way into the protein.
