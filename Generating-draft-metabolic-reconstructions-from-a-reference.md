@@ -1,8 +1,8 @@
 ## The concept of a GPR
 
-A GPR (gene-protein-reaction relationship) is a Boolean relationship between genes that specifies which combinations of the genes are necessary and\or sufficient for a reaction to be catalyzed in a cell. They are commonly found in genome-scale metabolic reconstructions of specific organisms, which attempt to catalog all of the metabolic reactions in a cell and often (in combination with filling gaps and performing some mathematical transformations) can be used to make quantitative predictions of cellular phenotypes. For review see http://www.nature.com/msb/journal/v5/n1/full/msb200977.html
+A GPR (gene-protein-reaction relationship) is a Boolean relationship between genes that specifies which combinations of the genes are necessary and\or sufficient for a reaction to be catalyzed in a cell. They are commonly found in genome-scale metabolic reconstructions of specific organisms, which attempt to catalog all of the metabolic reactions in a cell and often (in combination with filling gaps and performing some mathematical transformations) can be used to make quantitative predictions of cellular phenotypes ( see [review](http://www.nature.com/msb/journal/v5/n1/full/msb200977.html) )
 
-This is an example of a GPR from the C. beijerinckii model that we will use to illustrate the use of ITEP to propagate reaction calls (the same set of commands can be used with any number of GPRs, allowing you to attempt to propagate an entire model to other organisms in ITEP).
+This is an example of a GPR from the C. beijerinckii model [C. beijerinckii model](https://www.biomedcentral.com/1752-0509/5/130) that we will use to illustrate the use of ITEP to propagate reaction calls (the same set of commands can be used with any number of GPRs, allowing you to attempt to propagate an entire model to other organisms in ITEP).
 
     PFK  ( Cbei_0998 or Cbei_4852 )
 
