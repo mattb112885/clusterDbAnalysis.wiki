@@ -40,7 +40,6 @@ Please follow all of these directions to successfully build a complete ITEP data
 1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
 1. [[Identifying the upstream regions of homologous proteins]]
 1. [[Searching for functions using conserved domains]]
-1. [[Visualizing hits to conserved domains]]
 
 ## Unclassified tutorials
 
