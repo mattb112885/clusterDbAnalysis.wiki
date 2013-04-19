@@ -66,13 +66,12 @@ ITEP includes wrapper scripts that make producing trees from alignments very con
 
 ### FastTree wrapper script
 
-The FastTree wrapper script (FastTree_wrapper.py) accepts a fasta file from stdin and runs the FastTreeMP program (use -p if it is called something different from FastTreeMP) to compute an approximate maximum-likelihood tree from the alignment. For example...
+The FastTree wrapper script (FastTree_wrapper.py) accepts a fasta file from stdin and runs the FastTreeMP program (use -p if it is called something different from FastTreeMP) to compute an approximate maximum-likelihood tree from the alignment. For example, using the amino acid alignment we created above, we have:
 
-    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_getGenesInClusters.py | \
-    db_getAlignmentBetweenGenes.py -g 3 | FastTree_wrapper.py -m WAG -p FastTreeMP
+    $ cat 647_protein_alignment | FastTree_wrapper.py -m WAG -p FastTreeMP
     (fig_290402_1_peg_4768:0.15651,fig_931626_1_peg_1249:0.70213,fig_386415_1_peg_406:0.20289);
 
-You can use -b to specify tell FastTree to perform LOCAL bootstrap estimates (fast but not what most people are familiar with). Alternatively, you can use the -g flag to tell FastTree to run GLOBAL bootstrap analysis of the same type as done by other programs such as RAxML or PhyML. Doing this requires you to have Phylip installed (for the SEQBOOT program) and have downloaded the CompareToBootstrap.pl from the FastTree website (http://www.microbesonline.org/fasttree/treecmp.html).  _The -g flag does not work if you do not have these programs installed._
+You can use -b to specify tell FastTree to perform LOCAL bootstrap estimates (fast but not what most people are familiar with). Alternatively, you can use the -g flag to tell FastTree to run GLOBAL bootstrap analysis of the same type as done by other programs such as RAxML or PhyML. Doing this requires you to have Phylip installed (for the SEQBOOT program) and have downloaded the CompareToBootstrap.pl from the FastTree website (http://www.microbesonline.org/fasttree/treecmp.html).  The -g flag does not work if you do not have these programs installed.
 
 ### RAXML wrapper script
 
