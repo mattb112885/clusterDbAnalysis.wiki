@@ -14,7 +14,7 @@ As you can see, by default, the function prints out the ITEP IDs in each organis
     runid   clusterid       annote  Clostridium_beijerinckii_NCIMB_8052     Clostridium_novyi_NT    Acetobacterium_woodii_DSM_1030
     all_I_2.0_c_0.4_m_maxbit        1424    glutamate racemase_YP_879120.1_NT01CX_0654_murI 1     1   0
 
-The function also lets you print out the number of gene representatives in each cluster\run pair for each organism, or pull out subsets by run ID or by cluster ID (see help text for details). Finally, if you have an organism tree (see "Making alignments and trees") with sanitized organism names as leaf names you can tell the program to sort the columns in a way that makes sense in light of the tree's branching order (so that for example organisms of the same species will group together) using the -t flag.
+The function also lets you print out the number of gene representatives in each cluster\run pair for each organism, or pull out subsets by run ID or by cluster ID (see help text for details). Finally, if you have an organism tree  with sanitized organism names as leaf names (see "Building a concatinated gene tree" for how to build such a tree), you can tell the program to sort the columns in a way that makes sense in light of the tree's branching order (so that for example organisms of the same species will group together) using the -t flag.
 
 ## Types of presence and absence patterns that you can search with ITEP
 
@@ -66,6 +66,6 @@ Where the DNA and amino acid sequences have been truncated for clarity. Note tha
 
 ## Finding presence and absence across an organism tree
 
-This section requires you to have a tree with sanitized organism names on the leaves. A sanitized ID has everything that is not a letter or number in the organism's name (including spaces) replaced with an underscore. See the "Building alignments and trees" tutorial for more details on how to generate such a file.
+This section requires you to have a tree with sanitized organism names on the leaves. A sanitized ID has everything that is not a letter or number in the organism's name (including spaces) replaced with an underscore. See the "Building a concatinated gene tree" tutorial for more details on how to generate such a file.
 
 We have provided a function "makeCoreClusterAnalysisTree.py" that performs presence-absence analysis for every clade in a tree using the same methods as shown above. It produces the number of gene families with the specified properties and displays them on a tree. Optionally, it also produces an Excel file containing the runID\cluster ID pairs and a representative annotation (the one with the highest number of genes) for each cluster identified at each node in the tree (the names of the sheets correspond to the node labels on the tree), allowing quick identification of interesting gain and loss patterns at different stages of evolution.
