@@ -30,8 +30,8 @@ The "steps" here refer to the four steps in Building your Database covered in ab
 1. [[Obtaining a list of bidirectional-best BLAST hits]]
 1. [[Obtaining information about genes]]
 1. [[Building alignments and trees]]
-1. [[Analyzing gene neighborhoods]] - Includes visualizing neighborhoods on a tree
 1. [[Turning ITEP IDs into human-readable formats]]
+1. [[Analyzing gene neighborhoods]] - Includes visualizing neighborhoods on a tree (requires step 2 for best results)
 
 ### Analyses that require steps 1 and 2 above
 
