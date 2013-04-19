@@ -9,7 +9,7 @@ Starting with a geneinfo file (which I will call "geneinfo") from one of these t
 
     $ cat geneinfo | annoteSeq2Fasta.py
 
-ONLY If you used db_getClusterGeneInformation.py to get your gene information, the function will return a list of run IDs and cluster IDs as the last two columns in the geneinfo file. You can then create a separate FASTA file for each runID\clusterID pair in the file using
+Alternatively, if you used db_getClusterGeneInformation.py to get your gene information, the function will return a list of run IDs and cluster IDs as the last two columns in the geneinfo file. You can then create a separate FASTA file for each runID\clusterID pair in the file using
 
     $ cat geneinfo | getClusterFastas.py [results_directory]
 
