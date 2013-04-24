@@ -12,7 +12,7 @@ The ITEP tool for getting upstream regions identifies and warns about several po
 
 ## Obtaining upstream regions for a list of genes
 
-We can get an upstream region for a list of genes using the db_getUpstreamRegion.py function. As an example, we pull out the list of genes in the 6-phosphofructokinase cluster that we have analyzed many times before, and then get the upstream regions of each (the default is to extract the start codon of the query gene plus 100 bases upstream of it, but these can both can be changed with the -n flag):
+We can get an upstream region for a list of genes using the db_getUpstreamRegion.py function. As an example, we pull out the list of genes in the 6-phosphofructokinase cluster that we have analyzed many times before, and then get the upstream regions of each (the default is to extract the start codon of the query gene plus 100 bases upstream of it, but these can both can be changed):
 
     $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_getGenesInClusters.py | db_getUpstreamRegion.py -g 3
     fig|290402.1.peg.4768           TTTATGTACAATAATTCTTGATTAATAAATTATGGTTATATTATGTACACAAGGGTCATTTAAGGTCCCTTTGCGGTATTTTAAGGAGGAAATATATATTATG
