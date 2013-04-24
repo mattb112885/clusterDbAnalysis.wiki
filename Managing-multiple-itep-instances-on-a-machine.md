@@ -18,3 +18,11 @@ In order to change which database you are pointing at you should do the followin
 1. Log out and log back in.
 
 After doing this all references to the database will refer to the database corresponding to the other copy of the repository.
+
+## Checking which ITEP instance you are referencing
+
+You can find the current root directory (which I will call $root in most of this tutorial) by running this simple command:
+
+    $ db_getItepRoot.py
+
+If it looks like you are having strange referencing issues, check this first! If it is pointing to the wrong place, you have sourced the wrong SourceMe.sh file.
