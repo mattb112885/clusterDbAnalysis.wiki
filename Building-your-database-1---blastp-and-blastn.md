@@ -18,7 +18,17 @@ The script will do the following, in order:
 1. The scripts calculate gene neighborhoods for each gene in every organism and cache them
 1. The results of all of these calculations are stored in a SQLite database that is created in $root/db/DATABASE.sqlite
 
-Note: One reason that the FASTA files are kept separate rather than concatinating them before building the BLAST database is that it allows us to add new organisms to the ITEP database and not have to re-run BLAST all vs. all against all of the organisms that had already been run.
+Note: One reason that the FASTA files are kept separate rather than concatenating them before building the BLAST database is that it allows us to add new organisms to the ITEP database and not have to re-run BLAST all vs. all against all of the organisms that had already been run.
+
+The E-value cutoffs for BLASTP and BLASTN default to 1E-5 and 1 respectively. To change them use the following syntax:
+
+    ./main.sh [Ncores] (BLASTP_cutoff) (BLASTN_cutoff)
+
+(Both BLASTP cutoff and BLASTN cutoff are optional - but if you want to specify a BLASTN cutoff you must also specify a BLASTP cutoff). For example the following will cut off both BLASTP and BLASTN at 1E-10.
+
+    ./main.sh 16 1E-10 1E-10
+
+However, NOTE that IF YOU ALREADY HAVE BLAST RESULTS BETWEEN A SET OF ORGANISMS AND SUBSEQUENTLY CHANGE THE CUTOFF IT WONT CHANGE ANYTHING because the already-existing files won't be touched. You need to go in and delete the files (in blastres/ or blastnres/) before the script will re-run them with the new cutoff. If you want to run a lot of BLASTP and BLASTN runs with a different cutoff other than the default, you might want to go into main.sh and change the values for BLASTP_EVALUE and BLASTN_EVALUE to the ones you want so you don't forget to do it every time.
 
 With only three genomes (as in this tutorial) and 9 cores (only 9 BLASTs need to be run) this step takes less than 10 minutes. The time goes up as N^2 where N is the number of organisms, so we recommend running it in a UNIX screen when you are analyzing many genomes.
 
