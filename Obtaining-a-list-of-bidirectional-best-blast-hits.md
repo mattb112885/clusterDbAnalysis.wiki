@@ -15,10 +15,10 @@ To get a list of all BBH with ITEP gene IDs run:
 This is the last two lines of the file:
 
     $ cat all_bbh | tail -2
-    fig|931626.1.peg.1355   fig|386415.1.peg.951    Clostridium novyi NT    49.5229 48.6990
+    fig|931626.1.peg.1355   fig|386415.1.peg.951    Clostridium novyi NT    59.5229 58.5229
     fig|386415.1.peg.1323   fig|386415.1.peg.1323   Clostridium novyi NT    200.0000        200.0000
 
-The columns are: query gene, target gene, target organism, score (log-E value) from query to target and score from target to query.
+The columns are: query gene, target gene, target organism, score (log-E value) from query to target and score from target to query. (Note - the exact scores might change from BLAST version to version)
 
 To specify minbit or maxbit scores, just use the -m flag (-m minbit or -m maxbit)
 
