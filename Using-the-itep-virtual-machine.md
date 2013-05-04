@@ -1,15 +1,20 @@
+The ITEP virtual machine is intended to be a convenient way for people to build and perform analysis on ITEP databases from any host operating system (linux, mac, or windows). It includes a pre-built tutorial database, space for users to build their own database, and complete installations of all dependencies.
 
 ## Obtaining the ITEP virtual machine
 
 TODO - link to where to download this
 
-The Virtual machine (VM) Operating System is Ubuntu 13 with a single user "ITEP" (password is ITEP). The default size of the hard drive is 50 GB but it is dynamically allocated so as long as the host has sufficient hard drive space, it should expand to the size of your actual data. If you have a large number of genomes to analyze (more than 50 or so), we highly recommend NOT using the VM and installing ITEP and its dependencies on a Linux server instead.
+
+
+WARNING: The default size of the virtual hard drive is 50 GB, but it is dynamically allocated so as long as the host has sufficient hard drive space, it should expand to the size of your actual data. However, due to potential issues with this (e.g. it takes time to reallocate), and the significant computational resources required to build large databases, we recommend NOT using the VM to analyze large numbers of genomes (more than 50). For such analyses we recommend instead instead installing ITEP and its dependencies on a Linux server using the directions found at [Installing ITEP on your machine](https://github.com/mattb112885/clusterDbAnalysis/wiki/Installing-itep-on-your-machine)
 
 ## Loading the VM in VirtualBox
 
 TODO - directions on how to load up the VM
 
 By default the VM will only use one core. To improve the speed of database building and some of the analyses, you should allow it to use more cores.  Once you load your machine into VirtualBox, right click on it and click "settings...". Then go to "system" on the left-side menu, and click on the "processors" tab. Note that you will only be able to do this if your host machine has hardware virtualization capabilities.
+
+The Virtual machine (VM) Operating System is Ubuntu 13 with a single user "ITEP" (password is ITEP). To get started, type that password in if it asks for it, then click the "ITEP" icon on the desktop that appears. You will start in /home/itep .
 
 ## What is in the VM
 
