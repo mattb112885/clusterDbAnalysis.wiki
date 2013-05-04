@@ -17,6 +17,7 @@ This wiki is intended to show how to perform some useful comparative analyses us
 
 Follow all of these directions to successfully build a complete ITEP database. We have done these steps for you in the virtual machine's "tutorial" copy of ITEP, so you can follow along with the rest of the tutorial without performing these steps yourself. However, it is necessary to perform these steps to build a new ITEP database with your own set of organisms. Therefore, it is still important to read these directions and understand what we did to build the example database.
 
+
 1. [[How to import genomes and format them for use with ITEP]]
 1. [[Specifying lists of organisms to cluster]]
 1. [[Building your database 1 - BLASTP and BLASTN]]
@@ -25,6 +26,8 @@ Follow all of these directions to successfully build a complete ITEP database. W
 1. [[Building your database 4 - RPSBLAST]]
 
 ## Comparative genomics with ITEP
+
+Note: If you decide to try to follow the following with your own install of ITEP (and not using the VM) the exact cluster IDs could vary slightly due to E-value differences in BLAST between different versions, possible changes in ordering of outputs, etc. However the gene IDs and their corresponding information should always be exactly the same for the same input.
 
 1. [[Searching for genes by gene properties]]
 1. [[Searching for genes by homology with other genes]]
