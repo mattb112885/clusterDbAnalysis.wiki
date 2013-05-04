@@ -15,7 +15,7 @@ This wiki is intended to show how to perform some useful comparative analyses us
 
 ## Building an ITEP database (with examples)
 
-Please follow all of these directions to successfully build a complete ITEP database that will be used in the remainder of the tutorials (note - not all of the tutorials require all of the steps to be completed but for the sake of simplicity we recommend just running all of them)
+Follow all of these directions to successfully build a complete ITEP database. We have done these steps for you in the virtual machine's "tutorial" copy of ITEP, so you can follow along with the rest of the tutorial without following these steps, but it would be necessary to perform these steps for any user-specified set of organisms, and therefore it's important to read them and understand what we did.
 
 1. [[How to import genomes and format them for use with ITEP]]
 1. [[Specifying lists of organisms to cluster]]
