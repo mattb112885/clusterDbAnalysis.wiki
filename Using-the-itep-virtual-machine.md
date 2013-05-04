@@ -1,16 +1,16 @@
-== Obtaining the ITEP virtual machine ==
+# Obtaining the ITEP virtual machine
 
 TODO - link to where to download this
 
-The VM OS is Ubuntu 13 with a single user "ITEP" (password is ITEP). The default size of the hard drive is 50 GB but it is dynamically allocated so as long as the host has sufficient hard drive space, it should expand to the size of your actual data. If you have a large number of genomes to analyze (more than 50 or so), we highly recommend NOT using the VM and installing ITEP and its dependencies on a Linux server instead.
+The Virtual machine (VM) Operating System is Ubuntu 13 with a single user "ITEP" (password is ITEP). The default size of the hard drive is 50 GB but it is dynamically allocated so as long as the host has sufficient hard drive space, it should expand to the size of your actual data. If you have a large number of genomes to analyze (more than 50 or so), we highly recommend NOT using the VM and installing ITEP and its dependencies on a Linux server instead.
 
-== Loading the VM in VirtualBox ==
+# Loading the VM in VirtualBox
 
 TODO - directions on how to load up the VM
 
 By default the VM will only use one core. To improve the speed of database building and some of the analyses, you should allow it to use more cores.  Once you load your machine into VirtualBox, right click on it and click "settings...". Then go to "system" on the left-side menu, and click on the "processors" tab. Note that you will only be able to do this if your host machine has hardware virtualization capabilities.
 
-== What is in the VM ==
+# What is in the VM
 
 The VM includes two copies of ITEP - one pre-built database containing the three genomes we will focus on in this tutorial, and one empty copy. The empty one is intended to be used with a user's own genomes. The VM also includes up-to-date versions (as of May 2013) of all of the dependencies for the ITEP scripts.
 
