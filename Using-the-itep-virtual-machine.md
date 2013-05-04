@@ -4,13 +4,18 @@ The ITEP virtual machine is intended to be a convenient way for people to build 
 
 TODO - link to where to download this
 
-
-
 WARNING: The default size of the virtual hard drive is 50 GB, but it is dynamically allocated so as long as the host has sufficient hard drive space, it should expand to the size of your actual data. However, due to potential issues with this (e.g. it takes time to reallocate), and the significant computational resources required to build large databases, we recommend NOT using the VM to analyze large numbers of genomes (more than 50). For such analyses we recommend instead instead installing ITEP and its dependencies on a Linux server using the directions found at [Installing ITEP on your machine](https://github.com/mattb112885/clusterDbAnalysis/wiki/Installing-itep-on-your-machine)
 
 ## Loading the VM in VirtualBox
 
-TODO - directions on how to load up the VM
+The virtual machine (VM) is a single .ova file. To open it in VirtualBox:
+
+1. Start up the VirtualBox program. 
+1. Go to file -> import appliance...
+1. Click on the "open appliance" button and select the .ova file you downloaded.
+1. Click "next" then "import".
+
+It will take about 10 minutes to import the appliance. Once it's imported, you can select it and click "start" to boot it up.
 
 By default the VM will only use one core. To improve the speed of database building and some of the analyses, you should allow it to use more cores.  Once you load your machine into VirtualBox, right click on it and click "settings...". Then go to "system" on the left-side menu, and click on the "processors" tab. Note that you will only be able to do this if your host machine has hardware virtualization capabilities.
 
