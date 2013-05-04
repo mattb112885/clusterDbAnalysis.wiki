@@ -1,5 +1,3 @@
-Before running the scripts in this tutorial you should have first completed the directions step 1 and 2 for building the ITEP database.
-
 ## Fetching pre-computed presence and absence patterns
 
 The database stores a pre-computed table of which genes are present and absent in each organism for each of the clusters in the database. To access this table (or subsets of it) use the db_getPresenceAbsenceTable.py function. Just calling the function without any arguments prints out the entire table (with every cluster run and every cluster). Only the first two rows are shown in the example below:
