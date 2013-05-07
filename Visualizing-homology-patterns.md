@@ -33,7 +33,7 @@ The function can also optionally use BLASTN as the scoring basis between the gen
 
 ### Importing into Cytoscape
 
-A vizmapper is provided (in lib/ITEP_vizmapper.props) that can be loaded into Cytoscape to make the visualization prettier. At the moment it only works in Cytoscape 2.8 (not in the latest 3.0) due to a bug in 3.0 that makes this version incorrectly read attributes from GML files (the bug has been fixed and will be released in the next version of the 3.0 series). Note however that 2.8 does not correctly color edges based on the BLAST weights, something we're looking for a way to fix.
+A vizmapper is provided (in lib/ITEP_vizmapper.props) that can be loaded into Cytoscape to make the visualization prettier. Different parts of it work in 2.8 and 3.0.1.
 
 Here's some directions on how to import a GML file into Cytoscape 2.8:
 
@@ -45,4 +45,15 @@ Here's some directions on how to import a GML file into Cytoscape 2.8:
 1. In the "Vizmapper" tab click on the vizmapper called "complete_I_2.0_...". This should turn the nodes yellow and make organism names appear in them.
 1. Lay out the nodes by going to layout -> cytoscape layouts -> force-directed layout -> weight
 
-That's it! You can also color by weight by creating a continuous mapping (based on weight) for edge color.
+Here's how to do it in 3.0.1:
+
+1. When you open Cytoscape it asks you for how to begin - select "from network file..." (on the left side)
+1. Find your GML file and select it.
+1. Go to file -> import -> Vizmap file...
+1. Locate the "ITEP_vizmapper.props" file and load it.
+1. In the "Vizmapper" tab click on the vizmapper called "complete_I_2.0_...". This should turn the nodes yellow (it should also make organism names appear but it doesn't work at the moment).
+1. Lay out the nodes by going to layout -> perfuse force-directed layout -> weight
+
+
+
+
