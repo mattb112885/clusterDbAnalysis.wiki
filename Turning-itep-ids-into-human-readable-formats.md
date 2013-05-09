@@ -36,11 +36,11 @@ Once you have a translation table you like, take the file ("itep_id_file") with 
 
     $ cat itep_id_file | replaceGeneNamesWithAliases.py translation_table
 
-See "Obtaining a list of bidirectional best blast hits" for an example of this in action.
+See [Obtaining a list of bidirectional best blast hits](https://github.com/mattb112885/clusterDbAnalysis/wiki/Obtaining-a-list-of-bidirectional-best-blast-hits) for an example of this in action.
 
 ## Replacing an alias with a gene ID
 
-The aliases file can also be used to find the ITEP ID for a given alias by calling replaceAliasesWithGeneNames.py (see "Generating draft metabolic reconstructions from a reference" for an example).
+The aliases file can also be used to find the ITEP ID for a given alias by calling replaceAliasesWithGeneNames.py (see [Generating draft metabolic reconstructions from a reference](https://github.com/mattb112885/clusterDbAnalysis/wiki/Generating-draft-metabolic-reconstructions-from-a-reference) for an example).
 
 ## Replacing organism IDs with organism names
 
