@@ -1,6 +1,6 @@
 ## Performing a cluster run
 
-Before running MCL clustering make sure you have set up any groups of organisms that you want to cluster (see "Specifying lists of organisms to cluster"). By default clustering is run on all organisms you have downloaded and imported into ITEP. You also have to have already run main.sh (see "Building your database 1") to get the BLASTP results for all vs. all.
+Before running MCL clustering make sure you have set up any groups of organisms that you want to cluster (see [Specifying lists of organisms to cluster](https://github.com/mattb112885/clusterDbAnalysis/wiki/Specifying-lists-of-organisms-to-cluster)"Specifying lists of organisms to cluster"). By default clustering is run on all organisms you have downloaded and imported into ITEP. You also have to have already run main.sh (see "Building your database 1") to get the BLASTP results for all vs. all.
 
 To run MCL clustering run the following command FROM $root (it will NOT work if you run it from another directory):
 
