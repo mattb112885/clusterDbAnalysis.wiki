@@ -41,6 +41,20 @@ nucleotide_sequence is the nucleotide sequence encoding for the protein and aa_s
 
 All other fields (location, aliases, figfam, evidence_codes, ...) are not used for anything by ITEP.
 
+### Organism file format (automatically generated)
+
+A file called "organisms" is automatically generated from the names of the Genbank files in genbank/ and from the organism field of those Genbank files. It is a two-column table with organism name in the first column and organism ID in the second column.
+
+The organism ID matches the regular expression "\d+\.\d+". 
+
+Organism names can have spaces or some special characters but semicolons and quotes are not allowed. Many functions that output formats that are sensitive to special characters (SVG, Newick) will sanitize the names of organisms and\or their IDs by replacing all non-alphanumeric characters with underscores.
+
+### Groups file format
+
+The groups file is automatically-generated with an "all" group containing all organisms in the ITEP database. It is a two-column tab-delimited table; the first column contains the group's name and the second column is a semicolon-delimited list of organisms in that group.
+
+Organism names in the groups file must match the organism names in the organisms file exactly. You are not allowed to have multiple group names for the same group of organisms or to have the same name refer to different groups of organisms.
+
 ## Output file formats
 
 Most of the ITEP scripts output tab-delimited files with various fields (see individual functions for details). The others support specific widely-used file formats:
