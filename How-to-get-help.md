@@ -7,4 +7,4 @@ If you find a bug in the toolkit please search for it in the issues ([here](http
 
 ## Asking questions
 
-Please also use the issue tracker to search for and answer questions related to usage of the toolkit (search both open and closed bugs). The maintainer will tag all usage questions with the "question" tag and answer them as they come in. Frequently asked questions will likely get their own pages on the Wiki.
+Please also use the issue tracker to search for questions related to the toolkit (search both open and closed bugs). If no one has asked your question before, please file an issue with your question. and answer questions related to usage of the toolkit. The maintainer will tag all usage questions with the "question" tag and answer them as they come in. Frequently asked questions will likely get their own pages on the Wiki.
