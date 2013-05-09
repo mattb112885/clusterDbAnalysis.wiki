@@ -21,13 +21,13 @@ Amino acid or nucleotide sequences (depending on the type of BLAST) can also be 
 
 There are many programs available to make a multiple alignment of sequences. If you have a list of genes and are OK with using MAFFT for the alignments, we have provided a wrapper script db_getAlignmentBetweenGenes.py that accepts a list of gene IDs and automatically produces a multiple alignment. The script uses the --auto flag in MAFFT, which chooses more accurate alignment algorithms for small numbers of proteins and faster algorithms for larger numbers of proteins. 
 
-For example, lets make an alignment for our 6-phosphofructokinase cluster runid = all_I_2.0_c_0.4_m_maxbit and clusterid = 647 - recall that in an earlier tutorial we got a list of the clusters with genes annotated as 6-phosphofructokinase using this command:
+For example, lets make an alignment for our 6-phosphofructokinase cluster runid = all_I_2.0_c_0.4_m_maxbit and clusterid = 649 - recall that in an earlier tutorial we got a list of the clusters with genes annotated as 6-phosphofructokinase using this command:
  
     $ db_getGenesWithAnnotation.py "6-phosphofructokinase" | db_getClustersContainingGenes.py 
 
 Getting the genes from this cluster and then making an alignment can be done as follows:
 
-    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_getGenesInClusters.py | db_getAlignmentBetweenGenes.py -g 3 > 647_protein_alignment
+    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "649" | db_getGenesInClusters.py | db_getAlignmentBetweenGenes.py -g 3 > 649_protein_alignment
 
 The -g 3 is necessary because the gene ID is in the third column. Doing this produces a FASTA file that looks like this (amino acid sequences have been truncated):
 
@@ -42,7 +42,7 @@ You can also align nucleotide sequences for genes directly using the -n flag to 
 
 If you have installed the PAL2NAL program (http://www.bork.embl.de/pal2nal/) you can use it to create a nucleotide alignment by converting an amino acid alignment. This is done automatically by using the -l flag. This capability is useful for producing input for programs that compute selection pressures (e.g. DN\DS ratios) for example, and arguably gives more accurate nucleotide alignments than aligning the nucleotides themselves since amino acids are statistically easier to align than nucleotides.
 
-    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "647" | db_getGenesInClusters.py | db_getAlignmentBetweenGenes.py -g 3 -l > 647_nt_alignment_pal2nal
+    $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "649" | db_getGenesInClusters.py | db_getAlignmentBetweenGenes.py -g 3 -l > 649_nt_alignment_pal2nal
     >fig|290402.1.peg.4768
     ATGAAAAA...
     >fig|931626.1.peg.1249
@@ -58,7 +58,7 @@ Our wrapper script, Gblocks_wrapper.py, has two convenient flags (-s for strict 
 
 For example we can use GBlocks to remove poorly conserved regions from the alignment above by running:
 
-    $ cat 647_protein_alignment | Gblocks_wrapper.py -p Gblocks -s > 647_curated_alignment
+    $ cat 649_protein_alignment | Gblocks_wrapper.py -p Gblocks -s > 649_trimmed_alignment
 
 ## Making trees from alignments
 
@@ -66,10 +66,10 @@ ITEP includes wrapper scripts that make producing trees from alignments very con
 
 ### FastTree wrapper script
 
-The FastTree wrapper script (FastTree_wrapper.py) accepts a fasta file from stdin and runs the FastTreeMP program (use -p if it is called something different from FastTreeMP) to compute an approximate maximum-likelihood tree from the alignment. For example, using the amino acid alignment we created above, we have:
+The FastTree wrapper script (FastTree_wrapper.py) accepts a fasta file from stdin and runs the FastTreeMP program (use -p if it is called something different from FastTreeMP - fasttree in the example below, which corresponds to the program's name in the virtual machine) to compute an approximate maximum-likelihood tree from the alignment. For example, using the amino acid alignment we created above, we have:
 
-    $ cat 647_protein_alignment | FastTree_wrapper.py -m WAG -p FastTreeMP
-    (fig_290402_1_peg_4768:0.15651,fig_931626_1_peg_1249:0.70213,fig_386415_1_peg_406:0.20289);
+    $ cat 649_trimmed_alignment | FastTree_wrapper.py -m WAG -p fasttree
+    (fig_290402_1_peg_4768:0.15942,fig_931626_1_peg_1249:0.69610,fig_386415_1_peg_406:0.19652);
 
 You can use -b to specify tell FastTree to perform LOCAL bootstrap estimates (fast but not what most people are familiar with). Alternatively, you can use the -g flag to tell FastTree to run GLOBAL bootstrap analysis of the same type as done by other programs such as RAxML or PhyML. Doing this requires you to have Phylip installed (for the SEQBOOT program) and have downloaded the CompareToBootstrap.pl from the FastTree website (http://www.microbesonline.org/fasttree/treecmp.html).  The -g flag does not work if you do not have these programs installed.
 
@@ -80,6 +80,6 @@ The RaxML wrapper script (RaxML_wrapper.py) automatically takes care of many of 
 Note that RaxML doesn't allow you to run it with only three proteins (unlike FastTree) - to illustrate that you can use the wrapper on larger clusters, here's how you could make a RAxML tree for cluster number 1:
 
     $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "1" | db_getGenesInClusters.py | \
-    db_getAlignmentBetweenGenes.py -g 3 | RaxML_wrapper.py
+    db_getAlignmentBetweenGenes.py -g 3 | RaxML_wrapper.py -p raxmlHPC
 
 Other options are also available (such as the ability to generate input files for use with CONSEL automatically or to generate bootstraps).
