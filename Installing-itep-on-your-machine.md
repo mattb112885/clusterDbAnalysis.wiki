@@ -16,6 +16,21 @@ Once you have done this, create a folder for ITEP and navigate to it. Then run
 
 Type your passphrase if you have one attached to your SSH key.
 
+## Verifying permissions
+
+You will need to set the execute ("x") bit on all of the python and sh scripts in the repo (EXCEPT for SourceMe.sh) if they aren't already set.
+
+Make sure all the .py and .sh files in the src/ directory are executable:
+    $ chmod u+x src/*.py
+    $ chmod u+x src/*.sh
+
+Do the same with the src/internal and src/utilities directories:
+    $ chmod u+x src/internal/*.py
+    $ chmod u+x src/internal/*.sh
+    $ chmod u+x src/utilities/*.py
+    $ chmod u+x src/utilities/*.sh
+
+
 ## Setting up paths and python directories
 
 Note the location of the SourceMe.sh file (I'll call this $SOURCEDIR). Using your favorite editor (I use emacs) open up your .bashrc file (~/.bashrc) and add the following line to the bottom:
