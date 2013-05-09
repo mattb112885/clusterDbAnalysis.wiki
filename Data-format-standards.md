@@ -51,7 +51,7 @@ Organism names can have spaces or some special characters but semicolons and quo
 
 ### Groups file format
 
-The groups file is automatically-generated with an "all" group containing all organisms in the ITEP database. It is a two-column tab-delimited table; the first column contains the group's name and the second column is a semicolon-delimited list of organisms in that group.
+The groups file is automatically-generated with an "all" group containing all organisms in the ITEP database. Other groups can be added manually or with the help of the addGroupByMatch.py function. It is a two-column tab-delimited table; the first column contains the group's name and the second column is a semicolon-delimited list of organisms in that group.
 
 Organism names in the groups file must match the organism names in the organisms file exactly. You are not allowed to have multiple group names for the same group of organisms or to have the same name refer to different groups of organisms.
 
