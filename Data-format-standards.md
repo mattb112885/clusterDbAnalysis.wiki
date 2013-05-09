@@ -40,3 +40,12 @@ Function is the functional annotation.
 nucleotide_sequence is the nucleotide sequence encoding for the protein and aa_sequence is the translated amino acid sequence.
 
 All other fields (location, aliases, figfam, evidence_codes, ...) are not used for anything by ITEP.
+
+## Output file formats
+
+Most of the ITEP scripts output tab-delimited files with various fields (see individual functions for details). The others support specific widely-used file formats:
+
+* Alignments: FASTA
+* Trees: Newick
+* Graphs: GML
+* Images: SVG or PNG
