@@ -1,20 +1,20 @@
 There are two steps to data setup: Obtaining a Genbank file from your desired source, and running convertGenbankToTable.py to deal with all of the pre-processing necessary for import into ITEP. This tutorial covers many ways to get Genbank files and the use of that function.
 
-# Obtaining Genbank files
+## Obtaining Genbank files
 
-## Setting up data import from NCBI Genbank
+### Setting up data import from NCBI Genbank
 
 1. Obtain genbank files for your organism. You can download these from ftp://ftp.ncbi.nih.gov/genomes/ and its subfolders.
 1. Concatinate the genbank files if there is more than one contig (we need a “multi-genbank” file)
 1. Put the genbank file in any folder EXCEPT $ROOT/genbank.
 
-## Setting up data import from PubSEED
+### Setting up data import from PubSEED
 
 1. Identify the SEED ID for your organism by searching for it on the SEED website (pubseed.theseed.org)
 1. Navigate to the following URL: ftp://ftp.theseed.org/genomes/genbank/
 1. Download the genbank file and place it in any folder EXCEPT $ROOT/genbank
 
-## Setting up data import from RAST
+### Setting up data import from RAST
 
 Every RAST job is given a "jobID". We have included a script that uses the MyRAST API to download results files from RAST (using it requires that you have installed MyRAST). The one you will need is the Genbank file.
 
@@ -26,7 +26,7 @@ Every RAST job is given a "jobID". We have included a script that uses the MyRAS
 
 Put the Genbank files anywhere EXCEPT $ROOT/genbank.
 
-## Setting up data import from the DOE KnowledgeBase (kbase.us)
+### Setting up data import from the DOE KnowledgeBase (kbase.us)
 
 This set of directions assumes you have a FASTA file for the whole genome (unannotated) available. There is also a stand-alone version of KBase that can be used to run the IRIS commands, but the current release is very heavy-weight.
 
@@ -41,12 +41,13 @@ This set of directions assumes you have a FASTA file for the whole genome (unann
 1. Run the following command (in ITEP) to convert it to a Genbank file. Save the genbank file anywhere EXCEPT $ROOT/genbank
 $ kbaseGenomeToGenbank.py -t [taxid] ANNOTATED_GENOME_OBJECT_NAME > GENBANK_FILE_NAME.gbk
 
-# Formatting a Genbank file for use with ITEP
+## Formatting a Genbank file for use with ITEP
 
 Genbank files from any of the above sources will work with the following directions. User-supplied Genbank files should also work as long as they contain a TaxID, DNA sequences, an organism name and called genes in the appropriate places in the file.
 
-1. Run the following command: 
-$ convertGenbank2table.py -g [genbank_file] -v [versionnum]
+The command to use is the following:
+
+     $ convertGenbank2table.py -g [genbank_file] -v [versionnum]
 
 This command will automatically copy your genbank file to $ROOT/genbank/[taxid].[versionnum].gbk, create a tab-delimited file with ITEP's required format in $ROOT/genbank/[taxid].[versionnum].txt, and add protein IDs, gene names, and locus tags from the Genbank file to an aliases file which is located in $ROOT/aliases/aliases . If you have aliases to add later that aren’t in the Genbank file you can add them manually to that file.
 
