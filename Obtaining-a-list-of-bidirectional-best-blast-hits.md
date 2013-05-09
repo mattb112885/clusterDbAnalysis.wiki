@@ -30,7 +30,7 @@ It might be desired to use locus tags instead of gene IDs for all of these bidir
 
 Then use it as input to the replaceGeneNamesWithAliases.py function. The same two lines as shown above for the bidirectional-best hits are repeated below after replacement.
 
-    $ cat all_bbh | replaceGeneNamesWithAliases.py -n locus_tags
+    $ cat all_bbh | replaceGeneNamesWithAliases.py -n locus_tags | tail -2
     Awo_c0013055    NT01CX_087651   Clostridium novyi NT    59.5229 58.5229
     NT01CX_0868323  NT01CX_0868323  Clostridium novyi NT    200.0000        200.0000
 
