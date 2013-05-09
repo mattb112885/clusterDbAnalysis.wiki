@@ -9,14 +9,14 @@ We have included a program called db_TBlastN_wrapper.py that solves these proble
 As an example, we searched for ribosomal protein L20 in Acetobacterium woodii (which does not have an annotated copy in the RefSeq annotation of Acetobacterium woodii), organism ID 931626.1, using the C. beijerinckii gene (Cbei_1571) as a seed.
 
     $ db_getGenesWithAnnotation.py "L20" | grep "Cbei" | db_TBlastN_wrapper.py -o 931626.1 > tblastn_results
-    fig|290402.1.peg.1555   359     931626.1.NC_016894.1    Acetobacterium woodii DSM 1030  2362582 2362229 353     98.33   8e-33    132    -3      NOGENE                                  TBLASTN_CONTIG_931626.1.NC_016894.1_START_2362582_STOP_2362229
+    fig|290402.1.peg.1555   359     931626.1.NC_016894.1    Acetobacterium woodii DSM 1030  2362582 2362229 353     98.33   1e-36    132    -3      NOGENE                                  TBLASTN_CONTIG_931626.1.NC_016894.1_START_2362582_STOP_2362229
 
 This indicates that there is a strong hit with length 353 (to a protein with length 359) in a region with no called gene. 
 
 On the other hand, running it against C. novyi (organism ID 386415.1) finds a strong hit with 99.16% overlap with a called gene (fig|386415.1.peg.862) with a predicted function as an L20 ribosomal protein:
 
     $ db_getGenesWithAnnotation.py "L20" | grep "Cbei" | db_TBlastN_wrapper.py -o 386415.1
-    fig|290402.1.peg.1555   359     386415.1.NC_008593.1    Clostridium novyi NT    965021  965377  356     99.16   3e-48    183    2       SAMESTRAND      fig|386415.1.peg.862    50S ribosomal protein L20_YP_877836.1_NT01CX_1763_rplT 359     99.16   TBLASTN_CONTIG_386415.1.NC_008593.1_START_965021_STOP_965377
+    fig|290402.1.peg.1555	359	386415.1.NC_008593.1	Clostridium novyi NT	965021	965377	356	99.16	2e-54	 183	2	SAMESTRAND	fig|386415.1.peg.862	50S ribosomal protein L20_YP_877836.1_NT01CX_1763_rplT	359	99.16	TBLASTN_CONTIG_386415.1.NC_008593.1_START_965021_STOP_965377
 
 It is important to check four values here to ensure robustness of the interaction between the called gene and the tBLASTn hit: the overlap percentage between the hit and the called gene (99.16%), the length of the called gene (359), the length of the tBLASTn hit (359) and the length of the query gene (359). If the latter three are all close in magnitude and the overlap is high, it is almost certainly a correct call. However, often the overlap percentage will be low due to mistaken start site calls in the annotation or other errors, in which case the gene association cannot be trusted.
 
@@ -51,10 +51,10 @@ The script also identifies putative nonsense mutations if a single hit has a sto
 
 As an example, when we ran tBLASTn with the 30S ribosomal protein S2 from Acetobacterium woodii as the query, we found that the homologous protein in C. novii is slightly shorter and that the hit goes about 10 amino acids past the stop codon, indicating a possible (small) gene truncation event or a sequencing error at that position.
 
-    $ "echo "fig|931626.1.peg.1904" | db_TBlastN_wrapper.py -f ../organisms > ribosomal_tblastn
-    fig|931626.1.peg.1904   779     931626.1.NC_016894.1    Acetobacterium woodii DSM 1030  2300191 2300967 776     99.61   2e-149   523    1       SAMESTRAND      fig|931626.1.peg.1904   30S ribosomal protein S2_YP_005269607.1_Awo_c19390_rpsB 779     99.61   TBLASTN_CONTIG_931626.1.NC_016894.1_START_2300191_STOP_2300967
-    fig|931626.1.peg.1904   779     386415.1.NC_008593.1    Clostridium novyi NT    1356578 1355847 731     93.84   2e-97    350    -2      SAMESTRAND      fig|386415.1.peg.1248   30S ribosomal protein S2_YP_878222.1_NT01CX_2149_rpsB   701     100.00  TBLASTN_CONTIG_386415.1.NC_008593.1_START_1356578_STOP_1355847
-    fig|931626.1.peg.1904   779     290402.1.NC_009617.1    Clostridium beijerinckii NCIMB 8052     1409826 1410524 698     89.60   9e-94    338    3       SAMESTRAND      fig|290402.1.peg.1180   30S ribosomal protein S2_YP_001308326.1_Cbei_1188_rpsB  701     99.57   TBLASTN_CONTIG_290402.1.NC_009617.1_START_1409826_STOP_1410524
+    $ echo "fig|931626.1.peg.1904" | db_TBlastN_wrapper.py -f ../organisms > ribosomal_tblastn
+    fig|931626.1.peg.1904   779     931626.1.NC_016894.1    Acetobacterium woodii DSM 1030  2300191 2300967 776     99.61   1e-169   523    1       SAMESTRAND      fig|931626.1.peg.1904   30S ribosomal protein S2_YP_005269607.1_Awo_c19390_rpsB 779     99.61   TBLASTN_CONTIG_931626.1.NC_016894.1_START_2300191_STOP_2300967
+    fig|931626.1.peg.1904   779     386415.1.NC_008593.1    Clostridium novyi NT    1356578 1355847 731     93.84   2e-109   350    -2      SAMESTRAND      fig|386415.1.peg.1248   30S ribosomal protein S2_YP_878222.1_NT01CX_2149_rpsB   701     100.00  TBLASTN_CONTIG_386415.1.NC_008593.1_START_1356578_STOP_1355847
+    fig|931626.1.peg.1904   779     290402.1.NC_009617.1    Clostridium beijerinckii NCIMB 8052     1409826 1410524 698     89.60   3e-105   338    3       SAMESTRAND      fig|290402.1.peg.1180   30S ribosomal protein S2_YP_001308326.1_Cbei_1188_rpsB  701     99.57   TBLASTN_CONTIG_290402.1.NC_009617.1_START_1409826_STOP_141052
     queryid, querylen, subcontig, organism, tblaststart, tblastend, tblastlen, queryoverlappct, evalue, bitscore, hitframe, strandedString, targetgeneid, targetannotation, targetgenelen, targetoverlappct, TBLASTN_hitID
 
 Note that the C. novyi gene is only 701 base pairs but the tBLASTn hit was 731 bases. Searching for issues with the db_findBadMutationsFromTblastn.py reveals that there is a potential nonsense mutation here:
