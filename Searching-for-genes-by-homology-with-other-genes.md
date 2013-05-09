@@ -39,8 +39,8 @@ You can tell whether these genes are actually homologous (and how strongly so th
 
 Two lines in the output are
 
-    fig|290402.1.peg.581    fig|290402.1.peg.4768   27.55   294     167     12      1       279     1       263     9e-13   68.6    833.0   637.0
-    fig|290402.1.peg.992    fig|290402.1.peg.4768   37.97   345     178     5       5       349     1       309     4e-60   225.0   723.0   637.0
+    fig|290402.1.peg.581    fig|290402.1.peg.4768   27.55   294     167     12      1       279     1       263     1e-13   68.6    833.0   637.0
+    fig|290402.1.peg.992    fig|290402.1.peg.4768   37.97   345     178     5       5       349     1       309     5e-71   225.0   723.0   637.0
 
 Suggesting that the two copies fig|290402.1.peg.581 and fig|290402.1.peg.4768 are not very strongly homologous, while fig|290402.1.peg.992 and fig|290402.1.peg.4768 are more closely related.
 
