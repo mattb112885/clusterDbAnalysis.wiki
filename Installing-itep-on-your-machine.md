@@ -21,13 +21,19 @@ Type your passphrase if you have one attached to your SSH key.
 You will need to set the execute ("x") bit on all of the python and sh scripts in the repo (EXCEPT for SourceMe.sh) if they aren't already set.
 
 Make sure all the .py and .sh files in the src/ directory are executable:
+
     $ chmod u+x src/*.py
+
     $ chmod u+x src/*.sh
 
 Do the same with the src/internal and src/utilities directories:
+
     $ chmod u+x src/internal/*.py
+
     $ chmod u+x src/internal/*.sh
+
     $ chmod u+x src/utilities/*.py
+
     $ chmod u+x src/utilities/*.sh
 
 
@@ -49,15 +55,17 @@ The following is a complete list of direct dependencies for ITEP. Which dependen
 
 ### REQUIRED packages: 
 
-    NCBI BLAST+: Download from the NCBI website at ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ . Note that the version of BLAST on the current Ubunutu repositories is NOT BLAST+.
-    MCL: Clustering tool that is the workhorse of the toolkit. Download from the MCL website (http://micans.org/mcl/) and follow their directions to install.
-    Sqlite: Download from the SQLite website (due to warning below). https://www.sqlite.org/ . Follow their directions to install
-    Python: If this doesn't come with your distro run $ sudo apt-get install python2.6 or python 2.7
-    (Python packages)
-    Biopython: Used for writing and reading files and some visualizations. $ sudo easy_install -f http://biopython.org/DIST/ biopython
-    ETE: Used for visualizing and manipulating phylogenetic trees. $ sudo easy-install -U ete2
-    Numpy\scipy: Used for many miscellaneous computations. $ sudo apt-get install python-numpy python-scipy (note many distributions already have these)
-    Ruffus: Used to parallelize BLAST and RPSBLAST computations. $ sudo easy-install -U ruffus
+* NCBI BLAST+: Download from the NCBI website at ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ . Note that the version of BLAST on the current Ubunutu repositories is NOT BLAST+.  
+* MCL: Clustering tool that is the workhorse of the toolkit. Download from the MCL website (http://micans.org/mcl/) and follow their directions to install.
+* Sqlite: Download from the SQLite website (due to warning below). https://www.sqlite.org/ . Follow their directions to install
+* Python: If this doesn't come with your distro run $ sudo apt-get install python2.6 or python 2.7
+
+(Python packages)
+
+* Biopython: Used for writing and reading files and some visualizations. $ sudo easy_install -f http://biopython.org/DIST/ biopython
+* ETE: Used for visualizing and manipulating phylogenetic trees. $ sudo easy-install -U ete2
+* Numpy\scipy: Used for many miscellaneous computations. $ sudo apt-get install python-numpy python-scipy (note many distributions already have these)
+* Ruffus: Used to parallelize BLAST and RPSBLAST computations. $ sudo easy-install -U ruffus
 
 NOTE - depending on your version of Ubuntu, the Sqlite that comes with it might be too old - it fails on data the size you will get with ITEP with significant numbers of genomes and one of them also had a string-handling bug that makes comparisons incorrect. If this is the case, download and compile the latest version from the SQLite website instead.
 
@@ -72,8 +80,11 @@ The following packages are used only in small numbers of scripts and often be su
 * Alignments and trees
 
     FastTreeMP - Download from http://www.microbesonline.org/fasttree/ and follow directions to compile.
+  
     FastTree comparison tools: Download from http://www.microbesonline.org/fasttree/treecmp.html and add the Perl scripts to your PERL5LIB (you will also need Phylip to use them).
+  
     MAFFT: Download from http://mafft.cbrc.jp/alignment/software/source.html and follow directions to compile.
+  
     RAxML: Clone it from Github at https://github.com/stamatak/standard-RAxML and follow the directions to compile it. Alternatively (if you don't need PTHREADS to get parallelization) just download and install it from the ubuntu repo (sudo apt-get install raxml).
 
 * Needed to download genomes from RAST
@@ -89,6 +100,7 @@ Note that MyRast requires you to have perl5 on your machine (often this is inclu
 NOTE: If you want to run OrthoMCL you need to install it and its dependencies, which include MySQL, Perl 5, and the DBI and DBD::mysql packages, both of which can be installed (as root) by using CPAN if you don't have them:
 
     $ sudo cpan DBI
+  
     $ sudo cpan DBD::mysql
 
 OrthoMCL support is still somewhat beta.
@@ -96,6 +108,9 @@ OrthoMCL support is still somewhat beta.
 * Python packages for visualization
 
     matplotlib: Used for some plotting functions. $ sudo apt-get install python-matplotlib
+  
     networkx: Used to make GML files for network visualization. $ sudo apt-get install python-networkx
+  
     PyQt4: Required to visualize trees with ETE. Download it and its dependencies from http://www.riverbankcomputing.com/software/pyqt/download and follow directions to install.
+  
     ReportLab: Needed for biopython visualizations. https://pypi.python.org/pypi/reportlab
