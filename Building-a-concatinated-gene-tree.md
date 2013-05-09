@@ -43,7 +43,7 @@ The script will automatically identify which proteins are in the same organisms 
 
 ## Making the tree
 
-The tree can be made using the wrapper scripts described in "Building alignments and trees" or with your favorite treeing program. The ITEP tools support the Newick format so please ask the tool to output in that format.
+The tree can be made using the wrapper scripts described in [Building alignments and trees](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-alignments-and-trees) or with your favorite treeing program. The ITEP tools support the Newick format so please ask the tool to output in that format.
 
 The resulting tree will have ITEP organism IDs on the leaves. However, many of the ITEP scripts that use trees require them to have sanitized organism names on the leaves instead (such trees are also much easier to interpret if put into programs such as FigTree for manipulation and analysis). Such a tree can be generated using the replaceOrgWithAbbrev.py function :
 
