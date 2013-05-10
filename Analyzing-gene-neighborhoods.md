@@ -23,8 +23,14 @@ In this table the first column is the center gene's ID, the second is the neighb
 
 If the genome is incomplete genes will often fall on the ends of contigs. In such a case, the db_getGeneNeighborhoods.py function will only print out neighbors until it hits the end of a contig. 
 
-## Building a tree and adding a neighborhood visualization to it
+## Adding neighborhood visualization to a protein tree
 
-In another tutorial we created a Newick tree for one of the 6-phosphofructokinase clusters:
+In [another tutorial](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-alignments-and-trees), we created the following Newick tree for one of the 6-phosphofructokinase clusters:
 
-(fig_290402_1_peg_4768:0.15942,fig_931626_1_peg_1249:0.69610,fig_386415_1_peg_406:0.19652);
+    (fig_290402_1_peg_4768:0.15942,fig_931626_1_peg_1249:0.69610,fig_386415_1_peg_406:0.19652);
+
+Create a file called "pfk_tree" containing this string. To visualize the neighborhoods of these genes, you need to pick a cluster run to use as a basis for coloring (we used all_I_2.0_c_0.4_m_maxbit):
+
+    $ cat pfk_tree | db_makeNeighborhoodTree.py -r all_I_2.0_c_0.4_m_maxbit -p pfk_tree -d
+
+(You can omit the -d flag if you just want to save the results to a file and not look at them).
