@@ -25,4 +25,6 @@ If the genome is incomplete genes will often fall on the ends of contigs. In suc
 
 ## Building a tree and adding a neighborhood visualization to it
 
-[TODO]
+In another tutorial we created a Newick tree for one of the 6-phosphofructokinase clusters:
+
+(fig_290402_1_peg_4768:0.15942,fig_931626_1_peg_1249:0.69610,fig_386415_1_peg_406:0.19652);
