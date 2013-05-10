@@ -50,3 +50,19 @@ To get the correct sequences from BLASTN results you must use the -n flag which 
 Just as in BLASTP, this result by default gives you the nucleotide sequences within the _target_ gene. To get the nucleotide sequences within the _query_ gene use this command:
 
     $ cat Cbei_1843_blastn_res | db_getSequencesFromBlastResults.py -n -i 1 -s 7 -e 8
+
+We suggest NOT trying to use the translate (-t) tag to get amino acid sequences from BLASTN hits because the homologous regions are likely to begin and\or end in the wrong frame.
+
+## Getting sequences from tBLASTn results
+
+Unlike BLASTP and BLASTN, the target sequence for tBLASTn is a contig, not a gene. Therefore, when trying to get a sequence corresponding to a tBLASTn hit you should use the -c flag to indicate that the ID for the target is a contig ID and not a gene ID. Also the meaning of the columns is somewhat different since the tBLASTn wrapper script prints out different information than what is provided by BLASTP and BLASTN so you need to use the -i, -s, and -e flags to get the right column numbers. 
+
+The tBLASTn table includes locations on the _contig_ (i.e. they are nucleotide positions). To obtain a nucleotide sequence from the target contig use:
+
+    $ cat [tblastn_results] | db_getSequencesFromBlastResults.py -c -i 2 -s 5 -e 6
+
+Unlike BLASTN, the tBLASTn hits will generally be in the correct frame (i.e. a frame that produces an amino acid that is actually homologous to the query). You can get the translated amino acid sequence for the homologous region by adding the -t flag:
+
+    $ cat [tblastn_results] | db_getSequencesFromBlastResults.py -c -i 2 -s 5 -e 6 -t
+
+Note that tBLASTn can and will find hits that go past stop codons. Stop codons appear in the translation as "*".
