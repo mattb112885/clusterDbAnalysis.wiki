@@ -15,3 +15,5 @@ The script does the following:
 1. Imports conserved domain data and the homology results into the ITEP database.
 
 After running this setup, you can use several ITEP scripts to query for the conserved domain hits to proteins, get visualizations of the locations of those hits, and search for domains whose definitions match certain strings (such as "biotin" or "Ack"). See other tutorials for details.
+
+NOTE - If you want to run RPSBLAST without putting the results in the database you can set up a folder with FASTA files in it and an RPSBLAST database, and then run Rpsblast_all_vs_one.py.
