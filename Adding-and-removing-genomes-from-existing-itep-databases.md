@@ -8,7 +8,7 @@ These steps will be better-automated in the future.
 1. **Update the groups file**. The groups file should be updated to add the new organisms to existing groups (or to add new groups). For a small number of groups and\or organisms this can be done manually by adding the organism's name to the semicolon-delimited lists. If you have a large number of organisms to add you might be better off building the groups file from scratch using db_addGroupsByMatch.py as described in [this tutorial](https://github.com/mattb112885/clusterDbAnalysis/wiki/Specifying-lists-of-organisms-to-cluster).
 1. **Delete all cluster files for the updated groups**. The files are found in the clusters/ and flatclusters/ folders. Note - this must include the "all" group. You need to do this so that the clustering actually gets re-run with the updated groups of organisms.
 1. **Run the pre-processing steps for all of your new genomes** (as described [here](https://github.com/mattb112885/clusterDbAnalysis/wiki/How-to-import-genomes-and-format-them-for-use-with-itep) ).  This sets up the genbank and raw files for input into the database.
-1. ** Re-run the main files**. Re-run main.sh first (it will only run BLAST between new pairs of organisms) and then main2, main3, and main4 (which only runs RPSBLAST with new organisms).
+1. **Re-run the database-building files**. Re-run main.sh first (it will only run BLAST between new pairs of organisms) and then main2, main3, and main4 (which only runs RPSBLAST with new organisms).
 
 ## Removing a genome or set of genomes from an ITEP database
 
