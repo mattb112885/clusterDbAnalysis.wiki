@@ -33,4 +33,6 @@ Create a file called "pfk_tree" containing this string. To visualize the neighbo
 
     $ cat pfk_tree | db_makeNeighborhoodTree.py -r all_I_2.0_c_0.4_m_maxbit -p pfk_tree -d
 
-(You can omit the -d flag if you just want to save the results to a file and not look at them).
+(You can omit the -d flag if you just want to save the results to a file and not look at them). The function automatically replaces the gene IDs in the table above with human-readable labels (including organism name and annotation). The arrows for genes on the tree have red borders to distinguish them from their neighbors. The legend above the tree shows the cluster ID corresponding to each color on the tree.
+
+A protein tree with tBLASTn IDs (last column of a results table from the db_TBlastN_wrapper.py script) instead of gene IDs can also be used as input to this function. The db_makeNeighborhoodTree.py function will automatically search for genes neighboring the location of the tBLASTn hit and append those to the tree.
