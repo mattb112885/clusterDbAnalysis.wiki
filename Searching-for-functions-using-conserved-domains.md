@@ -2,7 +2,7 @@
 
 If you are interested in conserved domains that match a particular description, you can search through the descriptions by using the db_getExternalClustersByDescription.py  function. This script takes any number of possible descriptions to match in a case-insensitive manner and returns any of the CDD domains that match that description. For example, if you are interested in biotin synthase you can search for domains related to it using the following (some descriptions have been truncated for readability):
 
-    $ db_getExternalClustersByDescription.py "biotin synthesase"
+    $ db_getExternalClustersByDescription.py "biotin synthase"
     30848   COG0502 BioB    Biotin synthase and related enzymes [Coenzyme metabolism]       335
     32586   COG2516 COG2516 Biotin synthase-related enzyme [General function prediction only]       339
     178013  PLN02389        PLN02389        biotin synthase 379
