@@ -59,10 +59,10 @@ Unlike BLASTP and BLASTN, the target sequence for tBLASTn is a contig, not a gen
 
 The tBLASTn table includes locations on the _contig_ (i.e. they are nucleotide positions). To obtain a nucleotide sequence from the target contig use:
 
-    $ cat [tblastn_results] | db_getSequencesFromBlastResults.py -c -i 2 -s 5 -e 6
+    $ cat [tblastn_results] | db_getSequencesFromBlastResults.py -c -i 3 -s 5 -e 6
 
 Unlike BLASTN, the tBLASTn hits will generally be in the correct frame (i.e. a frame that produces an amino acid that is actually homologous to the query) and more importantly, using the default settings, will always both start and end in the same frame. Therefore, you can get the translated amino acid sequence for the homologous region by adding the -t flag:
 
-    $ cat [tblastn_results] | db_getSequencesFromBlastResults.py -c -i 2 -s 5 -e 6 -t
+    $ cat [tblastn_results] | db_getSequencesFromBlastResults.py -c -i 3 -s 5 -e 6 -t
 
 Note that tBLASTn can and will find hits that go past stop codons. Stop codons will appear in the translation as "*".
