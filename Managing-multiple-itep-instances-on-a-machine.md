@@ -6,18 +6,7 @@ Setting it up starts by just doing a git clone on the repository twice. Then you
 
 ## Switching between ITEP instances
 
-One use of the SourceMe.sh files is that it makes it easy to switch between ITEP instances in different folders. If you decide to source a particular SourceMe.sh from your .bashrc file (rather than every time before you start working), you will see this line when you log in:
-
-The current ITEP database is located at: [Your_current_ITEP_root_directory]
-
-Otherwise you will see the message when you source the file.
-
-In order to change which database you are pointing at you should do the following:
-
-1. Edit your .bashrc file to source the SourceMe.sh in a different copy of the repository
-1. Log out and log back in.
-
-After doing this all references to the database will refer to the database corresponding to the other copy of the repository.
+One use of the SourceMe.sh files is that it makes it easy to switch between ITEP instances in different folders. Just source the other file and you should be good to go.
 
 ## Checking which ITEP instance you are referencing
 
