@@ -1,3 +1,5 @@
+WARNING: The VM distribution is unable to run RPSBLAST against the full CDD due to memory limitations of a 32-bit machine (64-bit machines in VMs will only work if your host computer has sufficient virtualization capabilities, which many do not). Therefore if you try to run main4.sh it will fail unless you modify it to only search a particular database of interest (e.g. Pfam.pn instead of Cdd.pn) and not the entire CDD.
+
 ## Running RPSBLAST against NCBI's CDD database
 
 The main4.sh script runs RPSBLAST for all of your input genomes against every conserved domain in the NCBI CDD database. It does so using Ruffus to parallelize calls. Running it takes about 1 hour for every N genomes (where N is the number of cores assigned) so it is highly recommended to run this in a UNIX screen.
