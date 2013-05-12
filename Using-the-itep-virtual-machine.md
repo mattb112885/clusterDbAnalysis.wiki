@@ -6,6 +6,8 @@ TODO - link to where to download this
 
 WARNING: The default size of the virtual hard drive is 50 GB, but it is dynamically allocated so as long as the host has sufficient hard drive space, it should expand to the size of your actual data. However, due to potential issues with this (e.g. it takes time to reallocate), and the significant computational resources required to build large databases, we recommend NOT using the VM to analyze large numbers of genomes (more than 50). For such analyses we recommend instead instead installing ITEP and its dependencies on a Linux server using the directions found at [Installing ITEP on your machine](https://github.com/mattb112885/clusterDbAnalysis/wiki/Installing-itep-on-your-machine)
 
+WARNING: The VM is unable to run RPSBLAST on the complete CDD because it is too big to fit in memory on a 32-bit machine. If you need to run RPSBLAST we recommend installing the dependencies on a Linux server instead or limiting the search to only the conserved domain database of most interest.
+
 ## Loading the VM in VirtualBox
 
 The virtual machine (VM) is a single .ova file. To open it in VirtualBox:
