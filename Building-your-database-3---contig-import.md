@@ -8,4 +8,4 @@ To import the genome sequences run the following from the $root directory (it wi
 
 It is necessary to run this command if you wish to get the DNA sequences (or their translations) for tBLASTn hits or for other regions of the genome or in order to match up tBLASTn hits with existing called genes (unless you specify the contig IDs in the same manner as they are in the database - append the organism ID to the contig IDs provided in the input Genbank files).
 
-NOTE - SQLite has a default maximum string length of 1 billion. If any of your contigs are more than 1 billion base pairs you will not be able to import them without re-compiling SQLite with a larger maximum (see https://www.sqlite.org/limits.html for details)
+**NOTE** SQLite has a default maximum string length of 1 billion. If any of your contigs are more than 1 billion base pairs you will not be able to import them without re-compiling SQLite with a larger maximum (see https://www.sqlite.org/limits.html for details)
