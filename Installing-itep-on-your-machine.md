@@ -87,6 +87,8 @@ The following packages are used only in small numbers of scripts and often be su
   
     RAxML: Clone it from Github at https://github.com/stamatak/standard-RAxML and follow the directions to compile it. Alternatively (if you don't need PTHREADS to get parallelization) just download and install it from the ubuntu repo (sudo apt-get install raxml).
 
+    PAL2NAL: This is useful for converting a protein alignment to a nucleotide alignment (which is needed for things like dN/dS analysis) and is required by one script if you ask it for a codon-correct nucleotide alignment of a set of genes in the database. Download it from http://www.bork.embl.de/pal2nal/
+
 * Needed to download genomes from RAST
 
     MyRast: Download from http://blog.theseed.org/servers/installation/distribution-of-the-seed-server-packages.html and follow directions to compile.
