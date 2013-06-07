@@ -1,4 +1,4 @@
-WARNING: The VM distribution is unable to run RPSBLAST against the full CDD due to memory limitations of a 32-bit machine (64-bit machines in VMs will only work if your host computer has sufficient virtualization capabilities, which many do not). Therefore if you try to run main4.sh it will fail unless you modify it to only search a particular database of interest (e.g. Pfam.pn instead of Cdd.pn) and not the entire CDD.
+**WARNING**: The VM distribution is unable to run RPSBLAST against the full CDD due to memory limitations of a 32-bit machine (64-bit machines in VMs will only work if your host computer has sufficient virtualization capabilities, which many do not). Therefore if you try to run main4.sh it will fail unless you modify it to only search a particular database of interest (e.g. Pfam.pn instead of Cdd.pn) and not the entire CDD.
 
 ## Finding conserved domains in the CDD by keyword search
 
@@ -32,6 +32,15 @@ You can also specify that you only want results from a specific database, such a
 You can search for the conserved domains associated with a protein with the db_getExternalClusterGroups.py function, which takes a list of genes from standard in and returns to you a list of RPSBLAST hits to the CDD. 
 
 The function gives you the option to append the cluster's name (e.g. BATS) or description to the results table, to cut off results at an E-value lower than the default value of 1E-5, or to limit the printed results to those in a given conserved database (e.g. COG). See the function's help text for details.
+
+**NOTE**: If you get the following error, it indicates that you have not run main4.sh (or that it failed):
+
+    error:
+    Traceback (most recent call last):
+    File "/data/Cluster_Files/src/db_getExternalClusterGroups.py", line 47, in <module>
+       cur.execute(cmd, (geneid, ) )
+    sqlite3.OperationalError: no such table: rpsblast_results
+
 
 ## Searching for proteins associated with a conserved domain
 
