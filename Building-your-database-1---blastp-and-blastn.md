@@ -33,3 +33,13 @@ However, NOTE that IF YOU ALREADY HAVE BLAST RESULTS BETWEEN A SET OF ORGANISMS 
 With only three genomes (as in this tutorial) and 9 cores (only 9 BLASTs need to be run) this step takes less than 10 minutes. The time goes up as N^2 where N is the number of organisms, so we recommend running it in a UNIX screen when you are analyzing many genomes.
 
 Any of the analysis scripts that do not depend on genome sequences, RPSBlast or clustering results can be run after completing this step.
+
+## Importing existing BLAST/BLASTN results from prior main.sh runs into the database
+
+The short version: Run the following command and it will load the BLAST data into the database:
+
+    $ ./main.sh [any number]
+
+The longer version: 
+
+If, when running main.sh, the database loading fails with a SQLite error for any reason (e.g. full disk space), the data that was computed will not be loaded into the database. To fix this, first make sure that the problem that was reported by SQLite is no longer a problem, then **run main.sh again**. BLAST will not be rerun because the results files all already exist from the prior main.sh call. Instead, re-running main.sh will just skip that part and go right to the database loading.
