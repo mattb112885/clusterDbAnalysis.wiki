@@ -46,6 +46,7 @@ Note: If you decide to try to follow the following with your own install of ITEP
 1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
 1. [[Identifying the upstream regions of homologous proteins]]
 1. [[Searching for functions using conserved domains]]
+1. [[Adding user-defined gene data to ITEP]]
 
 ## Unclassified tutorials
 
