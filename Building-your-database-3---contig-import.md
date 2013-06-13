@@ -1,3 +1,5 @@
+**NOTE**: You should perform at least [step 1](Building your database 1 - BLASTP and BLASTN) of building the database before proceeding to this step.
+
 ## Importing contigs
 
 Contig sequences can be imported into the ITEP database using the main3.sh function. 
