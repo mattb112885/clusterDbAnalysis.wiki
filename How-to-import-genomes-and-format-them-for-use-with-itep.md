@@ -54,7 +54,7 @@ This command will automatically copy your genbank file to $ROOT/genbank/[taxid].
 
 Run this command for each of your genbank files. If it complains about duplicated IDs and you really do have multiple genomes, run it with a different value for -v (the purpose of this is to distinguish between different organisms that are assigned the same TaxID, since NCBI no longer assigns unique TaxIDs to every organism).
 
-You can also tell this command to add the automatically-generated ITEP gene IDs to the genbank file (though heed the warning below). If you use the -i flag, ITEP IDs will be added as a db_xref in the genbank file that is placed in the genbank/ folder. This is useful for comparing results from ITEP and other tools (such as [https://www.sanger.ac.uk/resources/software/artemis/](Artemis) ) that use Genbank files as inputs.
+You can also tell this command to add the automatically-generated ITEP gene IDs to the genbank file (though heed the warning below). If you use the -i flag, ITEP IDs will be added as a db_xref in the genbank file that is placed in the genbank/ folder. This is useful for comparing results from ITEP and other tools (such as [Artemis](https://www.sanger.ac.uk/resources/software/artemis/) ) that use Genbank files as inputs.
 
     $ convertGenbank2table.py -g [genbank_file] -v [versionnum] -i
 
