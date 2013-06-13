@@ -37,7 +37,7 @@ The function gives you the option to append the cluster's name (e.g. BATS) or de
 
     error:
     Traceback (most recent call last):
-    File "/data/Cluster_Files/src/db_getExternalClusterGroups.py", line 47, in <module>
+    File "[directory]/src/db_getExternalClusterGroups.py", line 47, in <module>
        cur.execute(cmd, (geneid, ) )
     sqlite3.OperationalError: no such table: rpsblast_results
 
