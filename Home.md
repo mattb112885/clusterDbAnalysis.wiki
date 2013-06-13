@@ -43,6 +43,7 @@ Note: If you decide to try to follow the following with your own install of ITEP
 1. [[Building a concatinated gene tree]]
 1. [[Generating draft metabolic reconstructions from a reference]]
 1. [[Extracting DNA and amino acid sequences from a region of a genome, gene or protein]]
+1. [[Obtaining the complete sequences of contigs, genes or proteins]]
 1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
 1. [[Identifying the upstream regions of homologous proteins]]
 1. [[Searching for functions using conserved domains]]
