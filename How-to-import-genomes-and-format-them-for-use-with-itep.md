@@ -39,7 +39,8 @@ This set of directions assumes you have a FASTA file for the whole genome (unann
 1. Find the newly-created genome object from IRIS in the file browser and click on it, then click the magnifying glass in the file browser to open it up in your web browser
 1. Use your browser to save the JSON file to anywhere EXCEPT the $ROOT/genome directory (or the $ROOT/raw directory).
 1. Run the following command (in ITEP) to convert it to a Genbank file. Save the genbank file anywhere EXCEPT $ROOT/genbank
-$ kbaseGenomeToGenbank.py -t [taxid] ANNOTATED_GENOME_OBJECT_NAME > GENBANK_FILE_NAME.gbk
+
+    $ kbaseGenomeToGenbank.py -t [taxid] ANNOTATED_GENOME_OBJECT_NAME > GENBANK_FILE_NAME.gbk
 
 ## Formatting a Genbank file for use with ITEP
 
@@ -52,6 +53,12 @@ The command to use is the following:
 This command will automatically copy your genbank file to $ROOT/genbank/[taxid].[versionnum].gbk, create a tab-delimited file with ITEP's required format in $ROOT/genbank/[taxid].[versionnum].txt, and add protein IDs, gene names, and locus tags from the Genbank file to an aliases file which is located in $ROOT/aliases/aliases . If you have aliases to add later that aren’t in the Genbank file you can add them manually to that file.
 
 Run this command for each of your genbank files. If it complains about duplicated IDs and you really do have multiple genomes, run it with a different value for -v (the purpose of this is to distinguish between different organisms that are assigned the same TaxID, since NCBI no longer assigns unique TaxIDs to every organism).
+
+You can also tell this command to add the automatically-generated ITEP gene IDs to the genbank file (though heed the warning below). If you use the -i flag, ITEP IDs will be added as a db_xref in the genbank file that is placed in the genbank/ folder. This is useful for comparing results from ITEP and other tools (such as [https://www.sanger.ac.uk/resources/software/artemis/](Artemis) ) that use Genbank files as inputs.
+
+    $ convertGenbank2table.py -g [genbank_file] -v [versionnum] -i
+
+**WARNING**: If you have contig names (defined in the LOCUS field) larger than 16 characters long and want to add ITEP IDs to the genbank file, the contig IDs will be truncated to 16 characters. This is due to a Biopython limitation.
 
 # Example - importing three bacterial sequences from Genbank
 
