@@ -50,6 +50,12 @@ As you can see, we created a tab-delimited file with two columns:
 1. The name of the group (e.g. "all") and
 1. A semicolon-delimited list of organism names
 
+## Adding new groups by pattern-matching organism names
+
+You can use [regular expressions](http://www.regular-expressions.info/) to search for organism names that match specific patterns. To do this, use the -r field in addGroupByMatch. For example, the following would create a group containing all organisms that start with "Clos":
+
+    $ ./addGroupByMatch -r "^Clos"
+
 ## Adding new groups manually
 
 If you want to you can also manually create a group by first naming it in the first column and then creating a semicolon-delimited list of organism names (which must match what is found in the organism file exactly) in the second column. This method is useful for adding or removing small numbers of organisms to or from an existing group, for example. A couple rules are enforced to keep group definitions sane:
