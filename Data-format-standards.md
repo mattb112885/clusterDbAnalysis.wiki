@@ -2,19 +2,25 @@
 
 ### Genbank files (required)
 
-You need ONE genbank file for every organism. Concatinate the genbank files for all the contigs (after generating a raw file, if you need one) The following information is taken from the genbank files at a minimum:
+You need ONE genbank file for every organism. Concatinate the genbank files for all the contigs into a single file. 
+
+The following information is taken from the genbank files to generate a raw file and the organisms file:
 
 1. Organism (in the /organism="[organism name]" line )
 1. Tax ID (in a /db_xref="Taxon:[taxid]" line )
-1. Genome sequences
+1. Contig IDs and sequences
+1. Gene locations, annotations and sequences
+1. Optionally, gene names and locus tags (identified by a db_xref)
 
-These should be present in all the genbank files from Genbank (ftp.ncbi.nih.gov/genomes/Bacteria). It is assumed that any duplicates of such lines that are present in the Genbank file are all identical. In addition, for convertGenbankToTable.py to work you'll need CDS fields containing the locations of each gene and the translated amino acid sequences.
+These should be present in all the genbank files from Genbank (ftp.ncbi.nih.gov/genomes/Bacteria). It is assumed that any duplicates taxon IDs that are present in the Genbank file are all identical..
 
-ITEP will only work if Biopython can successfully parse your Genbank file. This won't be a problem from most data sources (tested to work with JGI, NCBI, RAST, and PUBSEED Genbank files and the ones generated with our KBase interface).
+ITEP input scripts will only work if Biopython can successfully parse your Genbank file. This won't be a problem from most data sources (tested to work with JGI, NCBI, RAST, and PUBSEED Genbank files and the ones generated with our KBase interface).
 
-### Raw file format (automatically generated from Genbank files using convertGenbankToTable.py)
+**WARNING** If you want to add ITEP gene IDs to your Genbank files (with convertGenbank2table.py), the contig IDs must be less than 16 characters or Biopython will refuse to write the modified file back out.
 
-Raw files are tab-delimited files containing information needed for our analysis. They are automatically generated from Genbank files and are placed in the ${ROOTDIR}/raw folder. In case you're curious this is identical to the "spreadsheet (tab delimited)" format offered by RAST on the online interface, so if you want to you can go in there and download these directly instead of running convertGenbankToTable.py
+### Raw file format (automatically generated from Genbank files using convertGenbank2table.py)
+
+Raw files are tab-delimited files containing information needed for our analysis. They are automatically generated from Genbank files and are placed in the ${ROOTDIR}/raw folder. In case you're curious this is identical to the "spreadsheet (tab delimited)" format offered by RAST on the online interface, so if you want to you can go in there and download these directly instead of running convertGenbank2table.py
 
 The columns of a raw file are as follows:
 
