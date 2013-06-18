@@ -12,7 +12,7 @@ The following information is taken from the genbank files to generate a raw file
 1. Gene locations, annotations and sequences
 1. Optionally, gene names and locus tags (identified by a db_xref)
 
-These should be present in all the genbank files from Genbank (ftp.ncbi.nih.gov/genomes/Bacteria). It is assumed that any duplicates taxon IDs that are present in the Genbank file are all identical..
+These should be present in all the genbank files from Genbank (ftp.ncbi.nih.gov/genomes/Bacteria). It is assumed that any duplicates taxon IDs or organism names that are present in the Genbank file are all identical.
 
 ITEP input scripts will only work if Biopython can successfully parse your Genbank file. This won't be a problem from most data sources (tested to work with JGI, NCBI, RAST, and PUBSEED Genbank files and the ones generated with our KBase interface).
 
