@@ -55,21 +55,21 @@ The following is a complete list of direct dependencies for ITEP. Which dependen
 
 ### REQUIRED packages: 
 
-* NCBI BLAST+: Download from the NCBI website at ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ . Note that the version of BLAST on the current Ubunutu repositories is NOT BLAST+.  
+* NCBI BLAST+: Download from the NCBI website at ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ . 2.2.28+ is known to work. Note that the version of BLAST on the current Ubunutu repositories is NOT BLAST+.  
 * MCL: Clustering tool that is the workhorse of the toolkit. Download from the MCL website (http://micans.org/mcl/) and follow their directions to install.
-* Sqlite: Download from the SQLite website (due to warning below). https://www.sqlite.org/ . Follow their directions to install
+* Sqlite: Download from the SQLite website (due to warning below it is quite possible that the sqlite install that comes with your distro is too old and has bugs that could impact the toolkit's integrity). https://www.sqlite.org/ . Follow their directions to install.
 * Python: If this doesn't come with your distro run $ sudo apt-get install python2.6 or python 2.7
 
 (Python packages)
 
-* Biopython: Used for writing and reading files and some visualizations. $ sudo easy_install -f http://biopython.org/DIST/ biopython
-* ETE: Used for visualizing and manipulating phylogenetic trees. $ sudo easy-install -U ete2
+* Biopython: Used for writing and reading files and some visualizations. VERSION 1.61 IS REQUIRED (see notes below). $ sudo easy_install -f http://biopython.org/DIST/ biopython
+* ETE: Used for visualizing and manipulating phylogenetic trees. Recommend using the latest version (2.1 as of the time of this writing). $ sudo easy-install -U ete2
 * Numpy\scipy: Used for many miscellaneous computations. $ sudo apt-get install python-numpy python-scipy (note many distributions already have these)
 * Ruffus: Used to parallelize BLAST and RPSBLAST computations. $ sudo easy-install -U ruffus
 
 **NOTE**: Depending on your version of Ubuntu, the Sqlite that comes with it might be too old - it fails on data the size you will get with ITEP with significant numbers of genomes and one of them also had a string-handling bug that makes comparisons incorrect. If this is the case, download and compile the latest version from the SQLite website instead.
 
-**NOTE**: The latest version of Biopython (1.61 as of the time of this writing) fixes a bug in reading genbank files from some sources like JGI. If you get errors from Biopython related to reading the genbank files, try upgrading your Biopython (and make sure to remove the old version too). Note that the version in the repos as of the time of this writing was 1.60 (which has the aforementioned bug).
+**NOTE**: The latest version of Biopython (1.61 as of the time of this writing) fixes a bug in reading genbank files from some sources like JGI. If you get errors from Biopython related to reading the genbank files, try upgrading your Biopython (and make sure to remove the old version too). Note that the version in the Ubuntu repos as of the time of this writing was 1.60 (which has the aforementioned bug) so you will need to download from their website or use easy_install to get the latest version.
 
 **NOTE**:The latest versions of NCBI's CDD will ONLY compile with the newest RPSBLAST (so make sure you get the latest version of BLAST+). Unfortuantely, NCBI did not change the name of the RPSBLAST program when changing the syntax and input formats. Type "rpsblast -help" and make sure that the name "rpsblast" refers to the new version of RPSBLAST and not an old one (only the new one will actually show help with this command - the old one requires you to use --help), if you have both installed, before attempting to run main4.sh.
 
@@ -113,6 +113,8 @@ OrthoMCL support is still somewhat beta. In particular it will fail due to memor
   
     networkx: Used to make GML files for network visualization. $ sudo apt-get install python-networkx
   
-    PyQt4: Required to visualize trees with ETE. Download it and its dependencies from http://www.riverbankcomputing.com/software/pyqt/download and follow directions to install.
+    PyQt4: Required to visualize trees with ETE. Download it and its dependencies from http://www.riverbankcomputing.com/software/pyqt/download and follow directions to install (note - this may or may not be installed when you install ETE with easy_install)
   
     ReportLab: Needed for biopython visualizations. https://pypi.python.org/pypi/reportlab
+
+    ReportLab fonts: If you get an error about missing fonts from ReportLab, download them from http://www.reportlab.com/ftp/fonts/pfbfer.zip , unzip and place in ~/fonts/
