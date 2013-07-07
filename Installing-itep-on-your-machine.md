@@ -57,7 +57,7 @@ The following is a complete list of direct dependencies for ITEP. Which dependen
 
 * NCBI BLAST+: Download from the NCBI website at ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ . 2.2.28+ is known to work. Note that the version of BLAST on the current Ubunutu repositories is NOT BLAST+.  
 * MCL: Clustering tool that is the workhorse of the toolkit. Download from the MCL website (http://micans.org/mcl/) and follow their directions to install.
-* Sqlite: Download from the SQLite website (due to warning below it is quite possible that the sqlite install that comes with your distro is too old and has bugs that could impact the toolkit's integrity). https://www.sqlite.org/ . Follow their directions to install.
+* Sqlite: Download from the SQLite website (due to warning below it is quite possible that the sqlite install that comes with your distro is too old and has bugs that could impact the toolkit's integrity. It is known to work with 3.7.15.2 and presumably later versions). https://www.sqlite.org/ . Follow their directions to install. NOTE - you may need to run ldconfig after upgrading to get the binary to link to the right version of the libraries, due to an sqlite install bug.
 * Python: If this doesn't come with your distro run $ sudo apt-get install python2.6 or python 2.7
 
 (Python packages)
