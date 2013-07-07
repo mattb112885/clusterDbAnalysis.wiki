@@ -7,6 +7,7 @@ This wiki is intended to show how to perform some useful comparative analyses us
 1. [[ITEP architecture]]
 1. [[ITEP data limitations]]
 1. [[Data format standards]]
+1. [[Known issues]]
 
 ## Installation and administration
 
