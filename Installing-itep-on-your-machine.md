@@ -1,6 +1,6 @@
 ## Operating systems
 
-ITEP only runs on Linux (several of its dependencies, such as MCL, are Linux-only). There is a virtual machine available at (TODO - LINK) which includes all of the dependencies - see [Using the ITEP virtual machine](https://github.com/mattb112885/clusterDbAnalysis/wiki/Using-the-itep-virtual-machine) for details. The VM also includes a copy of ITEP that contains the genomes and a pre-built ITEP database used to write this tutorial. The VM can be run on any operating system (it has been tested on VirtualBox but can also likely be used with other virtualization software)
+ITEP only runs on Linux (several of its dependencies, such as MCL, are Linux-only). There is a virtual machine available at (TODO - LINK) which includes all of the dependencies - see [Using the ITEP virtual machine](https://github.com/mattb112885/clusterDbAnalysis/wiki/Using-the-itep-virtual-machine) for details. The VM also includes a copy of ITEP that contains the genomes and a pre-built ITEP database used to write this tutorial (a small subset of the organisms used for the larger analyses described in the manuscript). The VM can be run on any operating system (it has been tested on VirtualBox but can also likely be used with other virtualization software)
 
 ## Downloading ITEP
 
@@ -49,9 +49,13 @@ Save the file, then back in the shell enter the following command:
 
 That's it! Now you can access all of the scripts in ITEP and the libraries are also accessible to Python commands.
 
+If you are running multiple copies of ITEP on your machine you might want to just source every time instead of adding this line to your .bashrc to make sure you are using the right copy (run db_getItepRoot.py if you want to verify which copy you are using at any given moment).
+
 ## Installing dependencies
 
 The following is a complete list of direct dependencies for ITEP. Which dependencies you want to install depends on which parts of the code you want to run. You will need Python (2.6 or 2.7) and some form of BASH, both of which typically come with Linux systems. For easy installation you'll also want to install setuptools (using $sudo apt-get install python-setuptools). 
+
+ITEP will automatically check for dependencies when you run main.sh but you can check yourself by running ./checkForDependencies.py . It will throw errors for required packages and warn you if not required but still useful packages are missing. (Note you will get errors on the VM because we cannot install everything due to licensing restrictions).
 
 ### REQUIRED packages: 
 
