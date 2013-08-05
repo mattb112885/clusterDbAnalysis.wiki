@@ -55,7 +55,11 @@ If you are running multiple copies of ITEP on your machine you might want to jus
 
 The following is a complete list of direct dependencies for ITEP. Which dependencies you want to install depends on which parts of the code you want to run. You will need Python (2.6 or 2.7) and some form of BASH, both of which typically come with Linux systems. For easy installation you'll also want to install setuptools (using $sudo apt-get install python-setuptools). 
 
-ITEP will automatically check for dependencies when you run main.sh but you can check yourself by running ./checkForDependencies.py . It will throw errors for required packages and warn you if not required but still useful packages are missing. (Note you will get errors on the VM because we cannot install everything due to licensing restrictions).
+ITEP will automatically check for dependencies when you run main.sh but you can check yourself by running this:
+
+    ./checkForDependencies.py 
+
+This script will throw errors for required packages and warn you if not required but still useful packages are missing. (Note you will get errors on the VM because we cannot install everything due to licensing restrictions) Note that at the moment it does not check for the correct versions - this will be fixed soon.
 
 ### REQUIRED packages: 
 
