@@ -35,7 +35,7 @@ where newdir is some folder you create to store all the alignments.
 
 ## Curating alignments
 
-We recommend that you curate the alignments manually using other tools (e.g. [Jalview](http://www.jalview.org/), use the wrapper script for Gblocks to prune out low-quality portions of the alignments, or a combination of these before concatenating them to minimize the error in the resulting tree. See the tutorial entry [Building alignments and trees](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-alignments-and-trees) for details of the Gblocks wrapper script.
+We recommend that you curate the alignments manually using other tools (e.g. [Jalview](http://www.jalview.org/)), use the wrapper script for Gblocks to prune out low-quality portions of the alignments, or a combination of these before concatenating them to minimize the error in the resulting tree. See the tutorial entry [Building alignments and trees](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-alignments-and-trees) for details of the Gblocks wrapper script.
 
 ## Concatenating alignments
 
