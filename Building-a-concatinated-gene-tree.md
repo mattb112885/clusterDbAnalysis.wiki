@@ -16,7 +16,8 @@ A set of alignments that meet all of these requirements can be made using the fo
     # This part gets cluster and run IDs for clusters that have exactly one copy in each input organism.
     # However, they do not necessarily have exactly one copy in the organisms not in the input list.
     $ cat [organism_list_file] | db_findClustersByOrganismList.py -a -u all_I_2.0_c_0.4_m_maxbit > [conserved_uniq_clusters_filename]
-    # This part gets the gene info and filters the results to only contain the organisms in your file. (Note - this step assumes that the organism names don't appear in the annotations)
+    # This part gets the gene info and filters the results to only contain the organisms in your file. 
+    # (Note - this step assumes that the organism names don't appear in the annotations)
     $ cat [conserved_uniq_clusters_filename] | db_getClusterGeneInformation.py | grep -F -f [organism_list_file] > [geneinfo_filename]
     # Finally, this part makes un-aligned FASTA files for each cluster in the above geneinfo file
     $ cat [geneinfo_filename] | getClusterFastas.py [foldername]
