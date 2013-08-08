@@ -50,6 +50,16 @@ Note: If you decide to try to follow the following with your own install of ITEP
 1. [[Searching for functions using conserved domains]]
 1. [[Adding user-defined gene data to ITEP]]
 
-## Unclassified tutorials
+## Script and library documentation
+
+All scripts come with complete help text - to see what a script does, use the -h flag. For example:
+
+    $ db_getAllClusterRuns.py -h
+    Usage: db_getAllClusterRuns.py > run_id_list
+    Return list of all run IDs from the database
+    Options:
+        -h, --help  show this help message and exit
+
+## Unclassified \ unfinished tutorials
 
 1. [[Running and troubleshooting OrthoMCL]]
