@@ -6,7 +6,11 @@ The ITEP virtual machine is intended to be a convenient way for people to build 
 
 ## Obtaining the ITEP virtual machine
 
-TODO - link to where to download these
+The ITEP virtual machine is currently hosted on Google Drive (it will very soon be migrated to a location on the Price Lab servers).
+
+The current 32-bit VM is here: https://docs.google.com/file/d/0B5gUMb7d1tbmYWtFeVJEc25LSFE/edit?usp=sharing
+The current 64-bit VM is here: https://docs.google.com/file/d/0B5gUMb7d1tbmSUZ1NHhub3JtZ1E/edit?usp=sharing
+The code for version 1.0 is the same as what is included in the manuscript's supplemental material.
 
 ## Loading the VM in VirtualBox
 
