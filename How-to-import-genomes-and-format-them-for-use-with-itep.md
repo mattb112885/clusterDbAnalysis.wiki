@@ -58,8 +58,6 @@ You can also tell this command to add the automatically-generated ITEP gene IDs 
 
     $ convertGenbank2table.py -g [genbank_file] -v [versionnum] -i
 
-**WARNING**: If you have contig names (defined in the LOCUS field) larger than 16 characters long and want to add ITEP IDs to the genbank file, the contig IDs will be truncated to 16 characters. This is due to a Biopython limitation.
-
 # Example - importing three bacterial sequences from Genbank
 
 For the sake of illustration, we will build a database containing two Clostridia species - Clostridium beijerinckii NCIMB 8052 and Clostridium novyi NT, and the outgroup Acetobacterium woodii DSM 1030. The analysis can, of course, be done with more organisms, but with only three building the ITEP database takes a very short time (the time goes as roughly O(n^2) where n is the number of genomes, because it requires running BLAST with each pair of genes).
