@@ -28,7 +28,7 @@ You can also specify subsets of organisms from which to get bidirectional best h
 
 ## Converting the gene IDs to locus tags
 
-It might be desired to use locus tags instead of gene IDs for all of these bidirectional best hits. If this is the case for you, use the replaceGeneNamesWithAliases.py function to turn them into aliases (you will need a regex that locus tags match in your organisms - e.g. Cbei_\d+ for C. beijerinckii, NT01CX_\d+ for C. novii NT, and  Awo_c\d+ for A. woodii. Prepare a table (using the aliases file) containing only these IDs:
+It might be desired to use locus tags instead of gene IDs for all of these bidirectional best hits. If this is the case for you, use the replaceGeneNamesWithAliases.py function to turn them into aliases (you will need a regex that locus tags match in your organisms - e.g. Cbei_\d+ for C. beijerinckii, NT01CX_\d+ for C. novii NT, and  Awo_c\d+ for A. woodii). Prepare a table (using the aliases file) containing only these IDs:
 
     $ cat $root/aliases/aliases | grep -P "(Cbei_\d+)|(NT01CX_\d+)|(Awo_c\d+)" > locus_tags
 
