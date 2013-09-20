@@ -1,6 +1,6 @@
 ## Operating systems
 
-ITEP only runs on Linux (several of its dependencies, such as MCL, are Linux-only). There is a virtual machine available at (TODO - LINK) which includes all of the dependencies - see [Using the ITEP virtual machine](https://github.com/mattb112885/clusterDbAnalysis/wiki/Using-the-itep-virtual-machine) for details. The VM also includes a copy of ITEP that contains the genomes and a pre-built ITEP database used to write this tutorial (a small subset of the organisms used for the larger analyses described in the manuscript). The VM can be run on any operating system (it has been tested on VirtualBox but can also likely be used with other virtualization software)
+ITEP only runs on Linux (several of its dependencies, such as MCL, are Linux-only). There is a virtual machine available (linked to from our homepage at [http://price.systemsbiology.net/itep](http://price.systemsbiology.net/itep)) which includes all of the dependencies - see [Using the ITEP virtual machine](https://github.com/mattb112885/clusterDbAnalysis/wiki/Using-the-itep-virtual-machine) for details. The VM also includes a copy of ITEP that contains the genomes and a pre-built ITEP database used to write this tutorial (a small subset of the organisms used for the larger analyses described in the manuscript). The VM can be run on any operating system (it has been tested on VirtualBox but can also likely be used with other virtualization software)
 
 ## Downloading ITEP
 
