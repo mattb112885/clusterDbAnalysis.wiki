@@ -16,8 +16,6 @@ These should be present in all the genbank files from Genbank (ftp.ncbi.nih.gov/
 
 ITEP input scripts will only work if Biopython can successfully parse your Genbank file. This won't be a problem from most data sources (tested to work with JGI, NCBI, RAST, and PUBSEED Genbank files and the ones generated with our KBase interface).
 
-**WARNING** If you want to add ITEP gene IDs to your Genbank files (with convertGenbank2table.py), the contig IDs must be less than 16 characters or Biopython will refuse to write the modified file back out.
-
 ### Raw file format (automatically generated from Genbank files using convertGenbank2table.py)
 
 Raw files are tab-delimited files containing information needed for our analysis. They are automatically generated from Genbank files and are placed in the ${ROOTDIR}/raw folder. In case you're curious this is identical to the "spreadsheet (tab delimited)" format offered by RAST on the online interface, so if you want to you can go in there and download these directly instead of running convertGenbank2table.py
