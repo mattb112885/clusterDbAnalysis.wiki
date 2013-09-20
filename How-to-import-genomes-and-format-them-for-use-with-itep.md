@@ -16,6 +16,8 @@ There are two steps to data setup: Obtaining a Genbank file from your desired so
 
 ### Setting up data import from RAST
 
+RAST ( [http://rast.nmpdr.org/](http://rast.nmpdr.org/) ) is a tool for calling and annotating genes in bacterial and archaeal genomes. If you want to analyze your own genomes and do not yet have gene calls and annotations, RAST is probably the most convenient way to get them.
+
 Every RAST job is given a "jobID". We have included a script that uses the MyRAST API to download results files from RAST (using it requires that you have installed MyRAST). The one you will need is the Genbank file.
 
 1. Locate the Job ID for each genome you want to download from RAST.
@@ -53,10 +55,6 @@ The command to use is the following:
 This command will automatically copy your genbank file to $ROOT/genbank/[taxid].[versionnum].gbk, create a tab-delimited file with ITEP's required format in $ROOT/genbank/[taxid].[versionnum].txt, and add protein IDs, gene names, and locus tags from the Genbank file to an aliases file which is located in $ROOT/aliases/aliases . If you have aliases to add later that aren’t in the Genbank file you can add them manually to that file.
 
 Run this command for each of your genbank files. If it complains about duplicated IDs and you really do have multiple genomes, run it with a different value for -v (the purpose of this is to distinguish between different organisms that are assigned the same TaxID, since NCBI no longer assigns unique TaxIDs to every organism).
-
-You can also tell this command to add the automatically-generated ITEP gene IDs to the genbank file (though heed the warning below). If you use the -i flag, ITEP IDs will be added as a db_xref in the genbank file that is placed in the genbank/ folder. This is useful for comparing results from ITEP and other tools (such as [Artemis](https://www.sanger.ac.uk/resources/software/artemis/) ) that use Genbank files as inputs.
-
-    $ convertGenbank2table.py -g [genbank_file] -v [versionnum] -i
 
 # Example - importing three bacterial sequences from Genbank
 
