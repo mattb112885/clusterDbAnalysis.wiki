@@ -33,7 +33,7 @@ The Virtual machine (VM) Operating System is Ubuntu 13 with a single user "itep"
 
 The VM includes two copies of ITEP - one pre-built database containing the three genomes we will focus on in this tutorial, and one empty copy. The empty one is intended to be used with a user's own genomes. The VM also includes up-to-date versions (as of May 2013) of all of the dependencies for the ITEP scripts.
 
-The tutorial copy is located at /home/itep/LATEST_ITEP/TUTORIAL_EXAMPLE and includes pre-computed BLAST results and samples of clustering results that you can query right away after sourcing the SourceMe.sh file. The empty ITEP database (which the user should populate using the directions in this tutorial) is located at /home/itep/LATEST_ITEP/master
+The tutorial copy is located at /home/itep/LATEST_ITEP/TUTORIAL_EXAMPLE and includes pre-computed BLAST results and samples of clustering results that you can query right away after sourcing the SourceMe.sh file. The empty ITEP database (which the user can populate with his or her own genomes using the directions in this tutorial) is located at /home/itep/LATEST_ITEP/master
 
 To choose one of the ITEP distributions to use and automatically point to it at log in time, edit the .bashrc file and comment out one of the clearly-labeled lines at the bottom of the file.
 
