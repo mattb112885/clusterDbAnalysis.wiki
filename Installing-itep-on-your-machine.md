@@ -62,7 +62,7 @@ ITEP will automatically check for dependencies when you run main.sh but you can 
 
     ./checkForDependencies.py 
 
-This script will throw errors for required packages and warn you if not required but still useful packages are missing. (Note you will get errors on the VM because we cannot install everything due to licensing restrictions) Note that at the moment it does not check for the correct versions - this will be fixed soon.
+This script will throw errors for required packages and warn you if not required but still useful packages are missing. (Note you will get warnings on the VM because we cannot install everything due to licensing restrictions. All dependencies are free as in beer so you can go to their websites and download them if you need them) Note that at the moment it does not check for the correct versions - this will be fixed soon.
 
 ### REQUIRED packages: 
 
