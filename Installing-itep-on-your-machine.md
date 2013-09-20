@@ -26,7 +26,7 @@ Make sure all the .py and .sh files in the src/ directory are executable:
 
     $ chmod u+x src/*.sh
 
-Do the same with the src/internal and src/utilities directories:
+Do the same with the src/internal and src/utilities directories and the scripts/ directory:
 
     $ chmod u+x src/internal/*.py
 
@@ -36,6 +36,9 @@ Do the same with the src/internal and src/utilities directories:
 
     $ chmod u+x src/utilities/*.sh
 
+    $ chmod u+x scripts/*.py
+
+    $ chmod u+x scripts/*.sh
 
 ## Setting up paths and python directories
 
