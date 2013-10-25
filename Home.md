@@ -63,5 +63,4 @@ All scripts come with complete help text - to see what a script does, use the -h
 
 ## Unclassified \ unfinished tutorials
 
-1. [[Running and troubleshooting OrthoMCL]]
 1. [[Visualizing trees with user-specified data]]
