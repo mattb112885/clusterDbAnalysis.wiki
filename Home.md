@@ -25,7 +25,7 @@ Follow all of these directions to successfully build a complete ITEP database. W
 1. [[Specifying lists of organisms to cluster]]
 1. [[Building your database 1 - BLASTP and BLASTN]]
 1. [[Building your database 2 - MCL Clustering]]
-    1. [[Building your database 2a - Importing externally-generated clusters of ITEP genes]]. Use these directions if you want to use something other than MCL (includes directions for OrthoMCL and Bidirectional best BLAST hits)
+    1. [[Building your database 2a - Importing externally-generated clusters of ITEP genes]]. *Use these directions if you want to use something other than MCL (includes directions for OrthoMCL and Bidirectional best BLAST hits)*
 1. [[Building your database 3 - Contig import]]
 1. [[Building your database 4 - RPSBLAST]]
 
