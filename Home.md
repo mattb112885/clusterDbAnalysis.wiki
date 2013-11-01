@@ -5,8 +5,10 @@ This wiki is intended to show how to perform some useful comparative analyses us
 1. [[Introduction to ITEP]]
 1. [[How to get help]]
 1. [[ITEP architecture]]
-1. [[ITEP data limitations]]
+    * Includes an overview of how the ITEP code is arranged.
 1. [[Data format standards]]
+    * Standard inputs and outputs for the ITEP toolkit.
+1. [[ITEP data limitations]]
 1. [[Known issues]]
 
 ## Installation and administration
