@@ -20,12 +20,15 @@ This wiki is intended to show how to perform some useful comparative analyses us
 
 Follow all of these directions to successfully build a complete ITEP database. We have done these steps for you in the virtual machine's "tutorial" copy of ITEP, so you can follow along with the rest of the tutorial without performing these steps yourself. However, it is necessary to perform these steps to build a new ITEP database with your own set of organisms. Therefore, it is still important to read these directions and understand what we did to build the example database.
 
-
 1. [[How to import genomes and format them for use with ITEP]]
 1. [[Specifying lists of organisms to cluster]]
 1. [[Building your database 1 - BLASTP and BLASTN]]
 1. [[Building your database 2 - MCL Clustering]]
-1. [[Building your database 2  Importing results from other clustering methods into ITEP]] **Use these directions if you want to use something other than MCL (includes directions for using OrthoMCL and for directly clustering Bidirectional Best BLAST hits)**
+    * Use these directions to use MCL directly to build protein families
+    * Includes support for different similarity metrics, cutoffs and inflation parameters
+1. [[Building your database 2  Importing results from other clustering methods into ITEP]] 
+    * Use these directions if you want to use something other than MCL to make protein clusters 
+    * Includes directions for using our OrthoMCL wrapper or directly clustering Bidirectional Best BLAST hits
 1. [[Building your database 3 - Contig import]]
 1. [[Building your database 4 - RPSBLAST]]
 
