@@ -22,7 +22,7 @@ Raw files are tab-delimited files containing information needed for our analysis
 
 The columns of a raw file are as follows:
 
-contig_id       feature_id      type    location        start   stop    strand  function        aliases figfam  evidence_codes  nucleotide_sequence     aa_sequence
+    contig_id  feature_id  type  location  start  stop  strand  function  aliases figfam evidence_codes nucleotide_sequence aa_sequence
 
 * The feature_id for any protein-encoding gene must have the format:
 
