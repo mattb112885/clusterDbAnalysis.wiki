@@ -66,7 +66,7 @@ Navigate to ftp://ftp.ncbi.nih.gov/genomes/Bacteria/ (all of these are complete 
 1. Download all .gbk files for the organism into a scratch folder somewhere (Beware though: sometimes NCBI puts virus genomes, which have different taxIDs, in the same folder as the actual genome and plasmids which have the taxID you want. Make sure that all the TaxIDs are consistent between the Genbank files you download for the same organism).
 1. Concatinate the Genbank files for that organism (all three of our organisms have only one Genbank file so this is not necessary in this case) using the "cat" command.
 
-Place the concatinated Genbank files somewhere OTHER THAN $root/genbank (where $root is root directory of the repository, containing e.g. main.sh). For each of the concatinated Genbank files run the following:
+Place the concatinated Genbank files somewhere OTHER THAN $root/genbank (where $root is root directory of the repository, containing the setup scripts). For each of the concatinated Genbank files run the following:
 
     $ convertGenbank2table.py -g [genbank_file] -v 1
 
