@@ -1,6 +1,16 @@
+PREREQUISITES: You should have already successfully run setup_step1.sh and should have obtained clustering results using some method other than MCL.
+
 This section describes how you can use other methods that are not directly supported by ITEP to cluster data and then import the results into the ITEP database to perform any analysis that can be done with native analysis (e.g. MCL). Other clustering methods are numerous but include neighborhood-based clustering, phylogenetic approaches, clustering bidirectional-best blast hits only (such as in [this example](https://github.com/mattb112885/clusterDbAnalysis/wiki/Obtaining-a-list-of-bidirectional-best-blast-hits)), and so on.
 
 **The most important requirement for using externally generated clustering results is that the gene IDs for all of your clusters must be ITEP gene IDs (matching fig\|\d+\.\d+\.peg\.\d+).** This must be done so that it is possible to match up the clustering results with the gene information that is imported into the database in the first step. To help with this task, you can convert other formats such as locus tags into ITEP IDs, or you can use ITEP scripts to export the data in common formats such as FASTA that include the correct IDs in them.
+
+## Exporting homology data for clustering
+
+You can use the BLAST results query scripts described in the tutorials to identify interesting subsets of BLASTP or BLASTN results to use for clustering. See the following tutorials for details:
+
+* https://github.com/mattb112885/clusterDbAnalysis/wiki/Searching-for-genes-by-gene-properties
+* https://github.com/mattb112885/clusterDbAnalysis/wiki/Searching-for-genes-by-homology-with-other-genes
+* https://github.com/mattb112885/clusterDbAnalysis/wiki/Obtaining-a-list-of-bidirectional-best-blast-hits
 
 ## Importing externally generated clusters
 
@@ -91,7 +101,7 @@ Save the modified file in a different location from the sample (so that if you d
 
 ### Running OrthoMCL wrapper
 
-I highly suggest doing the following in a screen and walking away for a day. It takes a long time. Also, this has to be done after loading all vs. all BLAST data (e.g. after running main.sh).
+I highly suggest doing the following in a screen and walking away for a day. It takes a long time. Also, this has to be done after loading all vs. all BLAST data (e.g. after running setup_step1.sh).
 
 The orthoMCL wrapper has a lot of options but the only one that it absolutely must have is the configuration file. You can also override options in your config file by specifying arguments on the command line (see help text for details). The most basic usage is the following:
 

@@ -1,20 +1,22 @@
+PREREQUISITES: You must have already run setup_step1.sh successfully (see [Building your database step 1](Building your database 1 - BLASTP and BLASTN)). That step calculates the prerequisite BLASTP results all vs. all and stores the results in the SQLite database.
+
+Before running MCL clustering make sure you have set up any groups of organisms that you want to cluster (see [Specifying lists of organisms to cluster](https://github.com/mattb112885/clusterDbAnalysis/wiki/Specifying-lists-of-organisms-to-cluster)). By default clustering is run on all organisms you have downloaded and imported into ITEP but using those directions you can specify arbitrary subsets of organisms to cluster.
+
 ## Performing a cluster run
 
-Before running MCL clustering make sure you have set up any groups of organisms that you want to cluster (see [Specifying lists of organisms to cluster](https://github.com/mattb112885/clusterDbAnalysis/wiki/Specifying-lists-of-organisms-to-cluster)). By default clustering is run on all organisms you have downloaded and imported into ITEP. You also have to have already run main.sh (see [Building your database step 1](Building your database 1 - BLASTP and BLASTN)) to get the BLASTP results for all vs. all.
+To run MCL clustering run the following command **from the directory in which it is found** (it will NOT work if you run it from another directory):
 
-To run MCL clustering run the following command FROM $root (it will NOT work if you run it from another directory):
-
-    ./main2.sh [inflation_value] [scoring_criteria] [score_cutoff]
+    ./setup_step2.sh inflation_value scoring_criteria score_cutoff
 
 In this tutorial we will do a lot with the following settings for the sake of illustration:
 
-    ./main2.sh 2.0 maxbit 0.4
+    ./setup_step2.sh 2.0 maxbit 0.4
 
-Inflation value is a value larger than 1 (default in MCL is 2.0 so you can specify that if you don't want to mess with it) that controls the granularity of clusters. Scoring criteria are based on the BLAST hits (obtained from main.sh) and can be "minbit" or "maxbit" - minbit is the bit score divided by the minimum of self-bit scores for query and target genes, while "maxbit" is the bits core divided by the maximum of the self-bit scores. The "minbit" criteria emphasizes strong hits over the entirety of the smaller protein (so it can pick up pseudogenes but is less sensitive to events such as gene fusions); the "maxbit" criteria emphasizes strong hits over the entire query and target proteins. A typical value for the cutoff for a single genus is 0.4 but you should play with it and look at the score distributions to see what is appropriate for the protein families you are interested in studying.
+Inflation value is a value larger than 1 (default in MCL is 2.0 so you can specify that if you don't want to mess with it) that controls the granularity of clusters. Scoring criteria are based on the BLAST hits (obtained from setup_step1.sh) and can be "minbit" or "maxbit" - minbit is the bit score divided by the minimum of self-bit scores for query and target genes, while "maxbit" is the bits core divided by the maximum of the self-bit scores. The "minbit" criteria emphasizes strong hits over the entirety of the smaller protein (so it can pick up pseudogenes but is less sensitive to events such as gene fusions); the "maxbit" criteria emphasizes strong hits over the entire query and target proteins. A typical value for the cutoff for a single genus is 0.4 but you should play with it and look at the score distributions to see what is appropriate for the protein families you are interested in studying.
 
 The same parameters are used to run MCL with every group in the groups file if there is more than one group present there.
 
-The main2.sh script performs these tasks:
+The setup_step2.sh script performs these tasks:
 
 1. Running MCL clustering on each cluster group (group of organisms) with the specified parameters
 1. Reformatting the clustering output files to assign each cluster to its run ID and a numeric cluster ID
@@ -23,13 +25,13 @@ The main2.sh script performs these tasks:
 
 ## Differentiating multiple cluster runs
 
-One nice thing about ITEP is that you can run main2.sh with multiple combinations of inflation values, scoring criteria and cutoffs, and it will store all of them under separate "run IDs" so you can compare them. The run ID is given the following form (this is just an example):
+One nice thing about ITEP is that you can run setup_step2.sh with multiple combinations of inflation values, scoring criteria and cutoffs, and it will store all of them under separate "run IDs" so you can compare them. The run ID is given the following form (this is just an example):
 
     groupID_I_inflation_c_cutoff_m_metric
 
 groupID is the ID for the group of organisms from the "groups" file, I is the inflation parameter, m is the homology metric and c is the cutoff.
 
-If a particular cluster run already exists when main2.sh is called, it is skipped and the method moves on to the next group.
+If a particular cluster run already exists when setup_step2.sh is called, it is skipped and the method moves on to the next group.
 
 ## Run IDs and cluster IDs
 
