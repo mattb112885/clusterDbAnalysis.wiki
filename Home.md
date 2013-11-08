@@ -38,6 +38,7 @@ Follow all of these directions to successfully build a complete ITEP database. W
 
 Note: If you decide to try to follow the following with your own install of ITEP (and not using the VM) the exact cluster IDs could vary slightly due to E-value differences in BLAST between different versions, possible changes in ordering of outputs, etc. However the gene IDs and their corresponding information should always be exactly the same for the same input.
 
+1. [[Entry points into the database]] (read this first!)
 1. [[Searching for genes by gene properties]]
 1. [[Searching for genes by homology with other genes]]
 1. [[Obtaining a list of bidirectional-best BLAST hits]]
