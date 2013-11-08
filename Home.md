@@ -13,8 +13,8 @@ This wiki is intended to show how to perform some useful comparative analyses us
 
 ## Installation and administration
 
-1. [[Installing ITEP on your machine]] **including dependencies**
-1. [[Using the ITEP virtual machine]]
+1. [[Using the ITEP virtual machine]] **Easiest to use but also less powerful**
+1. [[Installing ITEP on your machine]] **Do this if you don't want to or cannot use the virtual machine**
 1. [[Managing multiple ITEP instances on a machine]]
 1. [[Adding and removing genomes from existing ITEP databases]]
 
