@@ -3,12 +3,15 @@ Welcome to the clusterDbAnalysis (ITEP) wiki!
 This wiki is intended to show how to perform some useful comparative analyses using the ITEP tools. For detailed documentation for each Python script, please type [nameofscript] -h or refer to the docs/ folder of ITEP.
 
 1. [[Introduction to ITEP]]
+1. [[Quick start guide and overview]]
 1. [[How to get help]]
 
 ## Installation
 
-1. [[Using the ITEP virtual machine]] **Easiest to use but also less powerful**
-1. [[Installing ITEP on your machine]] **Do this if you don't want to or cannot use the virtual machine**
+You have two options for installation - using a virtual machine (recommended for easier use) or installing directly on your own machine (harder, but also more flexible and more powerful). The virtual machine can be run on any operating system (Linux, Mac OS, Windows) while raw installs will only work on Linux.
+
+1. [[Using the ITEP virtual machine]]
+1. [[Installing ITEP on your machine]]
 
 ## Building an ITEP database (with examples)
 
