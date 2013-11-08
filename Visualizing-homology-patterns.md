@@ -31,11 +31,9 @@ The function creates a GML file "all_I_2.0_c_0.4_m_maxbit_649_maxbit_0.40_blastp
 
 The function can also optionally use BLASTN as the scoring basis between the genes in a cluster.
 
-## Making a graph from BLAST results
+## Producing a GML file directly from BLAST results
 
-If you want to make a GML graph from BLASTP or BLASTN results (e.g. all genes homologous to a specific protein), instead of a pre-computed cluster, you can do that too. We have provided a function db_makeGraphFromBlastResults.py that takes a BLAST results table as an input (in -m9 format) and produces a GML file as an output.
-
-Run the command as follows:
+If you want to make a GML graph from BLASTP or BLASTN results (e.g. all genes homologous to a specific protein), instead of based on a pre-computed cluster, a script is also available to do that:
 
     $  db_makeGraphFromBlastResults.py -m method -u cutoff [options] < BLAST_results
 
