@@ -31,9 +31,29 @@ The function creates a GML file "all_I_2.0_c_0.4_m_maxbit_649_maxbit_0.40_blastp
 
 The function can also optionally use BLASTN as the scoring basis between the genes in a cluster.
 
-### Importing into Cytoscape
+## Making a graph from BLAST results
 
-A vizmapper is provided (in lib/ITEP_vizmapper.props) that can be loaded into Cytoscape to make the visualization prettier. Different parts of it work in 2.8 and 3.0.1.
+If you want to make a GML graph from BLASTP or BLASTN results (e.g. all genes homologous to a specific protein), instead of a pre-computed cluster, you can do that too. We have provided a function db_makeGraphFromBlastResults.py that takes a BLAST results table as an input (in -m9 format) and produces a GML file as an output.
+
+Run the command as follows:
+
+    $  db_makeGraphFromBlastResults.py -m method -u cutoff [options] < BLAST_results
+
+Valid scoring methods are provided in the help text. If you want to use one of the normalized bit score metrics you need to provide a table with the self-bit scores for query and target as the last two columns. Such a table is always provided when getting the BLAST results using one of the ITEP interfaces:
+
+    $ db_getBlastResultsBetweenSpecificGenes.py
+    $ db_getBlastResultsBetweenSpecificOrganisms.py
+    $ db_getBlastResultsContainingGenes.py
+
+For example, this pipeline will create a GML file with a link between Cbei_1843 and each gene to which it has a maxbit score higher than 0.2.
+
+    $ db_getGenesWithAnnotation.py "Cbei_1843" | db_getBlastResultsContainingGenes.py -g 1 | db_makeGraphBlastResults.py -m maxbit -c 0.2
+
+See [this tutorial](https://github.com/mattb112885/clusterDbAnalysis/wiki/Searching-for-genes-by-homology-with-other-genes) for more details on the use of the BLAST results search interfaces.
+
+## Importing GML into Cytoscape
+
+Cytoscape (along with many other similar visualization tools) supports the import and visualization of graphs in GML format. A vizmapper is provided (in lib/ITEP_vizmapper.props) that can be loaded into Cytoscape to make the visualization prettier. Different parts of it work in 2.8 and 3.0.1.
 
 Here's some directions on how to import a GML file into Cytoscape 2.8:
 
