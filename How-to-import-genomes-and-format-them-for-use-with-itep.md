@@ -56,7 +56,7 @@ This command will automatically copy your genbank file to $root/genbank/[taxid].
 
 Run this command for each of your genbank files. If it complains about duplicated IDs and you really do have multiple genomes, run it with a different value for -v (the purpose of this is to distinguish between different organisms that are assigned the same TaxID, since NCBI no longer assigns unique TaxIDs to every organism).
 
-# Example - importing three bacterial sequences from Genbank
+## Example - importing three bacterial sequences from Genbank
 
 For the sake of illustration, we will build a database containing two Clostridia species - Clostridium beijerinckii NCIMB 8052 and Clostridium novyi NT, and the outgroup Acetobacterium woodii DSM 1030. The analysis can, of course, be done with more organisms, but with only three building the ITEP database takes a very short time (the time goes as roughly O(n^2) where n is the number of genomes, because it requires running BLAST with each pair of genes).
 
