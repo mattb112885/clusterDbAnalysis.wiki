@@ -1,6 +1,6 @@
 ## Adding organisms to an ITEP database
 
-To add an organism or set of organisms to an existing ITEP database, follow these directions. Note that you will have to re-run clustering (for any groups that change) and re-build the database, but the main.sh and main4.sh scripts will only run BLAST on the new pairs of organisms; you won't have to run BLAST between organisms already in the database, so it takes considerably less time than the initial build.
+To add an organism or set of organisms to an existing ITEP database, follow these directions. Note that you will have to re-run clustering (for any groups that change) and re-build the database, but the setup_step1.sh and setup_step4.sh scripts will only run BLAST on the new pairs of organisms; you won't have to run BLAST between organisms already in the database, so it takes considerably less time than the initial build.
 
 These steps will be better-automated in the future.
 
@@ -18,10 +18,10 @@ Removing a genome or set of genomes will result in removal of the SQLite databas
 
 To remove a genome you must know its organism ID (look in the "organisms" file). The command to remove an organism is removeOrganism.sh . The syntax is:
 
-    $ ./removeOrganism.sh [organismID]
+    $ ./removeOrganism.sh organismID
 
 Running this will print out a list of files that would be removed. AFTER inspecting and making sure you're OK with all of these removals, use the following to actually perform the deletion:
 
-    $ ./removeOrganism.sh [organismID] TRUE
+    $ ./removeOrganism.sh organismID TRUE
 
 After running this you will need to re-build your groups and then re-run main.sh, main2.sh, main3.sh and main4.sh (you will not need to re-run BLAST).
