@@ -36,26 +36,28 @@ Follow all of these directions to successfully build a complete ITEP database. W
 
 ## Comparative genomics with ITEP
 
+These tutorials are roughly in the order in which they should be followed if you want a full taste of the capabilities of ITEP.
+
 Note: If you decide to try to follow the following with your own install of ITEP (and not using the VM) the exact cluster IDs could vary slightly due to E-value differences in BLAST between different versions, possible changes in ordering of outputs, etc. However the gene IDs and their corresponding information should always be exactly the same for the same input.
 
 1. [[Entry points into the database]] (read this first!)
 1. [[Searching for genes by gene properties]]
 1. [[Searching for genes by homology with other genes]]
-1. [[Obtaining a list of bidirectional-best BLAST hits]]
 1. [[Obtaining information about genes]]
-1. [[Turning ITEP IDs into human-readable formats]]
+1. [[Obtaining the complete sequences of contigs, genes or proteins]]
+1. [[Extracting DNA and amino acid sequences from a region of a genome, gene or protein]]
 1. [[Building alignments and trees]]
 1. [[Analyzing gene neighborhoods]]
 1. [[Searching for gene families by presence and absence patterns]]
 1. [[Visualizing homology patterns]]
 1. [[Building a concatinated gene tree]]
 1. [[Generating draft metabolic reconstructions from a reference]]
-1. [[Extracting DNA and amino acid sequences from a region of a genome, gene or protein]]
-1. [[Obtaining the complete sequences of contigs, genes or proteins]]
 1. [[Searching for missing genes and identifying causes for absence with tBLASTn]]
 1. [[Identifying the upstream regions of homologous proteins]]
 1. [[Searching for functions using conserved domains]]
 1. [[Adding user-defined gene data to ITEP]]
+1. [[Obtaining a list of bidirectional-best BLAST hits]]
+1. [[Turning ITEP IDs into human-readable formats]]
 
 ## Script and library documentation
 
