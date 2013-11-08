@@ -1,4 +1,4 @@
-This tutorial assumes that you have already run main.sh and main2.sh with the default ("all") cluster group for C. beijerinckii, C. novii and A. woodii.
+This tutorial assumes that you have already run setup_step1.sh and setup_step2.sh with the default ("all") cluster group for C. beijerinckii, C. novii and A. woodii.
 
 ## Some cluster exploration
 

@@ -1,4 +1,4 @@
-This tutorial describes the capabilities of main5.sh. These capabilities are still somewhat under development but are very useful to integrate the results of tBLASTn or other tools for adding manually-edited or added genes to the database for presence-absence analysis. There are plans to add other analyses as well (e.g. to integrate these into tools for pulling out genes to tree, etc.).
+This tutorial describes the capabilities of setup_step5.sh. These capabilities are still somewhat under development but are very useful to integrate the results of tBLASTn or other tools for adding manually-edited or added genes to the database for presence-absence analysis. There are plans to add other analyses as well (e.g. to integrate these into tools for pulling out genes to tree, etc.).
 
 ## How to format user-defined gene data
 
@@ -22,7 +22,7 @@ The rest of these fields can be left blank:
 
 The user-defined gene data can be imported by running:
 
-./main5.sh 
+./setup_step5.sh 
 
 This creates a new table to hold the user-defined data and also re-generates the presence-absence table by matching up the run and cluster IDs with those already in ITEP. 
 

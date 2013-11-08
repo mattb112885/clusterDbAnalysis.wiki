@@ -1,4 +1,4 @@
-**WARNING**: The VM distribution is unable to run RPSBLAST against the full CDD due to memory limitations of a 32-bit machine (64-bit machines in VMs will only work if your host computer has sufficient virtualization capabilities, which many do not). Therefore if you try to run main4.sh it will fail.
+**WARNING**: The 32-bit VM distribution is unable to run RPSBLAST against the full CDD due to memory limitations of a 32-bit machine. If you wish to analyze conserved domains with the VM, you should use the 64 bit VM.
 
 We ran the RPSBLAST on another machine with sufficient memory and copied the results over to the 32 bit VM so you can explore the functions.
 
@@ -49,7 +49,7 @@ You can also get information about a particular cluster after the fact using db_
     $ echo "PRK03202" | db_getExternalClustersById.py
     235111	PRK03202	PRK03202	6-phosphofructokinase; Provisional	320
 
-**NOTE**: If you get the following error, it indicates that you have not run main4.sh (or that it failed):
+**NOTE**: If you get the following error, it indicates that you have not run setup_step4.sh (or that it failed):
 
     error:
     Traceback (most recent call last):

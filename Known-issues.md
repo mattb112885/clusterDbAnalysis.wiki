@@ -4,11 +4,11 @@ The following are not ITEP issues but issues that can arise when using ITEP with
 
 If you get errors parsing Genbank files, try upgrading your distribution of Biopython. They have fixed many issues related to Genbank files. **We require Biopython version 1.61 or better.**
 
-## Out of memory when running RPSBLAST (main4.sh)
+## Out of memory when running RPSBLAST (setup_step4.sh)
 
 RPSBLAST requires a large amount of memory - in particular, it requires more than can be allocated on a 32 bit machine. Unfortunately this means that you must use the 64-bit version, and not all hosts support this.
 
-## Database or disk is full (in main.sh, when building indexes)
+## Database or disk is full (in setup_step1.sh, when building indexes)
 
 If you get a "database or disk is full" error and your disk is not full, try upgrading your version of SQLite - we encountered this with versions earlier than 3.7.15.2. So **We require SQLite3 version 3.7.15.2 or better**
 

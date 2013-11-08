@@ -14,11 +14,11 @@ When you load Genbank files into ITEP, an alias file is automatically generated.
 
     $ $root/aliases/aliases
 
-The alias file contains two columns: one contains ITEP IDs and the other contains aliases (particularly locus tags and gene names) that are pulled from the Genbank files. If you want to put your own names in, you can do so (this should be done before running main.sh). The aliases will automatically be added to the annotations for those genes so you can search for genes by alias.
+The alias file contains two columns: one contains ITEP IDs and the other contains aliases (particularly locus tags and gene names) that are pulled from the Genbank files. If you want to put your own names in, you can do so (this should be done after formatting your Genbank files with convertGenbank2Table.py but before running setup_step1.sh). The aliases will automatically be added to the annotations for those genes so you can search for genes by alias.
 
 ## Directories containing intermediate results.
 
-When you run the commands (main.sh - main5.sh) to load the ITEP database, many files are created in new directories. This section describes those directories. The toolkit is set up to avoid re-creating results that already exist (useful for e.g. adding new organisms to an existing database). As a side effect of this you must make sure to use the standard methods (described TODO) to add and remove organisms to avoid continuity problems.
+When you run the commands (setup_step1.sh - setup_step5.sh) to load the ITEP database, many files are created in new directories. This section describes those directories. The toolkit is set up to avoid re-creating results that already exist (useful for e.g. adding new organisms to an existing database). As a side effect of this you must make sure to use the standard methods (described TODO) to add and remove organisms to avoid continuity problems.
 
 ### blastres
 
@@ -30,7 +30,7 @@ This directory contains BLASTN results all vs. all (one file for each pair of or
 
 ### cd_db
 
-The CDD will automatically be downloaded here when running main4.sh to calculate RPSBLAST results. It will also contain the translation table used to convert RPSBLAST results to standard cluster names (like pfam####)
+The CDD will automatically be downloaded here when running setup_step4.sh to calculate RPSBLAST results. It will also contain the translation table used to convert RPSBLAST results to standard cluster names (like pfam####)
 
 ### clusters
 
