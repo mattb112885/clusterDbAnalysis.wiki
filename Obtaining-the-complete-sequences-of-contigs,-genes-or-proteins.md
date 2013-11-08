@@ -8,8 +8,8 @@ The sequence of a contig for which you know the contig ID within ITEP can be obt
 
 You can get a FASTA file for an entire organism by combining this command with db_getContigs.py in one of these two ways (note the quotes around the organism name, which are necessary because of spaces in the names):
 
-    $ db_getContigs.py -o "[organism_name]" | db_getContigSeqs.py -f
-    $ db_getContigs.py -i [organism_id] | db_getContigSeqs.py -f
+    $ db_getContigs.py -o "organism_name" | db_getContigSeqs.py -f
+    $ db_getContigs.py -i organism_id | db_getContigSeqs.py -f
     
 For example the following two commands return the same sequences.
 
