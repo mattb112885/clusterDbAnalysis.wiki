@@ -2,16 +2,19 @@ This page demonstrates different ways to get information such as location, prote
 
 ## Getting gene info from a list of gene IDs
 
-Information about genes can be obtained in tab-delimited format ("geneinfo" tables) using the command db_getGeneInformation.py. It is a pipe command that takes gene IDs as inputs. As an example here is how to get the geneinfo for the gene with locus tag "Cbei_1843"
+Information about genes with a specific ITEP ID can be obtained in tab-delimited format ("geneinfo" tables) using the command db_getGeneInformation.py. 
+
+    $ echo 'fig|290402.1.peg.1824' | db_getGeneInformation.py
+    fig|290402.1.peg.1824   Clostridium beijerinckii NCIMB 8052     290402.1        DEFAULT_1       290402.1.NC_009617.1    2133712 2134614 +       1       1-phosphofructokinase_YP_001308970.1_Cbei_1843  ATGATTAATACAATAAC...  MINTITLNPSLDYIVKVDSF...
+
+The columns in this table are: gene ID, organism name, organism ID, organism abbreviation (OBSOLETE), contig ID, start NT, stop NT, strand, strandnum, annotation, nucleotide sequence, amino acid sequence. The start NT is the base number of the first nucleotide of the start codon in the gene (the first nucleotide in the contig is 1) and the stop NT is the base number of the last nucleotide of the stop codon. Therefore by this convention start < stop for + strand genes and start > stop for - strand genes. Strand is either + or -, and strandnum is the sign of the strand (1 for + strand, -1 for - strand).
+
+You can chain this function together with search functions such as db_getGenesWithAnnotation.py, which allow you to find the ITEP ID for a gene of interest. For example, here is how to get the geneinfo for the gene with locus tag "Cbei_1843", which happens to be the same gene as the above.
 
     $ db_getGenesWithAnnotation.py "Cbei_1843" | db_getGeneInformation.py -g 1
-    fig|290402.1.peg.1824   Clostridium beijerinckii NCIMB 8052     290402.1        DEFAULT_1       290402.1.NC_009617.1    2133712 2134614 +       1       1-phosphofructokinase_YP_001308970.1_Cbei_1843  ATGATTAATACAATAACTCTTAATCCTTCTTTAGATTATATTGTTAAAGTTGATTCATTTAAAGTTGATTCACTAAATAGAACTGAAGAAGAAAATATTTATGCGGGTGGTAAAGGAATTAACGTATCGATAGTTCTTAAAAATCTAGGGGTAGCTAACACAGCTCTTGGATATGTTGCTGGGTTTACTGGAGATGAAATTCTAAGACAAATACAAAGCCATGGTGTAAACTGTGATTTTATAAAATTAAAAAGTGGATTTTCTAGAATAAACGTGAAACTTAAAAGTGATGGAGAAACAGAAATTAATGGATCTGGACCAGCAATAACTGATGAAGAGTTAAACCTCTTACATGAAAAACTTTTGCATCTAACAAAAGGTGATTATTTAATATTATCTGGGAGTATACCAAATAGTGTGCCGGATAATATATATGAAAGCATTATGAACAGCTTATTGGATAAGGGAGTAGAGTTCATAGTTGATGCAACAAAAGATTTGCTATTAAAGGTATTAAAATATAAACCGTTTTTGATAAAACCAAATCATCATGAACTTGCAGAAATGTTTAATGTAGAATTAAAAGATGATGAAGACATAATTAAATATGGTAGAAAACTTCAAGAAATGGGAGCAAAAAATGTTCTTATCTCAATGGCAGGGGATGGCGCAATTCTACTACCTGAAAATGGGGATCCTATAAAAAGAGCTGTTCCAAAAGGAATACTTAAAAATTCGGTTGGGGCTGGAGATTCAATGGTAGCTGGTTTCTTATGCGGATATTTAAAAAACAAAAATATAGAAGAAGCGTTCAAGATGGGAATTGCTACAGGAAGTGCAAGTGCTTTCTCAGAAGAATTGGCAACAAAAGAACAAGTATATGAACTATTAAAGCAAATTTAA    MINTITLNPSLDYIVKVDSFKVDSLNRTEEENIYAGGKGINVSIVLKNLGVANTALGYVAGFTGDEILRQIQSHGVNCDFIKLKSGFSRINVKLKSDGETEINGSGPAITDEELNLLHEKLLHLTKGDYLILSGSIPNSVPDNIYESIMNSLLDKGVEFIVDATKDLLLKVLKYKPFLIKPNHHELAEMFNVELKDDEDIIKYGRKLQEMGAKNVLISMAGDGAILLPENGDPIKRAVPKGILKNSVGAGDSMVAGFLCGYLKNKNIEEAFKMGIATGSASAFSEELATKEQVYELLKQI
+    fig|290402.1.peg.1824   Clostridium beijerinckii NCIMB 8052     290402.1        DEFAULT_1       290402.1.NC_009617.1    2133712 2134614 +       1       1-phosphofructokinase_YP_001308970.1_Cbei_1843  ATGATTAATACAATAAC...  MINTITLNPSLDYIVKVDSF...
 
-The columns are: gene ID, organism name, organism ID, organism abbreviation (OBSOLETE), contig ID, start NT, stop NT, strand, strandnum, annotation, nucleotide sequence, amino acid sequence.
-
-The start NT is the base number of the first nucleotide of the start codon in the gene (the first nucleotide in the contig is 1) and the stop NT is the base number of the last nucleotide of the stop codon. Therefore by this convention start < stop for + strand genes and start > stop for - strand genes.
-
-Strand is either + or -, and strandnum is the sign of the strand (1 for + strand, -1 for - strand).
+The -g 1 is necessary because the gene ID is the first column in the results from "db_getGenesWithAnnotation.py".
 
 ## Getting gene information for all genes in a cluster
 
