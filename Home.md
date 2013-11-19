@@ -33,6 +33,10 @@ Follow all of these directions to successfully build a complete ITEP database. W
 
 These tutorials are roughly in the order in which they should be followed if you want a full taste of the capabilities of ITEP.
 
+Before running any ITEP scripts in the below tutorials, make sure you source the SourceMe.sh file (in the root directory of the repository) to set up your paths. This will ensure that you can run the ITEP scripts from anywhere on your machine.
+
+    $ source SourceMe.sh
+
 Note: If you decide to try to follow the following with your own install of ITEP (and not using the VM) the exact cluster IDs could vary slightly due to E-value differences in BLAST between different versions, possible changes in ordering of outputs, etc. However the gene IDs and their corresponding information should always be exactly the same for the same input.
 
 1. [[Entry points into the database]] (read this first!)
