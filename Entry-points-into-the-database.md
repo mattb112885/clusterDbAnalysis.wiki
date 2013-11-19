@@ -1,5 +1,11 @@
 This page describes the scripts that you will often use to begin your pipelines when starting a comparative genomics analysis. They will return results in formats appropriate for piping to other ITEP scripts.
 
+## Setting up paths
+
+Before running any ITEP scripts make sure you source the SourceMe.sh file (in the root directory of the repository) to set up your paths. This will ensure that you can run the ITEP scripts from anywhere on your machine.
+
+    $ source SourceMe.sh
+
 ## Starting with an annotation
 
 ### Getting the ITEP gene ID for an annotation
@@ -7,7 +13,6 @@ This page describes the scripts that you will often use to begin your pipelines 
 You can pull out all genes that match a search string using the following command:
 
     $ db_getGenesWithAnnotation.py "Search_string"
-
 
 
 ### Getting a list of clusters associated with an annotation
