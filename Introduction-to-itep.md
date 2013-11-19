@@ -1,3 +1,12 @@
-With the rapidly decreasing cost of genome sequencing, most sequencing projects now involve the generation of many related sequences. ITEP is a collection of tools that automated generates and organizes comparative genomics data and provides command line and programmatic interfaces for using this data to inform evolutionary studies. ITEP includes tools to help curate and interpret annotations and studying patterns of gene gain and loss as identified using different clustering approaches. It includes convenient wrappers for tools such as tBLASTn that help identify problems with incomplete genomes such as the presence of broken and\or uncalled genes at the ends of contigs. It also includes tools to link these to alignment and tree analyses and the study of metabolic networks. 
+With the rapidly decreasing cost of genome sequencing, most sequencing projects now involve the generation of many related sequences. ITEP is a collection of tools that automatically generates and organizes comparative genomics data and provides command line and programmatic interfaces for using this data to inform evolutionary studies. Capabilities of ITEP include:
 
-We recommend taking a look at the tutorials for an overview of the current capabilities of ITEP.
+* de novo protein family prediction by clustering,
+* ortholog detection,
+* analysis of functional domains,
+* identification of core and variable genes and gene regions,
+* analysis of gene gain and loss patterns according to the protein family predictions,
+* sequence alignments, alignment curation and tree building,
+* curation of annotations and gene calls,
+* integration of cross-genome analysis and metabolic networks for study of metabolic network evolution
+
+If this sounds useful, we recommend taking a look at the rest of the documentation in this wiki for details on how to set up the database and run the analysis you are interested in.
