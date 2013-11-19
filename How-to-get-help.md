@@ -1,3 +1,13 @@
+## Getting help text for scripts
+
+You can find usage text for any ITEP command using the -h flag:
+
+    $ [ITEP_COMMAND] -h
+
+The help text is all dumped to docs/help_texts - try searching this file if you don't know the name of a script you're looking for! If you know only part of the name of a script you can search for it using db_listDbFiles.py
+
+    $ db_listDbFiles.py [Part_of_name]
+
 ## Reporting bugs
 
 If you find a bug in the toolkit please search for it in the issues ([here](https://github.com/mattb112885/clusterDbAnalysis/issues/)) and if you don't find it, file a bug report. In your report please include the following:
