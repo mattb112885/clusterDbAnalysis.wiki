@@ -8,9 +8,9 @@ The ITEP virtual machine is intended to be a convenient way for people to build 
 
 The ITEP virtual machine is currently hosted on Google Drive (it will very soon be migrated to a location on the Price Lab servers).
 
-The current 32-bit VM is here: https://docs.google.com/file/d/0B5gUMb7d1tbmYWtFeVJEc25LSFE/edit?usp=sharing
+The current 32-bit VM is here: http://goo.gl/gqh6BG
 
-The current 64-bit VM is here: https://docs.google.com/file/d/0B5gUMb7d1tbmSUZ1NHhub3JtZ1E/edit?usp=sharing
+The current 64-bit VM is here: http://goo.gl/nM4DWr
 
 The code for version 1.0 is the same as what is included in the manuscript's supplemental material. Note that the VM code will likely be older than the latest code in this github repo. It will be updated to reflect any major changes. Minor changes can always be incorporated by running a "git pull origin master" (see below for details).
 
