@@ -54,19 +54,19 @@ The command to use is the following:
 
 This command will automatically copy your genbank file to $root/genbank/[taxid].[versionnum].gbk, create a tab-delimited file with ITEP's required format in $root/genbank/[taxid].[versionnum].txt, and add protein IDs, gene names, and locus tags from the Genbank file to an aliases file which is located in $root/aliases/aliases . If you have aliases to add later that aren’t in the Genbank file you can add them manually to that file.
 
-Run this command for each of your genbank files. If it complains about duplicated IDs and you really do have multiple genomes, run it with a different value for -v (the purpose of this is to distinguish between different organisms that are assigned the same TaxID, since NCBI no longer assigns unique TaxIDs to every organism).
+Run this command for each of your genbank files. If it complains about duplicated IDs and you really do have multiple genomes with the same TaxID, run the command with a different value for -v for each organism with the same TaxID. The version number is used by ITEP to distinguish between different organisms that are assigned the same TaxID, since NCBI no longer assigns unique TaxIDs to every organism.
 
 ## Example - importing three bacterial sequences from Genbank
 
-For the sake of illustration, we will build a database containing two Clostridia species - Clostridium beijerinckii NCIMB 8052 and Clostridium novyi NT, and the outgroup Acetobacterium woodii DSM 1030. The analysis can, of course, be done with more organisms, but with only three building the ITEP database takes a very short time (the time goes as roughly O(n^2) where n is the number of genomes, because it requires running BLAST with each pair of genes).
+For the sake of illustration, we will build a database containing two Clostridia species - Clostridium beijerinckii NCIMB 8052 and Clostridium novyi NT, and the outgroup Acetobacterium woodii DSM 1030. The analysis can, of course, be done with more organisms, but with only three building the ITEP database takes a very short time (the time goes as roughly O(n^2) where n is the number of genomes, because it requires running BLAST between each pair of genes).
 
 Navigate to ftp://ftp.ncbi.nih.gov/genomes/Bacteria/ (all of these are complete genomes) and for each of the organisms do the following:
 
 1. Go into the folder for that organism
 1. Download all .gbk files for the organism into a scratch folder somewhere (Beware though: sometimes NCBI puts virus genomes, which have different taxIDs, in the same folder as the actual genome and plasmids which have the taxID you want. Make sure that all the TaxIDs are consistent between the Genbank files you download for the same organism).
-1. Concatinate the Genbank files for that organism (all three of our organisms have only one Genbank file so this is not necessary in this case) using the "cat" command.
+1. Concatenate the Genbank files for that organism (all three of our organisms have only one Genbank file so this is not necessary in this case) using the "cat" command.
 
-Place the concatinated Genbank files somewhere OTHER THAN $root/genbank (where $root is root directory of the repository, containing the setup scripts). For each of the concatinated Genbank files run the following:
+Place the concatenated Genbank files somewhere OTHER THAN $root/genbank (where $root is root directory of the repository, containing the setup scripts). For each of the concatenated Genbank files run the following:
 
     $ convertGenbank2table.py -g [genbank_file] -v 1
 
