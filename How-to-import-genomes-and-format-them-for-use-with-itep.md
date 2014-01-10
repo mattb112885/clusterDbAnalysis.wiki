@@ -48,9 +48,9 @@ This set of directions assumes you have a FASTA file for the whole genome (unann
 
 Genbank files from any of the above sources will work with the following directions. User-supplied Genbank files should also work as long as they contain a TaxID, DNA sequences, an organism name and called genes in the appropriate places in the file.
 
-The command to use is the following:
+The command to use is the following (note that convertGenbank2table.py is located in $root):
 
-     $ convertGenbank2table.py -g [genbank_file] -v [versionnum]
+     $ ./convertGenbank2table.py -g [genbank_file] -v [versionnum]
 
 This command will automatically copy your genbank file to $root/genbank/[taxid].[versionnum].gbk, create a tab-delimited file with ITEP's required format in $root/genbank/[taxid].[versionnum].txt, and add protein IDs, gene names, and locus tags from the Genbank file to an aliases file which is located in $root/aliases/aliases . If you have aliases to add later that aren’t in the Genbank file you can add them manually to that file.
 
