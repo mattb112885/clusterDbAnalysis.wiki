@@ -2,7 +2,9 @@ ITEP creates a large number of intermediate files and the database it creates is
 
 ## VACUUMing your database
 
-Over the course of building the database (particularly in step 1), a couple of large tables are created, manipulated, and then dropped. SQLite will by default keep the free space for use with other tables, and will not release the space for other programs to use. After you are finished with all of the database building scripts, you can reclaim any remaining empty space in the database by running the provided wrapper script for SQLite's VACUUM command:
+Over the course of building the database (particularly in step 1), a couple of large tables are created, manipulated, and then dropped. SQLite will by default keep the free space for re-use when new tables are created or new records or added. This means it will not release the space for other programs to use. 
+
+After you are finished with all of the database building scripts, you can reclaim any remaining empty space in the database by running the provided wrapper script for SQLite's VACUUM command:
 
     $ ./cleanupSqliteTables.sh TRUE
 
