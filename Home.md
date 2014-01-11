@@ -15,7 +15,7 @@ You have two options for installation - using a virtual machine (recommended for
 
 ## Building an ITEP database (with examples)
 
-Follow all of these directions to successfully build a complete ITEP database. We have done these steps for you in the virtual machine's "tutorial" copy of ITEP, so you can follow along with the rest of the tutorial without performing these steps yourself. However, it is necessary to perform these steps to build a new ITEP database with your own set of organisms. Therefore, it is still important to read these directions and understand what we did to build the example database.
+Follow all of these directions to successfully build a complete ITEP database. We have done these steps for you in the virtual machine's "tutorial" copy of ITEP, so you can follow along with the rest of the tutorial without performing these steps yourself. However, it is necessary to perform these steps to build a new ITEP database with your own set of organisms. Therefore, it is still important to read these directions and understand what we did to build the example database. Note that not all of these steps are required for all analyses (e.g. if you aren't interested in looking at conserved domain architecture, you don't need to run step 4)
 
 1. [[How to import genomes and format them for use with ITEP]]
 1. [[Specifying lists of organisms to cluster]]
@@ -72,6 +72,7 @@ All scripts come with complete help text - to see what a script does, use the -h
 
 1. [[Managing multiple ITEP instances on a machine]]
 1. [[Adding and removing genomes from existing ITEP databases]]
+1. [[Cleaning up and reclaiming disk space]]
 1. [[ITEP architecture]]
     * Includes an overview of how the ITEP code is arranged.
 1. [[Data format standards]]
