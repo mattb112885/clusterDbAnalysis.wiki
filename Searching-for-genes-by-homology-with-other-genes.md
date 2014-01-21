@@ -5,7 +5,7 @@ Recall that you can get the ITEP gene ID for a gene of interest with specific fu
     $ db_getGenesWithAnnotation.py "Cbei_1843"
     fig|290402.1.peg.1824 1-phosphofructokinase_YP_001308970.1_Cbei_1843
 
-Many ITEP scripts are designed to take output such as this (which is by default printed to stdout) and use them as inputs to another script using pipes (|). One such script is the script db_getBlastResultsContainingGenes.py function, which identifies all genes homologous to one or more input genes. We connect the results of the previous script with this new one by using the following syntax:
+Many ITEP scripts are designed to take output such as this (which is by default printed to stdout) and use them as inputs to another script using pipes (|). One such script is the script db_getBlastResultsContainingGenes.py function, which identifies all genes homologous to one or more input genes. We connect the results of the previous script with this new one by using the following syntax (the -g flag tells ITEP that the gene IDs are found in the first column of the input):
 
     $ db_getGenesWithAnnotation.py "Cbei_1843" | db_getBlastResultsContainingGenes.py -g 1 
 
