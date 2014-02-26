@@ -92,7 +92,7 @@ Finally, note that you can add the --yesno flag to the above command to change 1
 
 ### Filtering genes in the same family as a reference
 
-You can filter the list of genes returned by db_makeClusterComparisonTable.py in two ways: by providing a list of genes that you are interested in, or by providing a Newick tree with ITEP IDs as leaf names ([built as shown here](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-alignments-and-trees).
+You can filter the list of genes returned by db_makeClusterComparisonTable.py in two ways: by providing a list of genes that you are interested in, or by providing a Newick tree with ITEP IDs as leaf names ([built as shown here](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-alignments-and-trees)).
 
 In either case, only genes in the provided list are printed in the final output.
 
