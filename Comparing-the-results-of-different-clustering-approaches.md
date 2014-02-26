@@ -9,7 +9,7 @@ If you just want to use MCL to cluster your organisms, perform the following ste
 1. Set up a groups file containing the group of organisms you want to cluster (see directions [here](https://github.com/mattb112885/clusterDbAnalysis/wiki/Specifying-lists-of-organisms-to-cluster)).
 1. Use setup_step2.sh as many times as you want, varying the cutoff and inflation parameters. Each time the clustering results will be saved to the database and presence/absence data will be re-computed.
 
-If you want to use other methods (not MCL) to cluster your organisms, follow the steps outlined [link](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-your-database-2--Importing-results-from-other-clustering-methods-into-ITEP) to extract data to cluster from the database and then re-import the clustering results when it is done running. 
+If you want to use other methods (not MCL) to cluster your organisms, follow the steps outlined [here](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-your-database-2--Importing-results-from-other-clustering-methods-into-ITEP) to extract data to cluster from the database and then re-import the clustering results when it is done running. 
 
 ### Checking run IDs
 
