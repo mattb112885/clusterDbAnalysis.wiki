@@ -1,5 +1,7 @@
 PREREQUISITES: You must have already run setup_step1.sh successfully (see [Building your database step 1](Building your database 1 - BLASTP and BLASTN)). That step calculates the prerequisite BLASTP results all vs. all and stores the results in the SQLite database.
 
+These directions apply to running MCL clustering. If you want to use a different program (e.g. orthoMCL) to do clustering, we also support importing those results provided they are available in an appropriate format. See here for details on how to do that: [directions](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-your-database-2--Importing-results-from-other-clustering-methods-into-ITEP).
+
 Before running MCL clustering make sure you have set up any groups of organisms that you want to cluster (see [Specifying lists of organisms to cluster](https://github.com/mattb112885/clusterDbAnalysis/wiki/Specifying-lists-of-organisms-to-cluster)). By default clustering is run on all organisms you have downloaded and imported into ITEP but using those directions you can specify arbitrary subsets of organisms to cluster.
 
 ## Performing a cluster run
