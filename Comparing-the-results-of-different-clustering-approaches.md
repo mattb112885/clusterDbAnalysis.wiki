@@ -1,6 +1,6 @@
 In ITEP, you are allowed to run multiple clustering approaches and save them in the same database. Each different clustering approach that you run is given its own Run ID, which is then used in combination with cluster IDs to identify a specific protein family identified with a specific clustering technique 
 
-This tutorial will show how to visualize the effects of parameter choices on 
+This tutorial will show how to visualize the effects of parameter choices on clustering results. For simplicity we focus on MCL results but the same procedures can be applied to compare other clustering procedures provided the data has been imported into ITEP.
 
 ## Reminder: How to build multiple cluster runs with the same set of organisms
 
@@ -19,9 +19,9 @@ You can check the list of all cluster runs you have available in the database at
 
 ## Example: Comparing cutoffs
 
-In this example, we will use the test data from two Clostridia and one Acetobacterium that is provided in the virtual machine (and has been used for previous tutorials) to explore the effects of clustering cutoffs on the composition of clusters. In the VM we have defined three groups for the purposes of the tutorials: 'all' which contains all of the organisms in the database, 'Clostridia' which contains only the Clostridia species and 'woodii_novyi' which only contains Acetobacterium woodii and Clostridium novyi (see [this tutorial](https://github.com/mattb112885/clusterDbAnalysis/wiki/Specifying-lists-of-organisms-to-cluster) for a primer on how to generate the groups file).
+In this example, we will use the test data from two Clostridia and one Acetobacterium that is provided in the virtual machine (and has been used for previous tutorials) to explore the effects of clustering cutoffs on the composition of clusters. In the VM we have defined three groups for the purposes of the tutorials: 'all' which contains all of the organisms in the database, 'Clostridia' which contains only the Clostridia species and 'woodii_novyi' which only contains Acetobacterium woodii and Clostridium novyi (see [this tutorial](https://github.com/mattb112885/clusterDbAnalysis/wiki/Specifying-lists-of-organisms-to-cluster) for a primer on how we generated the groups file).
 
-Unlike other tutorials, we need to perform some more clustering before we can get these results. Since we are using MCL, we will do this by using setup_step2.sh (note - the VM already has groups set up for you). Set up several screens and run one of these commands in each of them:
+Unlike other tutorials, we need to perform some more clustering before we can do testing. Since we are using MCL, we will do this by using setup_step2.sh (note - the VM already has groups set up for you). Set up several screens and run one of these commands in each of them:
 
     ./setup_step2.sh 2.0 maxbit 0.3
     ./setup_step2.sh 2.0 maxbit 0.2
