@@ -83,3 +83,45 @@ Note that RaxML doesn't allow you to run it with only three proteins (unlike Fas
     db_getAlignmentBetweenGenes.py -g 3 | RaxML_wrapper.py -p raxmlHPC
 
 Other options are also available (such as the ability to generate input files for use with CONSEL automatically or to generate bootstraps).
+
+## Visualizing the tree with ETE
+
+The 'db_displayTree.py' function can be used to display the resulting tree. It comes with a rich set of options, some of which we will explore here. The function expects a Newick file as an output, with ITEP IDs on the leaves. It also accepts ITEP IDs with special characters (| and .) replaced by underscores as in the below Newick string.
+
+(fig_290402_1_peg_4768:0.15942,fig_931626_1_peg_1249:0.69610,fig_386415_1_peg_406:0.19652);
+
+Displaying the tree or saving it requires you to have an X server. Display the tree using the -d flag:
+
+    $ db_displayTree.py -d pfk_tree
+
+This will bring up an interactive window that can be used to explore and reroot the tree. However, the files saved from this window are relatively poor quality, and therefore a user wishing to save high-quality trees should specify the command line switches. The user can save an SVG file using -b to specify the base name and -s to specify the format:
+
+    $ db_displayTree.py -b pfk_tree_image -s pfk_tree
+
+This will create an SVG file called pfk_tree_image.svg. If you have the 'convert' program from ImageMagick you can also create a PNG file by specifying the -p switch.
+
+The function also allows a user to add on arbitrary numeric data as a heatmap, or arbitrary text data (or numeric data) as a table. In either case you have to first set up a table in an appropriate format for input. An example of such a file is below.
+
+    #names    Exp_1   Exp_2   Exp_3
+    fig_290402_1_peg_4768   0.1   0.3   0.2
+    fig_931626_1_peg_1249   0.3   0.4   0.4
+    fig_386415_1_peg_406    0.5   0.7   0.6
+
+All fields are separated by tabs. The rows have **exactly the same IDs** as what is in the Newick file (or they will not be added to the tree), and the first row can be whatever you want except the top left field must be exactly the string "#names" or the ETE parser will fail.
+
+If you save this file as 'expression_data.txt' you can add it to the tree as a heat map using the -f flag:
+
+    $ db_displayTree.py -f expression_data.txt -b pfk_tree_image_heatmap -s pfk_tree
+
+The result should look like this:
+
+![Heatmap tree](https://github.com/mattb112885/clusterDbAnalysis/blob/master/src/internal/pfk_tree_image_heatmap.png)
+
+You can also add the table as text using the -m flag instead of -f. 
+
+    $ db_displayTree.py -m expression_data.txt -b pfk_tree_image_text -s pfk_tree
+
+![Text tree](https://github.com/mattb112885/clusterDbAnalysis/blob/master/src/internal/pfk_tree_image_text.png)
+
+Unlike -f, -m can also be used for arbitrary non-numeric data.
+
