@@ -115,13 +115,13 @@ If you save this file as 'expression_data.txt' you can add it to the tree as a h
 
 The result should look like this:
 
-![Heatmap tree](https://github.com/mattb112885/clusterDbAnalysis/blob/master/src/internal/pfk_tree_image_heatmap.png)
+![Heatmap tree](https://raw.github.com/mattb112885/clusterDbAnalysis/master/src/internal/pfk_tree_image_heatmap.png)
 
 You can also add the table as text using the -m flag instead of -f. 
 
     $ db_displayTree.py -m expression_data.txt -b pfk_tree_image_text -s pfk_tree
 
-![Text tree](https://github.com/mattb112885/clusterDbAnalysis/blob/master/src/internal/pfk_tree_image_text.png)
+![Text tree](https://raw.github.com/mattb112885/clusterDbAnalysis/master/src/internal/pfk_tree_image_text.png)
 
 Unlike -f, -m can also be used for arbitrary non-numeric data.
 
