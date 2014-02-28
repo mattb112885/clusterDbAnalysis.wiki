@@ -1,6 +1,6 @@
 ## Motivation and introduction
 
-We have done lots of analysis of the C. beijerinckii 6-phosphofructokinase, but how do we know whether it has the same function as the ones in the other organisms? One of the most powerful ways to tell this is by looking at the **gene context** of this gene and its homologs and seeing if it is the same.
+We have done lots of analysis of the C. beijerinckii 6-phosphofructokinase, but how do we know whether it has the same function as the ones in the other organisms? One of the most powerful forms of evidence in microbes is if the **gene context** of this gene and its homologs is the same.
 
 ITEP includes two main ways to look at gene neighborhoods: one is to generate a tab-delimited list of a gene's neighbors and the other is to add gene neighborhood information to a protein tree.
 
@@ -35,7 +35,7 @@ Create a file called "pfk_tree" containing this string. To visualize the neighbo
 
 (You can omit the -d flag if you just want to save the results to a file and not look at them). The result should look like the below.
 
-![PFK tree](https://github.com/mattb112885/clusterDbAnalysis/blob/master/src/internal/pfk_neighborhood_tree.png)
+![PFK tree](https://raw.github.com/mattb112885/clusterDbAnalysis/master/src/internal/pfk_neighborhood_tree.png)
 
 The function automatically replaces the gene IDs in the table above with human-readable labels (including organism name and annotation). The arrows for genes on the tree have red borders to distinguish them from their neighbors. The legend above the tree shows the cluster ID corresponding to each color on the tree.
 
