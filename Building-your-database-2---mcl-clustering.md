@@ -27,17 +27,19 @@ The setup_step2.sh script performs these tasks:
 
 ## Differentiating multiple cluster runs
 
-One nice thing about ITEP is that you can run setup_step2.sh with multiple combinations of inflation values, scoring criteria and cutoffs, and it will store all of them under separate "run IDs" so you can compare them. The run ID is given the following form (this is just an example):
+In ITEP you are allowed to store results from multiple different clustering methods in the same database, and some scripts are able to compare results from multiple different methods. This is useful for identifying sensitivity to parameters or evaluating different clustering algorithms for particular protein families. The different methods that you use are distinguished in the database by giving each distinct set of clustering results a **Run ID**. Many functions that extract clustering results require you to specify a run ID so that the database knows which set of clustering results to refer to.
+
+When using ./setup_step2 to create a cluster run, the run ID is given the following form:
 
     groupID_I_inflation_c_cutoff_m_metric
 
-groupID is the ID for the group of organisms from the "groups" file, I is the inflation parameter, m is the homology metric and c is the cutoff.
+groupID is the ID for the group of organisms from the "groups" file, I is the inflation parameter, m is the homology metric and c is the cutoff. If a particular cluster run already exists when setup_step2.sh is called, it is skipped and the method moves on to the next group.
 
-If a particular cluster run already exists when setup_step2.sh is called, it is skipped and the method moves on to the next group.
+If you use other methods for clustering and import them into the database, you can either specify a run ID in a 3-column table format or use MCL format and allow the toolkit to automatically assign a run ID based on the file name.
 
 ## Run IDs and cluster IDs
 
-Many of the ITEP scripts require as input a (runID, clusterID) pair (as two columns in an input file). The run ID is described above; a cluster ID is an integer assigned to each cluster in the order they are outputted by MCL (the largest cluster has ID 1). Any time a script returns cluster IDs, it provides the corresponding run IDs as well. In turn you must provide both of these values (in a tab-delimited row) to get information about a particular cluster.
+Many of the ITEP scripts require as input a (runID, clusterID) pair (as two columns in an input file). The run ID is described above. A **cluster ID** is an integer assigned to each cluster in the order they are imported into the database. Any time a script returns cluster IDs, it provides the corresponding run IDs as well. In turn you must provide both of these values (in a tab-delimited row) to get information about a particular cluster.
 
 If you know a run ID and a cluster ID that you are interested in and want to make a tab-delimited row, we have provided a convenient way to do that:
 
@@ -48,7 +50,7 @@ The results of this can then be piped into the commands that require both a runI
 
 ## How to get a list of cluster runs
 
-A list of cluster runs currently imported into ITEP is always available via the db_getAllClusterRuns.py function. For example if we use the three groups we generated in the prior tutorial to run clustering with an inflation value of 2.0, a cutoff of 0.4 and a maxbit score we get the following list of run IDs:
+A list of cluster run IDs for clustering results currently imported into ITEP is always available via the db_getAllClusterRuns.py function. For example if we use the three groups we generated in the prior tutorial to run clustering with an inflation value of 2.0, a cutoff of 0.4 and a maxbit score we get the following list of run IDs:
 
     $ db_getAllClusterRuns.py
     Clostridia_I_2.0_c_0.4_m_maxbit
