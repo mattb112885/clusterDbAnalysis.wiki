@@ -16,7 +16,9 @@ There are two steps to data setup: Obtaining a Genbank file from your desired so
 
 ### Setting up data import from RAST
 
-RAST ( [http://rast.nmpdr.org/](http://rast.nmpdr.org/) ) is a tool for calling and annotating genes in bacterial and archaeal genomes. If you want to analyze your own genomes and do not yet have gene calls and annotations, RAST is probably the most convenient way to get them.
+RAST ( [http://rast.nmpdr.org/](http://rast.nmpdr.org/) ) is a tool for calling and annotating genes in bacterial and archaeal genomes. If you want to analyze your own genomes and do not yet have gene calls and annotations, RAST is probably the most convenient way to get them. After your genomes are done being annotated you have two options for how to integrate the data into ITEP.
+
+#### Using MyRAST integration
 
 Every RAST job is given a "jobID". We have included a script that uses the MyRAST API to download results files from RAST (using it requires that you have installed MyRAST). The one you will need is the Genbank file.
 
@@ -26,7 +28,13 @@ Every RAST job is given a "jobID". We have included a script that uses the MyRAS
 
     $ get_RAST_jobs.pl -u (your RAST username) -p (your RAST password) -j (jobs file) -f genbank
 
-Put the Genbank files anywhere EXCEPT $root/genbank.
+Put the Genbank files anywhere EXCEPT $root/genbank and follow the directions below for using convertGenbank2Table.py for data import. Note if you do this, the IDs in ITEP will NOT necessarily match the IDs given in RAST.
+
+#### Using the web interface
+
+You can use RAST data directly in ITEP by downloading the Genbank file and the 'tab delimited (text)' data file. Save the Genbank file to $ITEP_ROOT/genbank/ and the tab-delimited file to $ITEP_ROOT/raw/ with the same names as given by RAST. If you do this the ITEP IDs will match what is in RAST. You can later add the ITEP (RAST) IDs back to the Genbank file using the command "addItepIdsToGenbank.py", if you need them for downstream analysis.
+
+If you use this approach, you do not need to use convertGenbank2Table.py.
 
 ### Setting up data import from the DOE KnowledgeBase (kbase.us)
 
@@ -45,6 +53,8 @@ This set of directions assumes you have a FASTA file for the whole genome (unann
     $ kbaseGenomeToGenbank.py -t [taxid] ANNOTATED_GENOME_OBJECT_NAME > GENBANK_FILE_NAME.gbk
 
 ## Formatting a Genbank file for use with ITEP
+
+**Note: You do not need to do this step if you used the web interface for RAST to download the tab delimited file and Genbank file.**
 
 Genbank files from any of the above sources will work with the following directions. User-supplied Genbank files should also work as long as they contain a TaxID, DNA sequences, an organism name and called genes in the appropriate places in the file.
 
