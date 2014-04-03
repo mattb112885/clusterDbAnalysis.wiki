@@ -30,7 +30,7 @@ Every RAST job is given a "jobID". We have included a script that uses the MyRAS
 
 Put the Genbank files anywhere EXCEPT $root/genbank and follow the directions below for using convertGenbank2Table.py for data import. Note if you do this, the IDs in ITEP will NOT necessarily match the IDs given in RAST.
 
-#### Using the web interface
+#### Using RAST's web interface
 
 You can use RAST data directly in ITEP by downloading the Genbank file and the 'tab delimited (text)' data file. Save the Genbank file to $ITEP_ROOT/genbank/ and the tab-delimited file to $ITEP_ROOT/raw/ with the same names as given by RAST. If you do this the ITEP IDs will match what is in RAST. You can later add the ITEP (RAST) IDs back to the Genbank file using the command "addItepIdsToGenbank.py", if you need them for downstream analysis.
 
