@@ -14,6 +14,8 @@ There are two steps to data setup: Obtaining a Genbank file from your desired so
 1. Navigate to the following URL: ftp://ftp.theseed.org/genomes/genbank/
 1. Download the genbank file and place it in any folder EXCEPT $root/genbank
 
+Note that if you get your Genbank files from the PubSEED, the resulting ITEP IDs will be the same as the PubSEED gene IDs.
+
 ### Setting up data import from RAST
 
 RAST ( [http://rast.nmpdr.org/](http://rast.nmpdr.org/) ) is a tool for calling and annotating genes in bacterial and archaeal genomes. If you want to analyze your own genomes and do not yet have gene calls and annotations, RAST is probably the most convenient way to get them. After your genomes are done being annotated you have two options for how to integrate the data into ITEP.
