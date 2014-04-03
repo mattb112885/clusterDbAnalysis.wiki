@@ -76,6 +76,7 @@ All scripts come with complete help text - to see what a script does, use the -h
 1. [[Cleaning up and reclaiming disk space]]
 1. [[ITEP architecture]]
     * Includes an overview of how the ITEP code is arranged.
+1. [[ITEP ID standards]]
 1. [[Data format standards]]
     * Standard inputs and outputs for the ITEP toolkit.
 1. [[ITEP data limitations]]
