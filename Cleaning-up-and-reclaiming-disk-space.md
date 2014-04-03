@@ -4,11 +4,11 @@ ITEP creates a large number of intermediate files and the database it creates is
 
 The following files are used in various ways by different ITEP scripts and should not be deleted even after the database is loaded:
 
-$ITEP_ROOT/aliases/aliases
-$ITEP_ROOT/db/DATABASE.sqlite
-$ITEP_ROOT/groups
-$ITEP_ROOT/organisms
-$ITEP_ROOT/orthomcl.config_sample
+    $ITEP_ROOT/aliases/aliases
+    $ITEP_ROOT/db/DATABASE.sqlite
+    $ITEP_ROOT/groups
+    $ITEP_ROOT/organisms
+    $ITEP_ROOT/orthomcl.config_sample
 
 The input data in $ITEP_ROOT/raw and $ITEP_ROOT/genbank should also be maintained in the same locations - the analysis scripts don't use them but you will need them if you need to make updates to your database and may end up using them them for downstream analysis.
 
