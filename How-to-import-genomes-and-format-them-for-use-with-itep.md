@@ -32,25 +32,11 @@ Put the Genbank files anywhere EXCEPT $root/genbank and follow the directions be
 
 #### Using RAST's web interface
 
-You can use RAST data directly in ITEP by downloading the Genbank file and the 'tab delimited (text)' data file. Save the Genbank file to $ITEP_ROOT/genbank/ and the tab-delimited file to $ITEP_ROOT/raw/ with the same names as given by RAST. If you do this the ITEP IDs will match what is in RAST. You can later add the ITEP (RAST) IDs back to the Genbank file using the command "addItepIdsToGenbank.py", if you need them for downstream analysis.
+You can use RAST data directly in ITEP by downloading the Genbank file and the 'Spreadsheet (tab delimited text format)'. Save the Genbank file to $ITEP_ROOT/genbank/ and the tab-delimited file to $ITEP_ROOT/raw/ with the same names as given by RAST. 
 
-If you use this approach, you do not need to use convertGenbank2Table.py.
+Using this approach, the ITEP gene IDs will match what is in RAST. You can later add the ITEP (RAST) IDs back to the Genbank file using the command "addItepIdsToGenbank.py", if you need them for downstream analysis.
 
-### Setting up data import from the DOE KnowledgeBase (kbase.us)
-
-This set of directions assumes you have a FASTA file for the whole genome (unannotated) available. There is also a stand-alone version of KBase that can be used to run the IRIS commands, but the current release is very heavy-weight.
-
-1. Obtain a Globus Online account so you can access the IRIS system through the KBase. Use one of these two links to sign up for an account (it does not matter which): https://gologin.kbase.us/SignUp or https://www.globusonline.org/ 
-1. Navigate to http://www.kbase.us/services/docs/invocation/iris 
-1. Log in with your Globus Online username and password.
-1. Find an up-arrow button within the "file browser" box on the left side of the screen. Click on it and select your FASTA file to upload it to IRIS.
-1. Run the following command in IRIS: fasta_to_genome scientific_name domain genetic_code < FASTA_FILE_NAME > GENOME_OBJECT_NAME
-1. Run the following command in IRIS (it takes a couple minutes): annotate_genome < GENOME_OBJECT_NAME > ANNOTATED_GENOME_OBJECT_NAME
-1. Find the newly-created genome object from IRIS in the file browser and click on it, then click the magnifying glass in the file browser to open it up in your web browser
-1. Use your browser to save the JSON file somewhere on your filesystem.
-1. Run the following command (in ITEP) to convert it to a Genbank file. Save the genbank file anywhere EXCEPT $root/genbank
-
-    $ kbaseGenomeToGenbank.py -t [taxid] ANNOTATED_GENOME_OBJECT_NAME > GENBANK_FILE_NAME.gbk
+If you use this approach, you do not need to use convertGenbank2Table.py to process the Genbank file.
 
 ## Formatting a Genbank file for use with ITEP
 
