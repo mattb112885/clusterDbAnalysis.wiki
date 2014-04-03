@@ -105,7 +105,9 @@ I highly suggest doing the following in a screen and walking away for a day. It 
 
 The orthoMCL wrapper has a lot of options but the only one that it absolutely must have is the configuration file. You can also override options in your config file by specifying arguments on the command line (see help text for details). The most basic usage is the following:
 
-    $ orthoMclWrapper.py -f [your_config_file]
+    $ orthoMclWrapper.py -f [your_config_file] [BLAST_results_file]
+
+The BLAST_results_file can be gotten either by concatenating everything in the blastres/ directory or, if you want a subset, using the db_getBlastResultsBetweenSpecificGenes.py , db_getBlastResultsBetweenSpecificOrganisms.py or db_getBlastResultsContainingGenes.py functions (after running setup_step1.sh) to get subsets of BLAST results for orthoMCL analysis. 
 
 The slowest steps are reformatting the all vs. all BLAST results, importing them into MySQL (into the SimilarSequences table), and finding OrthoMCL pairs. OrthoMCL will create a log file during this last step - if something goes wrong, it will tell you in there. Most likely you'll need to log into MySQL, delete the tables that OrthoMCL created (EXCEPT SimilarSequences) and run the wrapper script again (it will not need to reformat the files or import all vs. all data into MySQL again).
 
