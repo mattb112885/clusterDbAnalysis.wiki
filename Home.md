@@ -17,6 +17,12 @@ You have two options for installation - using a virtual machine (recommended for
 
 Follow all of these directions to successfully build a complete ITEP database. We have done these steps for you in the virtual machine's "tutorial" copy of ITEP, so you can follow along with the rest of the tutorial without performing these steps yourself. However, it is necessary to perform these steps to build a new ITEP database with your own set of organisms. Therefore, it is still important to read these directions and understand what we did to build the example database. Note that not all of these steps are required for all analyses (e.g. if you aren't interested in looking at conserved domain architecture, you don't need to run step 4)
 
+Before running any ITEP scripts, make sure you source the SourceMe.sh file (in the root directory of the repository) to set up paths correctly (note that if you move ITEP's directory you will need to re-source):
+
+    $ source SourceMe.sh
+
+The setup_stepXXX scripts must be run from the root directory of the root repository. See directions in the individual steps below for details.
+
 1. [[How to import genomes and format them for use with ITEP]]
 1. [[Specifying lists of organisms to cluster]]
 1. [[Building your database 1 - BLASTP and BLASTN]]
