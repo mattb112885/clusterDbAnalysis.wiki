@@ -2,6 +2,8 @@
 
 **WARNING** The VM distribution is unable to run RPSBLAST against the full CDD due to memory limitations of a 32-bit machine (64-bit machines in VMs will only work if your host computer has sufficient virtualization capabilities, which many do not). Therefore if you try to run setup_step4.sh it will fail unless you modify it to only search a particular database of interest (e.g. Pfam.pn instead of Cdd.pn) and not the entire CDD.
 
+**WARNING** You need to make sure you have a recent enough version of RPSBLAST (comes with BLAST+ 2.28+ or greater) for this to work. NCBI changed the syntax of RPSBLAST relatively recently but did not change the name of the program. If you type "rpsblast -h" it should give you options similar to BLASTP\BLASTN programs (e.g. -query) rather than old-style single-character options.
+
 ## Running RPSBLAST against NCBI's CDD database
 
 The setup_step.sh script runs RPSBLAST for all of your input genomes against every conserved domain in the NCBI CDD database. It does so using Ruffus to parallelize calls. Running it takes about 1 hour for every N genomes (where N is the number of cores assigned) so it is highly recommended to run this in a UNIX screen.
