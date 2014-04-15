@@ -66,14 +66,14 @@ This script will throw errors for required packages and warn you if not required
 
 ### REQUIRED packages: 
 
-* NCBI BLAST+: Download from the NCBI website at ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ . 2.2.28+ is known to work. Note that the version of BLAST on the current Ubunutu repositories is NOT BLAST+.  
+* NCBI BLAST+: Download from the NCBI website at ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ . 2.2.28+ is known to work. Note that the version of BLAST on the current Ubunutu repositories is NOT BLAST+.  **RPSBLast will only work with version 2.2.28 or later.** See warning below.
 * MCL: Clustering tool that is the workhorse of the toolkit. Download from the MCL website (http://micans.org/mcl/) and follow their directions to install.
 * Sqlite: Download from the SQLite website (due to warning below it is quite possible that the sqlite install that comes with your distro is too old and has bugs that could impact the toolkit's integrity. It is known to work with 3.7.15.2 and presumably later versions). https://www.sqlite.org/ . Follow their directions to install. NOTE - you may need to run ldconfig after upgrading to get the binary to link to the right version of the libraries, due to an sqlite install bug.
 * Python: If this doesn't come with your distro run $ sudo apt-get install python2.6 or python 2.7
 
 (Python packages)
 
-* Biopython: Used for writing and reading files and some visualizations. VERSION 1.61 IS REQUIRED (see notes below). $ sudo easy_install -f http://biopython.org/DIST/ biopython. Note that this won't remove the old version so you'll have to do that manually if you have an old version on your machine.
+* Biopython: Used for writing and reading files and some visualizations. VERSION 1.61 or later IS REQUIRED (see notes below). $ sudo easy_install -f http://biopython.org/DIST/ biopython. Note that this won't remove the old version so you'll have to do that manually if you have an old version on your machine.
 * ETE: Used for visualizing and manipulating phylogenetic trees. Recommend using the latest version (2.1 as of the time of this writing). $ sudo easy-install -U ete2
 * Numpy\scipy: Used for many miscellaneous computations. $ sudo apt-get install python-numpy python-scipy (note many distributions already have these)
 * Ruffus: Used to parallelize BLAST and RPSBLAST computations. $ sudo easy-install -U ruffus
