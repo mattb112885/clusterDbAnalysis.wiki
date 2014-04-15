@@ -73,7 +73,7 @@ This script will throw errors for required packages and warn you if not required
 
 (Python packages)
 
-* Biopython: Used for writing and reading files and some visualizations. VERSION 1.61 or later IS REQUIRED (see notes below). $ sudo easy_install -f http://biopython.org/DIST/ biopython. Note that this won't remove the old version so you'll have to do that manually if you have an old version on your machine.
+* Biopython: Used for writing and reading files and some visualizations. **Version 1.61 or later is required for correctly parsing Genbank files from certain sources (see notes below).** $ sudo easy_install -f http://biopython.org/DIST/ biopython. Note that this won't remove the old version so you'll have to do that manually if you have an old version on your machine.
 * ETE: Used for visualizing and manipulating phylogenetic trees. Recommend using the latest version (2.1 as of the time of this writing). $ sudo easy-install -U ete2
 * Numpy\scipy: Used for many miscellaneous computations. $ sudo apt-get install python-numpy python-scipy (note many distributions already have these)
 * Ruffus: Used to parallelize BLAST and RPSBLAST computations. $ sudo easy-install -U ruffus
