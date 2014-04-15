@@ -18,9 +18,9 @@ On the other hand, running it against C. novyi (organism ID 386415.1) finds a st
     $ db_getGenesWithAnnotation.py "L20" | grep "Cbei" | db_TBlastN_wrapper.py -o 386415.1
     fig|290402.1.peg.1555	359	386415.1.NC_008593.1	Clostridium novyi NT	965021	965377	356	99.16	2e-54	 183	2	SAMESTRAND	fig|386415.1.peg.862	50S ribosomal protein L20_YP_877836.1_NT01CX_1763_rplT	359	99.16	TBLASTN_CONTIG_386415.1.NC_008593.1_START_965021_STOP_965377
 
-It is important to check four values here to ensure robustness of the interaction between the called gene and the tBLASTn hit: the overlap percentage between the hit and the called gene (99.16%), the length of the called gene (359), the length of the tBLASTn hit (359) and the length of the query gene (359). If the latter three are all close in magnitude and the overlap is high, it is almost certainly a correct call. However, often the overlap percentage will be low due to mistaken start site calls in the annotation or other errors, in which case the gene association cannot be trusted.
+It is important to check four values here to ensure robustness of the interaction between the called gene and the tBLASTn hit: the overlap percentage between the hit and the called gene (99.16%), the length of the called gene (359), the length of the tBLASTn hit (359) and the length of the query gene (359). If the latter three are all close in magnitude and the overlap is high, it is almost certainly a correct call (you can also look at the E-value, 2E-54, and the bit score, 183, to help determine whether you believe it or not). However, often the overlap percentage will be low due to mistaken start site calls in the annotation or other errors, in which case the gene association cannot be trusted.
 
-If more than one overlapping gene is found for a single tBLASTn hit, one row is created for each overlapping gene.
+If more than one overlapping gene is found for a single tBLASTn hit, one row is created for each overlapping gene. Only overlaps > 1% of the called gene are printed by default.
 
 ## Getting the amino acid sequence for a tBLASTn hit
 
