@@ -1,4 +1,4 @@
-Note You should have already successfully run setup_step1.sh before proceeding to this step.
+**NOTE**: You should perform at least [step 1](Building your database 1 - BLASTP and BLASTN) of building the database before proceeding to this step.
 
 This section describes how you can use other methods that are not directly supported by ITEP to cluster data and then import the results into the ITEP database to perform any analysis that can be done with native analysis (e.g. MCL). Other clustering methods are numerous but include neighborhood-based clustering, phylogenetic approaches, clustering bidirectional-best blast hits only (such as in [this example](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-your-database-2--Importing-results-from-other-clustering-methods-into-ITEP#example-clustering-bidirectional-best-hits-only-and-importing-the-results)), and so on.
 
