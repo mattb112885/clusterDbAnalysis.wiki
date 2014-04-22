@@ -1,4 +1,4 @@
-**NOTE**: You should perform at least [step 1](Building your database 1 - BLASTP and BLASTN) of building the database before proceeding to this step. This step is only requierd if you want to analyze the similarity to conserved domains (e.g. PFAM, COG, etc.) in your organisms.
+**NOTE**: You should perform at least [step 1](Building your database 1 - BLASTP and BLASTN) of building the database before proceeding to this step. This step is only required if you want to analyze the similarity to conserved domains (e.g. PFAM, COG, etc.) in your organisms.
 
 **WARNING** The VM distribution is unable to run RPSBLAST against the full CDD due to memory limitations of a 32-bit machine (64-bit machines in VMs will only work if your host computer has sufficient virtualization capabilities, which many do not). Therefore if you try to run setup_step4.sh it will fail unless you modify it to only search a particular database of interest (e.g. Pfam.pn instead of Cdd.pn) and not the entire CDD.
 
