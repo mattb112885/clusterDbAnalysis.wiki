@@ -1,4 +1,4 @@
-PREREQUISITES: You must have already run setup_step1.sh successfully (see [Building your database step 1](Building your database 1 - BLASTP and BLASTN)). That step calculates the prerequisite BLASTP results all vs. all and stores the results in the SQLite database.
+**NOTE**: You should perform at least [step 1](Building your database 1 - BLASTP and BLASTN) of building the database before proceeding to this step. That step calculates the prerequisite BLASTP results all vs. all and stores the results in the SQLite database.
 
 These directions apply to running MCL clustering. If you want to use a different program (e.g. orthoMCL) to do clustering, we also support importing those results provided they are available in an appropriate format. See here for details on how to do that: [directions](https://github.com/mattb112885/clusterDbAnalysis/wiki/Building-your-database-2--Importing-results-from-other-clustering-methods-into-ITEP).
 
