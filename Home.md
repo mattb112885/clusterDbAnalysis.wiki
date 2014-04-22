@@ -64,6 +64,7 @@ Note: If you decide to try to follow the following with your own install of ITEP
 1. [[Obtaining a list of bidirectional-best BLAST hits]]
 1. [[Turning ITEP IDs into human-readable formats]]
 1. [[Comparing the results of different clustering approaches]]
+1. [[Using the Graphical User Interface]]
 
 ## Script and library documentation
 
