@@ -2,11 +2,26 @@ The following are not ITEP issues but issues that can arise when using ITEP with
 
 ## Biopython errors with genbank files
 
-If you get errors parsing Genbank files, try upgrading your distribution of Biopython. They have fixed many issues related to Genbank files. **We require Biopython version 1.61 or better.**
+If you get errors parsing Genbank files, try upgrading your distribution of Biopython. They have fixed (and are constantly fixing) many issues related to Genbank files. **We require Biopython version 1.61 or better. Later versions are less likely to have problems with recently-downloaded Genbank files.**
 
 ## Out of memory when running RPSBLAST (setup_step4.sh)
 
 RPSBLAST requires a large amount of memory - in particular, it requires more than can be allocated on a 32 bit machine. Unfortunately this means that you must use the 64-bit version, and not all hosts support this.
+
+## RPSBLAST/CDD version issues
+
+NCBI relatively recently changed the syntax of RPSBLAST and the format of its CDD database on the FTP site. Unfortunately this means that you must upgrade in order to use this program. They did not change the name of the RPSBLAST program while changing the syntax. To check if you have a recent enough version, check the format of the help text which should have the 'new style':
+
+    $ rpsblast -h
+
+    USAGE
+    rpsblast [-h] [-help] [-import_search_strategy filename]
+    ...
+
+    DESCRIPTION
+    Reverse Position Specific BLAST 2.2.28+
+
+2.2.28+ is known to work. If you get syntax errors trying to run RPSBLAST (setup_step4.sh), first upgrade your BLAST+ to the latest version. Then if you have an old version of the CDD in the cd_db/ directory you will also need to delete it because the new RPSBLAST is not compatible with the old CDD. Finally delete any old files in the rpsblast_res/ directory so you aren't mixing results from two different databases. After doing these things, rerun setup_step4.sh and it should work.
 
 ## Database or disk is full (in setup_step1.sh, when building indexes)
 
