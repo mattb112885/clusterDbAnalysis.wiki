@@ -129,3 +129,7 @@ OrthoMCL support is still somewhat beta. In particular it will fail due to memor
     ReportLab: Needed for biopython visualizations. https://pypi.python.org/pypi/reportlab
 
     ReportLab fonts: If you get an error about missing fonts from ReportLab, download them from http://www.reportlab.com/ftp/fonts/pfbfer.zip , unzip and place in ~/fonts/
+
+* Other
+
+    xlwt: Python package for saving .xls files (required in some scripts if you want to save Excel files). Any script that has this option can also save the results as flat text.
