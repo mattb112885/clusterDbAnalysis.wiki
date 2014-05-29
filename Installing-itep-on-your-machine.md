@@ -92,11 +92,11 @@ The following packages are used only in small numbers of scripts and often be su
 
     FastTreeMP - Download from http://www.microbesonline.org/fasttree/ and follow directions to compile.
   
-    FastTree comparison tools: Download from http://www.microbesonline.org/fasttree/treecmp.html and add the Perl scripts to your PERL5LIB (you will also need Phylip to use them).
+    FastTree comparison tools: Download from http://www.microbesonline.org/fasttree/treecmp.html and add the Perl scripts to your PERL5LIB (you will also need Phylip to use them). Note that the default program name used in ITEP scripts is "FastTreeMP"
   
     MAFFT: Download from http://mafft.cbrc.jp/alignment/software/source.html and follow directions to compile.
   
-    RAxML: Clone it from Github at https://github.com/stamatak/standard-RAxML and follow the directions to compile it. Alternatively (if you don't need PTHREADS to get parallelization) just download and install it from the ubuntu repo (sudo apt-get install raxml).
+    RAxML: Clone it from Github at https://github.com/stamatak/standard-RAxML and follow the directions to compile it. Alternatively (if you don't need PTHREADS to get parallelization) just download and install it from the ubuntu repo (sudo apt-get install raxml). Note that the default program name is "raxml-PTHREADS".
 
     PAL2NAL: This is useful for converting a protein alignment to a nucleotide alignment (which is needed for things like dN/dS analysis) and is required by one script if you ask it for a codon-correct nucleotide alignment of a set of genes in the database. Download it from http://www.bork.embl.de/pal2nal/
 
