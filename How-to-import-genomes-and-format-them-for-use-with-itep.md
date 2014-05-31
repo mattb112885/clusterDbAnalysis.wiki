@@ -22,6 +22,8 @@ RAST ( [http://rast.nmpdr.org/](http://rast.nmpdr.org/) ) is a tool for calling 
 
 #### Using MyRAST integration
 
+**IMPORTANT**. If you choose to use this method for import, the IDs in ITEP will NOT necessarily match the IDs given in RAST because RAST gene IDs don't appear in the genbank file. If you need them to match you will need to use the web interface (next section).
+
 Every RAST job is given a "jobID". We have included a script that uses the MyRAST API to download results files from RAST (using it requires that you have installed MyRAST). The one you will need is the Genbank file.
 
 1. Locate the Job ID for each genome you want to download from RAST.
@@ -30,7 +32,7 @@ Every RAST job is given a "jobID". We have included a script that uses the MyRAS
 
     $ get_RAST_jobs.pl -u (your RAST username) -p (your RAST password) -j (jobs file) -f genbank
 
-Put the Genbank files anywhere EXCEPT $root/genbank and follow the directions below for using convertGenbank2Table.py for data import. Note if you do this, the IDs in ITEP will NOT necessarily match the IDs given in RAST.
+Put the Genbank files anywhere EXCEPT $root/genbank and follow the directions below for using convertGenbank2Table.py for data import. 
 
 #### Using RAST's web interface
 
