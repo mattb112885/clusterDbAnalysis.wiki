@@ -16,7 +16,7 @@ There are two steps to data setup: Obtaining a Genbank file from your desired so
 1. Download the genbank file and place it in any folder EXCEPT $root/genbank
 1. Follow the directions below for using convertGenbank2Table.py for data import. 
 
-**Note** that the resulting ITEP IDs will be the same as the PubSEED gene IDs as long as you use the second number in the PubSEED's genome ID as the version number when running convertGenbankTable.py. For example, for E coli, 83333.1, you would download the PubSEED Genbank file and specify "1" as the version number.
+**Note** that the resulting ITEP gene IDs will be the same as the PubSEED gene IDs as long as you use the second number in the PubSEED's genome ID as the version number when running convertGenbankTable.py. For example, for E coli, 83333.1, you would download the PubSEED Genbank file and specify "1" as the version number.
 
 ### Setting up data import from RAST
 
