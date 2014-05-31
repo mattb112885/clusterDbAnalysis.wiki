@@ -7,14 +7,16 @@ There are two steps to data setup: Obtaining a Genbank file from your desired so
 1. Obtain genbank files for your organism. You can download these from ftp://ftp.ncbi.nih.gov/genomes/ and its subfolders.
 1. Concatinate the genbank files if there is more than one contig (we need a “multi-genbank” file)
 1. Put the genbank file in any folder EXCEPT $root/genbank.
+1. Follow the directions below for using convertGenbank2Table.py for data import. Use any number you want for the version number - I recommend something like 88888 so you can easily distinguish which of your genomes came from NCBI. Ultimately it doesn't matter as long as different organisms with the same TaxID get different version numbers.
 
 ### Setting up data import from PubSEED
 
 1. Identify the SEED ID for your organism by searching for it on the SEED website (pubseed.theseed.org)
 1. Navigate to the following URL: ftp://ftp.theseed.org/genomes/genbank/
 1. Download the genbank file and place it in any folder EXCEPT $root/genbank
+1. Follow the directions below for using convertGenbank2Table.py for data import. 
 
-Note that if you get your Genbank files from the PubSEED, the resulting ITEP IDs will be the same as the PubSEED gene IDs.
+**Note** that the resulting ITEP IDs will be the same as the PubSEED gene IDs as long as you use the second number in the PubSEED's genome ID as the version number when running convertGenbankTable.py. For example, for E coli, 83333.1, you would download the PubSEED Genbank file and specify "1" as the version number.
 
 ### Setting up data import from RAST
 
@@ -36,11 +38,13 @@ Put the Genbank files anywhere EXCEPT $root/genbank and follow the directions be
 
 #### Using RAST's web interface
 
-You can use RAST data directly in ITEP by downloading the Genbank file and the 'Spreadsheet (tab delimited text format)'. Save the Genbank file to $ITEP_ROOT/genbank/ and the tab-delimited file to $ITEP_ROOT/raw/ with the same names as given by RAST. 
+1. Use the web interface to access your genome.
+1. Download the Genbank file and the 'Spreadsheet (tab delimited text format)'. 
+1. Save the Genbank file to $ITEP_ROOT/genbank/ and the tab-delimited file to $ITEP_ROOT/raw/ with the same names as given by RAST. 
 
 Using this approach, the ITEP gene IDs will match what is in RAST. You can later add the ITEP (RAST) IDs back to the Genbank file using the command "addItepIdsToGenbank.py", if you need them for downstream analysis.
 
-If you use this approach, you do not need to use convertGenbank2Table.py to process the Genbank file.
+If you use this approach, you do not need to use convertGenbank2Table.py to process the Genbank file because you already have a "raw" file available in the correct format.
 
 ## Formatting a Genbank file for use with ITEP
 
