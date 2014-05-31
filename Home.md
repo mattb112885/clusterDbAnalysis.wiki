@@ -76,9 +76,9 @@ All scripts come with complete help text - to see what a script does, use the -h
     Options:
         -h, --help  show this help message and exit
 
-## Further scripts for ITEP analyses
+## Other tools building upon ITEP
 
-Other users have contributed scripts that use the ITEP database. Links to them will be provided here for reference; see the individual repos' documentation for further details.
+Other users have contributed scripts and tools that use the ITEP database as a foundation for other analysis. Links to them will be provided here for reference; see documentation for the individual tools for further details.
 
 * [Pop genome](https://github.com/nyoungb2/pop_genome) : Includes some scripts to use ITEP in combination with other tools to perform population genomics analysis. The scripts are written in Perl.
 
