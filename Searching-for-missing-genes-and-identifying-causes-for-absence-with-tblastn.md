@@ -20,7 +20,7 @@ On the other hand, running it against C. novyi (organism ID 386415.1) finds a st
 
 It is important to check four values here to ensure robustness of the interaction between the called gene and the tBLASTn hit: the overlap percentage between the hit and the called gene (99.16%), the length of the called gene (359), the length of the tBLASTn hit (359) and the length of the query gene (359). If the latter three are all close in magnitude and the overlap is high, it is almost certainly a correct call (you can also look at the E-value, 2E-54, and the bit score, 183, to help determine whether you believe it or not). However, often the overlap percentage will be low due to mistaken start site calls in the annotation or other errors, in which case the gene association cannot be trusted.
 
-If more than one overlapping gene is found for a single tBLASTn hit, one row is created for each overlapping gene. Only overlaps > 1% of the called gene are printed by default.
+If more than one overlapping gene is found for a single tBLASTn hit, one row is created for each overlapping gene. Only overlaps > 1% of the called gene are printed by default. This cutoff can be modified using the -a flag. If the overlap between a particular hit and a called gene is less than the cutoff, INSUFFICIENT_OVERLAP is printed in place of the overlapping gene information.
 
 ## Getting the amino acid sequence for a tBLASTn hit
 
