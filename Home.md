@@ -1,3 +1,5 @@
+**Important**: For users who checked out the code between February and July 2014 the conntig names associated with genes may be incorrect. If you saw a lot of "BAD" messages when loading the genbank files, this applies to you. Please see here for the solution: [issue 66](https://github.com/mattb112885/clusterDbAnalysis/issues/66).
+
 Welcome to the clusterDbAnalysis (ITEP) wiki!
 
 This wiki is intended to show how to perform some useful comparative analyses using the ITEP tools. For detailed documentation for each Python script, please type [nameofscript] -h or refer to the docs/ folder of ITEP.
