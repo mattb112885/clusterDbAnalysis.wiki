@@ -40,3 +40,11 @@ To choose one of the ITEP distributions to use and automatically point to it at 
     emacs -nw ~/.bashrc
 
 Alternatively, just source the SourceMe.sh file for the copy that you want to use each time you log into the virtual machine (this is likely a better idea if you will be switching between them a lot).
+
+The ITEP VM is not updated as often as the Github repository and therefore we recommend performing a git update before moving too far. 
+
+    $ cd LATEST_ITEP/master
+    $ git pull origin master
+
+It might be also worth ensuring that your version of Biopython is the latest, since updates to that package will often include improvements that increase the robustness of Genbank file parsing.
+
