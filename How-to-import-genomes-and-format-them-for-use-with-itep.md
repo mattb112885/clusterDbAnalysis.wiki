@@ -92,7 +92,7 @@ If this worked, congratulations! You can now run the database-building commands 
 
 It will complain about a couple of missing files that are created as part of the database-building scripts - you can ignore these errors for now since you haven't tried to build the database yet.
 
-## Requirements for Genbank files (read this if your import fails)
+## Troubleshooting imports (read this if your import fails)
 
 Genbank files used for input into ITEP must contain gene annotations (ITEP does not contain an annotation program). If the Genbank files are not annotated you will get empty gene information files. 
 
