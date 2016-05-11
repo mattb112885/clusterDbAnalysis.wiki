@@ -86,6 +86,10 @@ In addition, tab-delimited files in the format required by ITEP are created in t
     $root/raw/386415.1.txt
     $root/raw/931626.1.txt
 
+After this action, a file enumerating the organisms must be created by running
+
+    ./generateOrganismFileFromGbk.sh 
+
 If this worked, congratulations! You can now run the database-building commands and everything should work (if it doesn't work please file a bug and let me know what organisms you were using if possible). You can check that the formatting is as ITEP expects by running
 
     ./checkInputFormat.sh 
