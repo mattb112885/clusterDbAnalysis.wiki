@@ -2,7 +2,7 @@ The following are not ITEP issues but issues that can arise when using ITEP with
 
 ## SQLite issues
 
-Certain versions of SQLite are known to have issues that affect ITEP. This includes versions prior to 3.7.15.2 (you may get "database or disk is full" errors because the database gets too big) and 3.8 (which has some stability problems leading to incomplete loading of data into the database). Versions 3.7.15.2 and 3.11 are known to work.
+Certain versions of SQLite are known to have issues that affect ITEP. This includes versions prior to 3.7.15.2 (you may get "database or disk is full" errors because of the large database size, even if your disk is not full) and 3.8 (which has some stability problems leading to incomplete loading of data into the database). Versions 3.7.15.2 and 3.11.0 are known to work. **When in doubt, download and install the latest version from SQLite's website.**
 
 ## Biopython errors with genbank files
 
