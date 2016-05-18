@@ -1,5 +1,9 @@
 The following are not ITEP issues but issues that can arise when using ITEP with underlying dependencies. This page is intended to provide quick diagnostics for common problems.
 
+## SQLite issues
+
+Certain versions of SQLite are known to have issues that affect ITEP. This includes versions prior to 3.7.15.2 (you may get "database or disk is full" errors because the database gets too big) and 3.8 (which has some stability problems leading to incomplete loading of data into the database). Versions 3.7.15.2 and 3.11 are known to work.
+
 ## Biopython errors with genbank files
 
 If you get errors parsing Genbank files, try upgrading your distribution of Biopython. They have fixed (and are constantly fixing) many issues related to Genbank files. **We require Biopython version 1.61 or better. Later versions are less likely to have problems with recently-downloaded Genbank files.**
@@ -42,3 +46,4 @@ If you have a later version of sqlite3 than 3.7.15.2 and get a "database or disk
 http://sqlite.1065341.n5.nabble.com/quot-Vacuum-quot-command-is-failing-with-quot-SQL-Error-Database-or-disk-is-full-quot-td48238.html
 
 You'll need to configure sqlite3 to use a different partition or make your /tmp/ partition bigger or just don't worry about it as long as all the data is loaded. If ITEP fails when VACUUM is run it will just mean your database will take up more hard drive space than it would otherwise, as all VACUUM does is try to clean up memory from deleted tables.
+
