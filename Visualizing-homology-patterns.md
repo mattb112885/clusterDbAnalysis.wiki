@@ -33,6 +33,8 @@ The function can also optionally use BLASTN as the scoring basis between the gen
 
 ## Producing a GML file directly from BLAST results
 
+Note that to run this section correctly, you will need networkx and matplotlib to be installed on your computer.
+
 If you want to make a GML graph from BLASTP or BLASTN results (e.g. all genes homologous to a specific protein), instead of based on a pre-computed cluster, a script is also available to do that:
 
     $  db_makeGraphFromBlastResults.py -m method -u cutoff [options] < BLAST_results
