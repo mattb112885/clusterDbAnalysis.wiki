@@ -45,4 +45,4 @@ The short version: Run the following command and it will load the BLAST data int
 
 The longer version: 
 
-If, when running step1.sh, the database loading fails with a SQLite error for any reason (e.g. full disk space), the data that was computed will not be loaded into the database. To fix this, first make sure that the problem that was reported by SQLite is no longer a problem, then **run setup_step1.sh again**. BLAST will not be rerun because the results files all already exist from the prior call. Instead, re-running setup_step1.sh will just skip that part and go right to the database loading.
+If, when running setup_step1.sh, the database loading fails with a SQLite error for any reason (e.g. full disk space), the data that was computed will not be loaded into the database. To fix this, first make sure that the problem that was reported by SQLite is no longer a problem, then **run setup_step1.sh again**. BLAST will not be rerun because the results files all already exist from the prior call. Instead, re-running setup_step1.sh will just skip that part and go right to the database loading.
