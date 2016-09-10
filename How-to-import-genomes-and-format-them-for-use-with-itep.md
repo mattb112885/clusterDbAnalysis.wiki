@@ -64,7 +64,7 @@ Run this command for each of your genbank files. If it complains about duplicate
 
 For the sake of illustration, we will build a database containing two Clostridia species - Clostridium beijerinckii NCIMB 8052 and Clostridium novyi NT, and the outgroup Acetobacterium woodii DSM 1030. The analysis can, of course, be done with more organisms, but with only three building the ITEP database takes a very short time (the time goes as roughly O(n^2) where n is the number of genomes, because it requires running BLAST between each pair of genes).
 
-Navigate to ftp://ftp.ncbi.nih.gov/genomes/Bacteria/ (all of these are complete genomes) and for each of the organisms do the following:
+Navigate to ftp://ftp.ncbi.nlm.nih.gov/genomes/archive/old_refseq/Bacteria/ (all of these are complete genomes) and for each of the organisms do the following:
 
 1. Go into the folder for that organism
 1. Download all .gbk files for the organism into a scratch folder somewhere (Beware though: sometimes NCBI puts virus genomes, which have different taxIDs, in the same folder as the actual genome and plasmids which have the taxID you want. Make sure that all the TaxIDs are consistent between the Genbank files you download for the same organism).
@@ -77,7 +77,7 @@ Place the concatenated Genbank files somewhere OTHER THAN $root/genbank (where $
 If done correctly for each of the Genbank files, the following files will be created:
 
     $root/genbank/290402.1.gbk [Clostridium beijerinckii]
-    $root/genbank/386415.1.gbk [Clostridium novii]
+    $root/genbank/386415.1.gbk [Clostridium novyi]
     $root/genbank/931626.1.gbk [Acetobacterium woodii]
 
 In addition, tab-delimited files in the format required by ITEP are created in the following directories:
