@@ -54,7 +54,7 @@ You get a list of all of the genes clusters that are found in both of our Clostr
 
     all_I_2.0_c_0.4_m_maxbit        996
 
-We can find out what genes are in this cluster by using the db_getGenesInCluster.py function, or to find all of their functions and sequences directly use the db_getClusterGeneInformation.py function:
+We can find out what genes are in this cluster by using the db_getGenesInClusters.py function, or to find all of their functions and sequences directly use the db_getClusterGeneInformation.py function:
 
     $ makeTabDelimitedRow.py "all_I_2.0_c_0.4_m_maxbit" "996" | db_getClusterGeneInformation.py
     fig|290402.1.peg.3932	Clostridium beijerinckii NCIMB 8052	290402.1	290402.1	290402.1.NC_009617.1	4607337	4605538	-	-1	methyl-accepting chemotaxis sensory transducer_YP_001311078.1_Cbei_4012	ATGAAAG...    MKGTVVS... all_I_2.0_c_0.4_m_maxbit	996
