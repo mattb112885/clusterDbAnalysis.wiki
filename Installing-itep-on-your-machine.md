@@ -60,7 +60,7 @@ The following is a complete list of direct dependencies for ITEP. Which dependen
 
 ITEP will automatically check for dependencies when you run setup_step1.sh but you can check yourself by running this:
 
-    ./checkForDependencies.py 
+    ./checkForDependencies.sh
 
 This script will throw errors for required packages and warn you if not required but still useful packages are missing. (Note you will get warnings on the VM because we cannot install everything due to licensing restrictions. All dependencies are free as in beer so you can go to their websites and download them if you need them) Note that at the moment it does not check for the correct versions - this will be fixed soon.
 
