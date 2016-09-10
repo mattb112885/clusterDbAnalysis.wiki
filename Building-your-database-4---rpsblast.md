@@ -6,13 +6,13 @@
 
 ## Running RPSBLAST against NCBI's CDD database
 
-The setup_step.sh script runs RPSBLAST for all of your input genomes against every conserved domain in the NCBI CDD database. It does so using Ruffus to parallelize calls. Running it takes about 1 hour for every N genomes (where N is the number of cores assigned) so it is highly recommended to run this in a UNIX screen.
+The setup_step4.sh script runs RPSBLAST for all of your input genomes against every conserved domain in the NCBI CDD database. It does so using Ruffus to parallelize calls. Running it takes about 1 hour for every N genomes (where N is the number of cores assigned) so it is highly recommended to run this in a UNIX screen.
 
 Run setup_step4.sh as follows (it must be run from $root like all the other setup scripts):
 
     $ ./setup_step4.sh [NCORES]
 
-e.g. ./setup_step.sh 16 if you have 16 cores.
+e.g. ./setup_step4.sh 16 if you have 16 cores.
 
 The script does the following:
 
